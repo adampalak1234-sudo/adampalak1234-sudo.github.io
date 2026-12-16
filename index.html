@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="DOMHART"><meta property="og:image" content="https://adampalak1234-sudo.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pl_PL">
 <meta name="theme-color" content="#17181a">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu, rysunek techniczny domu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle.">
+<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu, rysunek techniczny domu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle. Przy modelu 3D można przełączyć na realistyczne wizualizacje każdego typu domu (dzień, zachód słońca, warianty elewacji, z garażem).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,7 +133,17 @@ input[type=range]{accent-color:var(--accHi);min-height:36px;padding:0;border:0;b
 .sw button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0;transition:transform .3s var(--ease)}
 .sw button:hover{transform:scale(1.08)}
 .sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--accHi)}
+.typy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.typy button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:8px 6px 7px;border-radius:12px;border:1px solid #3a3d42;background:#1f2124;color:#dcdad5;font:600 13px/1.15 Manrope;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.typy button svg{width:100%;max-width:64px;height:30px}
+.typy button:hover{border-color:#6a6d72}
+.typy button[aria-pressed=true]{border-color:var(--accHi);background:#2a2620;color:#fff;box-shadow:inset 0 0 0 1px var(--accHi)}
+.typy svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.typy svg .r{fill:currentColor;opacity:.35}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+#garChip[aria-pressed=false]{text-decoration:none}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+input[type=range]:disabled{opacity:.4}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4e5156;background:transparent;color:#c4c2bd;font:600 14.5px Manrope;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .chips button[aria-pressed=true]{background:#efece6;color:#17181a;border-color:#efece6}
 .chips button[aria-pressed=false]{text-decoration:line-through}
@@ -359,6 +369,19 @@ header.band>.wrap{position:relative;z-index:1}
 .lb button{position:fixed;top:50%;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#17181acc;color:#fff;font-size:24px;cursor:pointer;transform:translateY(-50%)}
 .lb .pv{left:14px}.lb .nx{right:14px}.lb .cl{top:18px;right:18px;transform:none}
 .lb button:hover{background:var(--acc)}
+.vtab{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:#17181ad9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26}
+.vtab button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#e6e4df;font:600 13.5px Manrope;cursor:pointer;transition:background .3s,color .3s}
+.vtab button[aria-pressed=true]{background:var(--acc);color:#fff}
+.viz{margin:0;position:relative;aspect-ratio:4/3;background:#2a3036}
+.viz img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
+.viz img.ld{opacity:.35}
+.viz figcaption{position:absolute;left:12px;top:12px;max-width:calc(100% - 250px);margin:0;font:600 13.5px Manrope;color:#eceef0;background:#17181acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px}
+.vizNav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.vizNav button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #ffffff40;background:#17181ad9;color:#fff;font:600 13px Manrope;cursor:pointer;transition:border-color .3s,background .3s}
+.vizNav button[aria-pressed=true]{border-color:var(--accHi);background:#17181a;box-shadow:inset 0 0 0 1px var(--accHi)}
+.vizNote{position:absolute;left:12px;top:50px;margin:0;max-width:min(330px,55%);font-size:12px;line-height:1.35;color:#e6e8ea;background:#17181ab3;padding:5px 10px;border-radius:10px}
+.stage3d.vizOn .v3d,.stage3d.vizOn #hs,.stage3d.vizOn .dims,.stage3d.vizOn .hint,.stage3d.vizOn .vbtn{display:none!important}
+@media(max-width:600px){.vtab button{padding:0 10px;font-size:12.5px}.viz figcaption{display:none}.vizNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.vizNav button{flex:none}.vizNote{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -386,6 +409,8 @@ header.band>.wrap{position:relative;z-index:1}
  <div class="house rv zoom" style="--i:2">
   <div class="stage3d" id="stage3d">
   <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
+  <div class="vtab" role="group" aria-label="Widok domu"><button type="button" id="tab3d" aria-pressed="true">Model 3D</button><button type="button" id="tabViz" aria-pressed="false">Wizualizacja</button></div>
+  <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><p class="vizNote">Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
   <p class="dims" id="dims"></p>
   <p class="hint" id="hint"></p>
   <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
@@ -435,12 +460,13 @@ header.band>.wrap{position:relative;z-index:1}
   </svg>
   </div>
   <div class="cfg">
+   <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button><button type="button" data-k="plaski" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M8 10H56V13H8Z"/><path d="M8 10H56V36H8ZM8 22H40M40 22V36M14 36V26H34V36"/></svg>Płaski</button></div></div>
    <label class="f"><span>Powierzchnia zabudowy <b id="aOut"></b></span><input type="range" id="rA" min="50" max="300" step="5"></label>
    <label class="f"><span>Kąt dachu <b id="kOut"></b></span><input type="range" id="rK" min="15" max="50" step="1"></label>
-   <div class="f wide"><span>Rodzaj domu</span><div class="seg" id="segTyp" role="group" aria-label="Rodzaj domu"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
+   <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
    <label class="f"><span>Pokrycie dachu</span><select id="hPokr"></select></label>
    <div class="f"><span>Elewacja, tylko podgląd <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
-   <div class="f wide"><span>Etapy w wycenie</span><div class="chips" id="chips" role="group" aria-label="Etapy w wycenie"><button type="button" data-st="fund">Fundamenty</button><button type="button" data-st="mury">Mury i stropy</button><button type="button" data-st="dach">Dach</button></div></div>
+   <div class="f wide"><span>Etapy w wycenie i garaż</span><div class="chips" id="chips" role="group" aria-label="Etapy w wycenie"><button type="button" data-st="fund">Fundamenty</button><button type="button" data-st="mury">Mury i stropy</button><button type="button" data-st="dach">Dach</button><button type="button" id="garChip" aria-pressed="false">+ Garaż 2-stanowiskowy</button></div></div>
   </div>
   <div class="live"><span class="mut">Orientacyjnie, brutto z VAT 8%</span><strong id="heroSum">…</strong></div>
  </div>
@@ -462,14 +488,16 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="ch"><h3>Twój dom</h3></div>
     <div class="grid">
      <label class="f"><span>Powierzchnia zabudowy</span><div class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1"><em>m²</em></div></label>
-     <label class="f"><span>Rodzaj domu</span><select id="hTyp">
+     <label class="f"><span>Typ domu</span><select id="hKsz"><option value="klasyczny">Klasyczny, dach dwuspadowy</option><option value="kopertowy">Dach kopertowy (czterospadowy)</option><option value="stodola">Nowoczesna stodoła</option><option value="L">Dom w kształcie L</option><option value="jednospadowy">Nowoczesny, dach jednospadowy</option><option value="plaski">Nowoczesny, dach płaski</option></select></label>
+     <label class="f"><span>Kondygnacje</span><select id="hTyp">
       <option value="parter">Parterowy</option>
       <option value="poddasze">Z poddaszem użytkowym</option>
       <option value="pietro">Piętrowy</option>
      </select></label>
-     <label class="f"><span>Kąt dachu dwuspadowego</span><div class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1"><em>°</em></div></label>
+     <label class="f"><span>Kąt dachu</span><div class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1"><em>°</em></div></label>
     </div>
-    <p class="note" id="houseNote">Na tej podstawie liczymy ilości. W trybie szczegółowym możesz je poprawić według projektu.</p>
+    <label class="tg" style="margin-top:12px"><input type="checkbox" id="hGar">Garaż dwustanowiskowy dobudowany (ok. 42 m²)</label>
+    <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
    </div>
    <div id="stages"></div>
   </div>
@@ -675,7 +703,10 @@ const STAWKI = {
       { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[40,60],   mat:[60,100] },
       { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[500,800], mat:[2200,3500] },
       { id:'obrKom',    nazwa:'Obróbka komina',                  jm:'szt.',rob:[600,1000],mat:[400,800] },
-      { id:'obrOkap',   nazwa:'Obróbki okapów i wiatrownic',     jm:'mb',  rob:[25,40],   mat:[30,50] },
+      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[25,40],   mat:[30,50] },
+      { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[35,55],   mat:[45,80] },
+      { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[60,90],   mat:[70,110] },
+      { id:'ocDach',    nazwa:'Ocieplenie dachu płaskiego ze spadkami', jm:'m²', rob:[45,65], mat:[110,160] },
     ]},
   ],
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
@@ -694,6 +725,7 @@ const STAWKI = {
       betonowa:     { nazwa:'Dachówka betonowa',               rob:[60,85],  mat:[70,100],  kolor:'#6b6f74' },
       blachodach:   { nazwa:'Blachodachówka',                  rob:[45,65],  mat:[65,90],   kolor:'#8a2d2d' },
       rabek:        { nazwa:'Blacha na rąbek',                 rob:[70,100], mat:[110,150], kolor:'#4a5560' },
+      papa:         { nazwa:'Papa termozgrzewalna / membrana', rob:[45,65],  mat:[60,90],   kolor:'#45484c' },
     }},
   },
 };
@@ -730,7 +762,7 @@ const QUICK={
   ],
 };
 
-const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',
+const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:false,
   st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true}},
   v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna'},
   qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:true,kominy:2,schody:true,dzialowe:true,desk:true,okna:4,podb:true,rynny:true,obr:true},
@@ -739,26 +771,86 @@ let S;
 try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
 if(!S||!S.st)S=structuredClone(DEF);
 for(const k of ['st','v','qk'])S[k]=Object.assign({},DEF[k],S[k]);
-if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;
+if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;if(!(S.ksztalt in {klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1,plaski:1}))S.ksztalt='klasyczny';S.garaz=!!S.garaz;
 const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
 
-// Ilości z trybu szybkiego (szacunek z powierzchni zabudowy)
+// ===== Typy domów: bryła i dach. Własne, ogólne typy (nie kopie projektów katalogowych) =====
+// kat: [min, max, domyślny] w stopniach; r: proporcja długość/szerokość; ov: okap; og: wysunięcie przy szczycie (m)
+const TYPY={
+  klasyczny:{nazwa:'Klasyczny, dach dwuspadowy',kr:'Dwuspadowy',dach:'gable',kat:[25,50,40],r:1.5,ov:.6,og:.45,pokr:['ceramiczna','betonowa','blachodach','rabek'],kond:['parter','poddasze','pietro']},
+  kopertowy:{nazwa:'Dach kopertowy (czterospadowy)',kr:'Kopertowy',dach:'hip',kat:[18,40,30],r:1.35,ov:.7,og:.7,pokr:['ceramiczna','betonowa','blachodach','rabek'],kond:['parter','poddasze','pietro']},
+  stodola:{nazwa:'Nowoczesna stodoła',kr:'Stodoła',dach:'gable',kat:[35,50,42],r:0,ov:.12,og:.12,pokr:['rabek','blachodach','ceramiczna','betonowa'],kond:['parter','poddasze','pietro'],nowoczesny:true},
+  L:{nazwa:'Dom w kształcie L',kr:'Kształt L',dach:'L',kat:[25,50,38],r:0,ov:.5,og:.5,pokr:['ceramiczna','betonowa','blachodach','rabek'],kond:['parter','poddasze','pietro']},
+  jednospadowy:{nazwa:'Nowoczesny, dach jednospadowy',kr:'Jednospadowy',dach:'mono',kat:[5,20,10],r:1.6,ov:.5,og:.3,pokr:['rabek','blachodach','papa'],kond:['parter','pietro'],nowoczesny:true},
+  plaski:{nazwa:'Nowoczesny, dach płaski',kr:'Płaski dach',dach:'flat',kat:[3,3,3],r:1.45,ov:0,og:0,pokr:['papa'],kond:['parter','pietro'],nowoczesny:true},
+};
+const GAR={w:6.2,d:6.8};   // garaż dwustanowiskowy dobudowany z boku (ok. 42 m²)
+// Geometria domu: wspólna dla wyceny i modelu 3D. o = {A, typ, ksztalt, kat, garaz}, opcjonalnie H (płynna zmiana w 3D)
+function houseGeom(o){
+  const T=TYPY[o.ksztalt]||TYPY.klasyczny,K=o.ksztalt in TYPY?o.ksztalt:'klasyczny';
+  const A=Math.max(30,Math.min(600,+o.A||120)),typ=T.kond.includes(o.typ)?o.typ:'pietro';
+  const kat=Math.max(T.kat[0],Math.min(T.kat[1],+o.kat||T.kat[2])),tn=Math.tan(kat*Math.PI/180),cs=Math.cos(kat*Math.PI/180);
+  const fl=typ==='pietro'?2:1,knee=typ==='poddasze'?1:0,H=o.H||fl*2.8+knee,ov=T.ov,og=T.og;
+  const blocks=[];let foot,w,d;
+  if(K==='L'){d=Math.sqrt(A/2.3);const w1=1.7*d,p=.6*d,wx0=w1/2-d,xc=w1/2-d/2;w=w1;
+    blocks.push({x0:-w1/2,x1:wx0,z0:-d/2,z1:d/2,dach:'gable',ax:'x',e0:-w1/2-og,e1:xc});
+    blocks.push({x0:wx0,x1:w1/2,z0:-d/2,z1:d/2+p,dach:'gable',ax:'z',e0:-d/2-og,e1:d/2+p+og});
+    foot=[[-w1/2,-d/2],[w1/2,-d/2],[w1/2,d/2+p],[wx0,d/2+p],[wx0,d/2],[-w1/2,d/2]];
+  }else{
+    if(K==='stodola'){d=Math.max(6.5,Math.min(9,Math.sqrt(A/2.3)));w=A/d}else{d=Math.sqrt(A/T.r);w=T.r*d}
+    blocks.push({x0:-w/2,x1:w/2,z0:-d/2,z1:d/2,dach:T.dach,ax:'x',e0:-w/2-og,e1:w/2+og});
+    foot=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];
+  }
+  for(const b of blocks){b.ov=ov;b.og=og;b.tn=tn;const span=b.ax==='x'?b.z1-b.z0:b.x1-b.x0;b.rise=b.dach==='mono'?span*tn:b.dach==='flat'?0:span/2*tn}
+  const units=[{kind:'dom',H,foot,blocks}];
+  // garaż: z boku domu (-x), przód w linii frontu
+  let gar=null;
+  if(o.garaz){const xm=Math.min(...foot.map(p=>p[0])),zf=d/2,gd=Math.min(GAR.d,d),gw=GAR.w,flat=T.nowoczesny,Hg=flat?3:2.8;
+    const b={x0:xm-gw,x1:xm,z0:zf-gd,z1:zf,dach:flat?'flat':T.dach==='hip'?'hip':'gable',ax:'z',ov:flat?0:Math.min(ov,.5),og:flat?0:Math.min(og,.5),tn};
+    b.e0=b.z0-b.og;b.e1=b.z1+b.og;b.rise=b.dach==='flat'?0:gw/2*tn;
+    gar={kind:'garaz',H:Hg,foot:[[b.x0,b.z0],[b.x1,b.z0],[b.x1,b.z1],[b.x0,b.z1]],blocks:[b],open:[1]};units.push(gar)}
+  // ilości do wyceny
+  const per=f=>f.reduce((s,p,i)=>{const q=f[(i+1)%f.length];return s+Math.hypot(q[0]-p[0],q[1]-p[1])},0);
+  const area=f=>Math.abs(f.reduce((s,p,i)=>{const q=f[(i+1)%f.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;
+  const Ah=area(foot),Ph=per(foot),S=(d/2+ov)/cs,hip=(d/2+ov)*Math.sqrt(2+tn*tn);
+  let roofProj,eaves=0,rakes=0,ridge=0,hips=0,valleys=0,gutters=0,gables=0,coping=0,extraWall=0;
+  const dach=T.dach;
+  if(dach==='gable'){roofProj=(w+2*og)*(d+2*ov);eaves=2*(w+2*og);rakes=4*S;ridge=w+2*og;gables=d*d*tn/2;gutters=K==='stodola'?eaves:eaves}
+  else if(dach==='hip'){roofProj=(w+2*ov)*(d+2*ov);eaves=2*(w+d+4*ov);hips=4*hip;ridge=Math.max(0,w-d);gutters=eaves}
+  else if(dach==='mono'){roofProj=(w+2*og)*(d+2*ov);eaves=2*(w+2*og);rakes=2*(d+2*ov)/cs;gutters=w+2*og;extraWall=d*tn*(w+d)}
+  else if(dach==='flat'){roofProj=Ah;coping=Ph;gutters=Ph*.3;extraWall=Ph*.8}
+  else{ // L
+    const b=blocks[0],c=blocks[1],p=c.z1-d/2,e1=(c.x0-ov)-(b.x0-og),Lw=c.z1-c.z0+2*og;
+    // rzut połaci: główna część + skrzydło, minus fragment głównej połaci schowany pod skrzydłem
+    roofProj=(b.e1-b.e0)*(d+2*ov)+Lw*(d+2*ov)-(d/2+ov)*(d+2*ov);
+    eaves=2*e1+Lw+p;rakes=6*S;ridge=(b.e1-b.e0)+Lw;valleys=2*hip;gables=3*d*d*tn/4;gutters=eaves}
+  let roofA=dach==='flat'?0:roofProj/cs,Ag=0,Pg=0,gWall=0,gRoof=0,gFlat=0;
+  if(gar){const b=gar.blocks[0],gw=b.x1-b.x0,gd=b.z1-b.z0;Ag=gw*gd;Pg=2*gw;gWall=(2*gw+gd)*gar.H;
+    if(b.dach==='flat'){gFlat=Ag;coping+=2*gw+gd;gWall+=(2*gw+gd)*.6;gutters+=3}
+    else if(b.dach==='hip'){gRoof=(gw+2*b.ov)*(gd+2*b.ov)/cs;eaves+=gw+2*gd;hips+=2*(gw/2+b.ov)*Math.sqrt(2+tn*tn);ridge+=Math.max(0,gd-gw);gutters+=gd+gw}
+    else{gRoof=(gw+2*b.ov)*(gd+2*b.og)/cs;gWall+=gw*gw*tn/2;eaves+=gd+2*b.og;rakes+=4*(gw/2+b.ov)/cs;ridge+=gd+2*b.og;gutters+=gd+2*b.og}}
+  return {K,T,typ,kat,tn,fl,knee,H,w,d,units,dach,Ah,Ph,Ag,Pg,A:Ah+Ag,P:Ph+Pg,
+    walls:Ph*(fl===2?5.6:2.8)+gables+extraWall+gWall,roofA:roofA+gRoof,flatA:(dach==='flat'?Ah:0)+gFlat,
+    eaves,rakes,ridge,hips,valleys,gutters,coping,soffit:dach==='flat'?0:Math.max(0,roofProj-Ah)};
+}
+window.houseGeom=houseGeom;window.TYPY=TYPY;
+
+// Ilości z trybu szybkiego: liczone z geometrii wybranego typu domu (dach, szczyty, attyka, garaż)
 function estimate(){
-  const A=Math.max(30,+S.A||0),side=Math.sqrt(A),P=4*side*1.1,t=S.typ,Q=S.qk,r=x=>Math.round(x);
-  const kond=t==='pietro'?2:1, trad=Q.fundTyp==='trad';
-  const lawy=P*1.35;
-  const murH=t==='pietro'?5.6:2.8;
-  const kat=Math.min(60,Math.max(10,+S.kat||40))*Math.PI/180;   // kąt dachu
-  const szczyt=t==='parter'?0:A*Math.tan(kat)/3;                 // dwie ściany szczytowe
-  const R=A*1.2/Math.cos(kat);                                   // połać z okapami
+  const g=houseGeom(S),t=g.typ,Q=S.qk,r=x=>Math.round(x),kond=g.fl,trad=Q.fundTyp==='trad',A=g.A;
+  const P=g.P*(g.K==='L'?1.03:1.08);                 // obwód z drobnymi uskokami
+  const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
     chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, plyta:trad?0:r(A),
-    kanal:Q.kanal?r(25+A*0.05):0, chudyPos:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
-    murZew:r(P*murH*0.85+szczyt), murDz:Q.dzialowe?r(A*0.5*kond):0, komin:+Q.kominy||0, slupy:r(3*kond+2),
-    podciag:r(side*0.8), wieniec:r(P*(t==='parter'?1:2)), strop:t==='parter'?0:r(A*0.95),
-    schody:t!=='parter'&&Q.schody?1:0, kolank:t==='poddasze'?r(P*0.55):0,
-    wiezba:r(R), desk:Q.desk?r(R):0, membr:r(R), pokr:r(R), podb:Q.podb?r(P*0.6):0,
-    rynny:Q.rynny?r(P*0.6):0, oknaD:+Q.okna||0, obrKom:Q.obr?(+Q.kominy||0):0, obrOkap:Q.obr?r(P*0.9):0,
+    kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
+    murZew:r(g.walls*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(3*kond+2+(g.Ag?2:0)),
+    podciag:r(Math.sqrt(g.Ah)*0.8), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
+    strop:r((t==='parter'?0:g.Ah*0.95)+g.flatA*0.95),
+    schody:t!=='parter'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
+    wiezba:r(g.roofA), desk:Q.desk?r(g.roofA):0, membr:r(g.roofA), pokr:r(g.roofA+g.flatA),
+    ocDach:r(g.flatA), podb:Q.podb?r(g.soffit):0,
+    rynny:Q.rynny?r(g.gutters):0, oknaD:flat?0:+Q.okna||0, obrKom:Q.obr?(+Q.kominy||0):0,
+    obrOkap:Q.obr?r(g.eaves+g.rakes+g.coping):0, kalen:r(g.ridge+g.hips), kosze:r(g.valleys),
   };
 }
 
@@ -788,7 +880,7 @@ function renderStages(){
   $('stages').innerHTML=STAWKI.etapy.map(e=>{
     const s=S.st[e.id];
     const vars=stageVar[e.id].map(k=>{const w=STAWKI.warianty[k];
-      return `<label class="f"><span>${w.nazwa}</span><select data-v="${k}">${Object.entries(w.opcje).map(([ok,o])=>`<option value="${ok}" ${S.v[k]===ok?'selected':''}>${o.nazwa}</option>`).join('')}</select></label>`}).join('');
+      return `<label class="f"><span>${w.nazwa}</span><select data-v="${k}">${Object.entries(w.opcje).map(([ok,o])=>`<option value="${ok}" ${S.v[k]===ok?'selected':''} ${k==='pokrycie'&&!TYPY[S.ksztalt].pokr.includes(ok)?'disabled':''}>${o.nazwa}</option>`).join('')}</select></label>`}).join('');
     const quick=det?'':QUICK[e.id].map(f=>f.t==='yn'?yn(f.k,S.qk[f.k],f.l)
       :f.t==='num'?`<label class="f"><span>${f.l}</span><div class="unit"><input type="number" min="0" max="30" inputmode="numeric" data-qk="${f.k}" value="${S.qk[f.k]}"><em>${f.u}</em></div></label>`
       :`<label class="f"><span>${f.l}</span><select data-qk="${f.k}">${Object.entries(f.o).map(([ok,ol])=>`<option value="${ok}" ${S.qk[f.k]===ok?'selected':''}>${ol}</option>`).join('')}</select></label>`).join('');
@@ -806,6 +898,7 @@ function renderStages(){
 }
 
 function update(){
+  fitType();
   if(S.mode==='quick')S.q=estimate();
   const {out,lo,hi}=calc();
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
@@ -824,13 +917,19 @@ function update(){
   const rc=STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].kolor;$('roof').setAttribute('fill',rc);$('roof2').setAttribute('fill',rc);
   // model 3D i suwaki w nagłówku
   const set=(el,v)=>{if(document.activeElement!==el)el.value=v};
-  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);set($('hTyp'),S.typ);set($('hPokr'),S.v.pokrycie);
-  $('aOut').textContent=fmt(S.A)+' m²';$('kOut').textContent=S.kat+'°';$('eOut').textContent=ELEW_N[S.elew]||'';
-  for(const b of document.querySelectorAll('#segTyp button'))b.setAttribute('aria-pressed',b.dataset.typ===S.typ);
+  const T=TYPY[S.ksztalt],fixed=T.kat[0]===T.kat[1];
+  for(const el of[$('rK'),$('hK')]){el.min=T.kat[0];el.max=T.kat[1];el.disabled=fixed}
+  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);set($('hTyp'),S.typ);set($('hPokr'),S.v.pokrycie);set($('hKsz'),S.ksztalt);$('hGar').checked=S.garaz;
+  for(const o of $('hTyp').options)o.disabled=!T.kond.includes(o.value);
+  for(const o of $('hPokr').options)o.disabled=!T.pokr.includes(o.value);
+  for(const b of document.querySelectorAll('#typy button'))b.setAttribute('aria-pressed',b.dataset.k===S.ksztalt);
+  $('garChip').setAttribute('aria-pressed',S.garaz);$('tOut').textContent=T.nazwa;
+  $('aOut').textContent=fmt(S.A)+' m²';$('kOut').textContent=fixed?'płaski':S.kat+'°';$('eOut').textContent=ELEW_N[S.elew]||'';
+  for(const b of document.querySelectorAll('#segTyp button')){b.setAttribute('aria-pressed',b.dataset.typ===S.typ);b.disabled=!T.kond.includes(b.dataset.typ)}
   for(const b of document.querySelectorAll('#swElew button'))b.setAttribute('aria-pressed',b.dataset.e===S.elew);
-  for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',S.st[b.dataset.st].on);
+  for(const b of document.querySelectorAll('#chips [data-st]'))b.setAttribute('aria-pressed',S.st[b.dataset.st].on);
   const W=STAWKI.warianty;
-  window.domStan={A:S.A,typ:S.typ,kat:S.kat,elew:S.elew,on:{fund:on('fund'),mury:on('mury'),dach:on('dach')},
+  window.domStan={A:S.A,typ:S.typ,kat:S.kat,elew:S.elew,ksztalt:S.ksztalt,garaz:S.garaz,on:{fund:on('fund'),mury:on('mury'),dach:on('dach')},
     murKolor:W.sciany.opcje[S.v.sciany].kolor,pokr:S.v.pokrycie,dachKolor:W.pokrycie.opcje[S.v.pokrycie].kolor,
     kominy:on('mury')?+S.q.komin||0:0,okna:+S.q.oknaD||0};
   dispatchEvent(new CustomEvent('dom:zmiana',{detail:window.domStan}));
@@ -844,8 +943,8 @@ function update(){
 
 let msgTouched=false;
 function summary(out,lo,hi){
-  const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ];
-  const L=[`Dom ${typ}, ok. ${S.A} m² zabudowy, dach dwuspadowy ${S.kat}°.`];
+  const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ],T=TYPY[S.ksztalt];
+  const L=[`Typ: ${T.nazwa}${S.garaz?', z garażem dwustanowiskowym':''}.`,`Dom ${typ}, ok. ${S.A} m² zabudowy${T.dach==='flat'?'':', kąt dachu '+S.kat+'°'}.`];
   for(const o of out)if(o.s.on)L.push(`${o.e.nazwa} (${o.s.mat?'z materiałem':'tylko robocizna'}): ${zl(o.a)} – ${zl(o.b)}`);
   L.push(`Ściany: ${STAWKI.warianty.sciany.opcje[S.v.sciany].nazwa}; strop: ${STAWKI.warianty.strop.opcje[S.v.strop].nazwa}; pokrycie: ${STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].nazwa}.`);
   L.push(`Razem orientacyjnie: ${zl(lo)} – ${zl(hi)} brutto.`);
@@ -855,17 +954,30 @@ function fillMsg(out,lo,hi){if(!msgTouched)$('fMsg').value='Dzień dobry, prosz�
 $('fMsg').addEventListener('input',()=>{msgTouched=true});
 
 function setMode(m){S.mode=m;$('mQuick').setAttribute('aria-pressed',m==='quick');$('mDet').setAttribute('aria-pressed',m==='det');
-  $('houseNote').textContent=m==='det'?'Ilości startowe policzyliśmy z powierzchni. Popraw je według projektu. Zmiana powierzchni, rodzaju domu albo powrót do trybu szybkiego przeliczy je od nowa.':'Na tej podstawie liczymy ilości. W trybie szczegółowym możesz je poprawić według projektu.';
+  $('houseNote').textContent=m==='det'?'Ilości startowe policzyliśmy z powierzchni. Popraw je według projektu. Zmiana powierzchni, typu domu, garażu albo powrót do trybu szybkiego przeliczy je od nowa.':'Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.';
   if(m==='quick')S.q=estimate();renderStages();update()}
 $('mQuick').onclick=()=>setMode('quick');
 $('mDet').onclick=()=>setMode('det');
 
+// Typ domu: pilnuje, żeby kondygnacje, kąt i pokrycie pasowały do bryły
+function fitType(){const T=TYPY[S.ksztalt]||TYPY.klasyczny;
+  if(!T.kond.includes(S.typ))S.typ='pietro';
+  S.kat=Math.max(T.kat[0],Math.min(T.kat[1],+S.kat||T.kat[2]));
+  if(!T.pokr.includes(S.v.pokrycie))S.v.pokrycie=T.pokr[0];
+  if(T.dach!=='flat'&&S.v.pokrycie==='papa'&&S.ksztalt!=='jednospadowy')S.v.pokrycie=T.pokr[0];}
+function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.ksztalt=k;S.kat=T.kat[2];
+  if(!T.pokr.includes(S.v.pokrycie)||k==='stodola'||k==='jednospadowy')S.v.pokrycie=T.pokr[0];
+  if(S.mode==='det')S.q=estimate();renderStages();update()}
+$('typy').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setTyp(b.dataset.k)});
+$('hKsz').addEventListener('change',e=>setTyp(e.target.value));
+$('garChip').addEventListener('click',()=>{setHouse({garaz:!S.garaz})});
+$('hGar').addEventListener('change',e=>setHouse({garaz:e.target.checked}));
 // Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
 function setHouse(p){Object.assign(S,p);if(S.mode==='det'){S.q=estimate();renderStages()}update()}
 $('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
 $('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
 $('hTyp').addEventListener('change',e=>setHouse({typ:e.target.value}));
-$('hK').addEventListener('change',e=>setHouse({kat:Math.min(60,Math.max(10,Math.round(+e.target.value)||40))}));
+$('hK').addEventListener('change',e=>setHouse({kat:Math.round(+e.target.value)||TYPY[S.ksztalt].kat[2]}));
 $('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
 $('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(b)setHouse({typ:b.dataset.typ})});
 $('hPokr').innerHTML=Object.entries(STAWKI.warianty.pokrycie.opcje).map(([k,o])=>`<option value="${k}">${o.nazwa}</option>`).join('');
@@ -985,6 +1097,12 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {Sky} from 'three/addons/objects/Sky.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 {
 /* ===== Widok 3D domu: dane przychodzą z kalkulatora (window.domStan + zdarzenie 'dom:zmiana') ===== */
 const box3d=document.getElementById('stage3d'),host=document.getElementById('v3d');
@@ -994,7 +1112,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new THREE.WebGLRenderer({antialias:!mob,powerPreference:mob?'low-power':'high-performance'});
 R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:2));
 R.shadowMap.enabled=true;R.shadowMap.type=mob?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
-R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.62;
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=.9;
 host.appendChild(R.domElement);
 host.hidden=false;box3d.classList.add('on3d');
 
@@ -1016,7 +1134,7 @@ if(coarse){
 }else hint.textContent='Przeciągnij myszą, żeby obrócić dom';
 
 // ---------- Niebo, słońce, odbicia ----------
-const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-30),THREE.MathUtils.degToRad(62));
+const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-34),THREE.MathUtils.degToRad(32));
 const sky=new Sky();sky.scale.setScalar(2000);
 Object.assign(sky.material.uniforms,{});
 const su=sky.material.uniforms;su.turbidity.value=4.5;su.rayleigh.value=1.1;su.mieCoefficient.value=.004;su.mieDirectionalG.value=.86;su.sunPosition.value.copy(sunDir);
@@ -1024,11 +1142,11 @@ scene.add(sky);
 { // otoczenie do odbić w szybach i miękkiego światła z nieba
   const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene(),s2=new Sky();s2.material=sky.material;s2.scale.setScalar(50);es.add(s2);
   const gr=new THREE.Mesh(new THREE.CircleGeometry(40,24),new THREE.MeshBasicMaterial({color:0x8d9a78}));gr.rotation.x=-Math.PI/2;gr.position.y=-3;es.add(gr);
-  scene.environment=pm.fromScene(es,.04,.1,200).texture;scene.environmentIntensity=.55;pm.dispose();
+  scene.environment=pm.fromScene(es,.04,.1,200).texture;scene.environmentIntensity=.42;pm.dispose();
 }
 const HAZE=0xb9c9d6;scene.fog=new THREE.Fog(HAZE,70,780);
-scene.add(new THREE.HemisphereLight(0xcfe0f0,0x4d4a3a,.35));
-const sun=new THREE.DirectionalLight(0xffeedb,4.2);
+scene.add(new THREE.HemisphereLight(0xcfe0f0,0x4d4a3a,.2));
+const sun=new THREE.DirectionalLight(0xfff0dc,6.5);
 sun.position.copy(sunDir).multiplyScalar(60);sun.castShadow=true;
 const sm=mob?1024:2048;sun.shadow.mapSize.set(sm,sm);
 Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:10,far:120});
@@ -1102,6 +1220,12 @@ const TX={
   rabek:col=>mkT('rabek'+col,[1.05,1],(g,h,S)=>{g.fillStyle=col;g.fillRect(0,0,S,S);const bw=S/2;
     for(let c=0;c<2;c++){const x=c*bw;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x,0,S/90,S);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x+S/90,0,S/120,S);
       h.fillStyle='#ffffff';h.fillRect(x,0,S/60,S);g.fillStyle='rgba(255,255,255,.03)';g.fillRect(x+bw*.3,0,bw*.3,S)}grain(g,S,4)}),
+  papa:col=>mkT('papa'+col,[2,2],(g,h,S)=>{g.fillStyle=col;g.fillRect(0,0,S,S);grain(g,S,22);
+    for(let i=0;i<S*2;i++){g.fillStyle=`rgba(255,255,255,${.04*rnd()})`;g.fillRect(rnd()*S,rnd()*S,2,2)}
+    g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,S/2,S,S/120);g.fillRect(0,0,S,S/120);grain(h,S,50)}),
+  brama:()=>mkT('brama',[1,.5],(g,h,S)=>{g.fillStyle='#3a3d40';g.fillRect(0,0,S,S);h.fillStyle='#909090';h.fillRect(0,0,S,S);
+    for(const y of[0,S/2]){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,y,S,S/40);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,y+S/40,S,S/60);h.fillStyle='#202020';h.fillRect(0,y,S,S/30)}
+    grain(g,S,6)}),
   beton:()=>mkT('beton',[2,2],(g,h,S)=>{g.fillStyle='#a5a49f';g.fillRect(0,0,S,S);
     for(let i=0;i<300;i++){const x=rnd()*S,y=rnd()*S,r=2+rnd()*S/12;tile4(S,x,y,(a,b)=>{g.fillStyle=`rgba(${rnd()<.5?'0,0,0':'255,255,255'},.025)`;g.beginPath();g.arc(a,b,r,0,7);g.fill()})}
     g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,S/2,S,2);grain(g,S,22);grain(h,S,70)}),
@@ -1145,7 +1269,8 @@ const M={
   conc:withT(std(0xffffff,{roughness:.95}),TX.beton(),1.2),ring:withT(std(0xd8d8d4,{roughness:.95}),TX.beton(),1),
   plinth:std(0xffffff,{roughness:.9}),wall:std(0xffffff,{roughness:.92}),roof:std(0xffffff,{roughness:.7}),
   soffit:withT(std(0xe8dccb,{roughness:.8}),TX.deska('#a57a52'),.6),fascia:std(0x3b3f43,{roughness:.6}),ridge:std(0xffffff,{roughness:.65}),
-  frame:std(0x34383c,{roughness:.45}),glass:std(0xa9bccb,{roughness:.03,metalness:1,envMapIntensity:2.2}),hole:std(0x16181a,{roughness:1}),
+  frame:std(0x2f3235,{roughness:.45}),glass:std(0x44525c,{roughness:.03,metalness:.8,envMapIntensity:1.8}),hole:std(0x16181a,{roughness:1}),
+  inside:std(0x2e2925,{roughness:1,side:THREE.BackSide,envMapIntensity:.12}),gdoor:withT(std(0xffffff,{roughness:.45,metalness:.35}),TX.brama(),1.2),
   sill:std(0x4c5054,{roughness:.35,metalness:.55}),door:withT(std(0xffffff,{roughness:.55}),TX.drewno(),.5),inox:std(0xd6dadd,{roughness:.25,metalness:1}),
   brick:withT(std(0xffffff,{roughness:.85}),TX.klinkier(),1.5),cap:std(0x4b4f53,{roughness:.5,metalness:.4}),
   gutter:std(0x3d4246,{roughness:.35,metalness:.6}),kostka:withT(std(0xffffff,{roughness:.9}),TX.kostka(),2),
@@ -1254,111 +1379,244 @@ function buildPlot(PX,PZ,gx){
   tree(gPlot,-PX+3.2,PZ-3.6,'l',1,true);tree(gPlot,PX-3,-PZ+3.4,'s',.9,true);
 }
 
-// ---------- Bryła: trzy grupy = trzy etapy wyceny + otoczenie ----------
+// ---------- Bryła: grupy = etapy wyceny + otoczenie ----------
 const gF=new THREE.Group(),gM=new THREE.Group(),gR=new THREE.Group(),gD=new THREE.Group(),gS=new THREE.Group();scene.add(gF,gM,gR,gD,gS);
-const FT=.6,FLOOR=2.8,KNEE=1.0;
+const FT=.6,FLOOR=2.8,WT=.3,TR=.3,RT=.22,ATT=.8,V3=THREE.Vector3,V2=THREE.Vector2;
 function clear(g){for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];c.traverse(o=>{if(o.geometry)o.geometry.dispose()});g.remove(c)}}
+let RAW=false,G=null,MOD=false;
 
-// element przy ścianie: u = przesunięcie wzdłuż ściany, a = szerokość, dep = grubość, out = odsunięcie od lica
-function part(g,mat,face,cx,cy,cz,u,a,h,dep,out){const sg=face[1]==='+'?1:-1;
-  return face[0]==='z'?mesh(bx(a,h,dep),mat,g,cx+u,cy,cz+sg*out):mesh(bx(dep,h,a),mat,g,cx+sg*out,cy,cz+u)}
-let RAW=false;
-function win(g,x,y,z,ww,hh,face){
-  if(RAW){part(g,M.hole,face,x,y,z,0,ww,hh,.04,.005);part(g,M.ring,face,x,y+hh/2+.12,z,0,ww+.5,.24,.04,.012);return}
-  part(g,M.frame,face,x,y,z,0,ww,hh,.07,.02);
-  part(g,M.glass,face,x,y,z,0,ww-.16,hh-.16,.02,.05);
-  if(ww>1.25)part(g,M.frame,face,x,y,z,0,.07,hh-.1,.03,.07);
-  part(g,M.sill,face,x,y-hh/2-.02,z,0,ww+.14,.04,.24,.1);
+// --- pomocnicze: wielokąty rzutu (x,z) ---
+const inPoly=(f,x,z)=>{let c=false;for(let i=0,j=f.length-1;i<f.length;j=i++){const [xi,zi]=f[i],[xj,zj]=f[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c};
+function edgesOf(f){const E=[];for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
+  let nx=dz/L,nz=-dx/L;const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(inPoly(f,mx+nx*.05,mz+nz*.05))nx=-nx,nz=-nz;E.push({a,b,L,nx,nz,i})}return E}
+function offsetPoly(f,dd){const E=edgesOf(f);return f.map((p,i)=>{const e0=E[(i-1+f.length)%f.length],e1=E[i];return [p[0]+(e0.nx+e1.nx)*dd,p[1]+(e0.nz+e1.nz)*dd]})}
+function flatPoly(f,y,mat,par,ord=0){const sh=new THREE.Shape(f.map(p=>new V2(p[0],-p[1])));const g=new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(g,mat);m.position.y=y;m.receiveShadow=true;m.renderOrder=ord;m.userData.mat=mat;par.add(m);return m}
+function prism(f,y0,h,mat,par){const sh=new THREE.Shape(f.map(p=>new V2(p[0],-p[1])));const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false}).rotateX(-Math.PI/2);return mesh(g,mat,par,0,y0,0)}
+function rod(par,mat,a,b,r,seg=10){const d=new V3().subVectors(b,a),L=d.length(),m=mesh(new THREE.CylinderGeometry(r,r,L,seg),mat,par);m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new V3(0,1,0),d.normalize());return m}
+
+// --- dach: wysokość nad koroną muru; (a,b) = wzdłuż kalenicy / w poprzek ---
+const AB=(b,x,z)=>b.ax==='x'?[x,z]:[z,x],XZ=(b,a,c)=>b.ax==='x'?[a,c]:[c,a];
+const rng=b=>b.ax==='x'?{a0:b.x0,a1:b.x1,b0:b.z0,b1:b.z1}:{a0:b.z0,a1:b.z1,b0:b.x0,b1:b.x1};
+function roofY(b,x,z){const [a,c]=AB(b,x,z),r=rng(b),hs=(r.b1-r.b0)/2,cb=(r.b0+r.b1)/2;
+  if(b.dach==='flat')return .25;if(b.dach==='mono')return TR+(r.b1-c)*b.tn;
+  let h=(hs-Math.abs(c-cb))*b.tn;if(b.dach==='hip'){const hl=(r.a1-r.a0)/2,ca=(r.a0+r.a1)/2;h=Math.min(h,(hl-Math.abs(a-ca))*b.tn)}return TR+h}
+function under(b,x,z){const e=.02;if(x<b.x0-e||x>b.x1+e||z<b.z0-e||z>b.z1+e)return -1;return b.dach==='flat'?ATT:Math.max(0,roofY(b,x,z)-TR)}
+const wallTop=(u,x,z)=>u.H+Math.max(0,...u.blocks.map(b=>under(b,x,z)));
+
+// połać: wielokąt górnej powierzchni (punkty 3D) -> pokrycie + płyta z podbitką i czołem
+function roofPlane(g,pts,nWin=0){
+  const P=pts.map(p=>new V3(p[0],p[1],p[2]));
+  const n=new V3().subVectors(P[1],P[0]).cross(new V3().subVectors(P[2],P[0])).normalize();if(n.y<0)n.negate();
+  const u=new V3(-n.z,0,n.x);if(u.lengthSq()<1e-6)u.set(1,0,0);u.normalize();const v=new V3().crossVectors(n,u),o=P[0];
+  let p2=P.map(p=>{const q=p.clone().sub(o);return new V2(q.dot(u),q.dot(v))});if(THREE.ShapeUtils.isClockWise(p2))p2.reverse();
+  const sh=new THREE.Shape(p2),grp=new THREE.Group();grp.matrixAutoUpdate=false;grp.matrix.makeBasis(u,v,n).setPosition(o);g.add(grp);
+  mesh(new THREE.ShapeGeometry(sh),M.roof,grp);
+  mesh(new THREE.ExtrudeGeometry(sh,{depth:RT,bevelEnabled:false}).translate(0,0,-RT-.004),[M.soffit,M.fascia],grp);
+  if(nWin>0){const vs=p2.map(p=>p.y),v0=Math.min(...vs),v1=Math.max(...vs),vy=v1-(v1-v0)*.42;let ua=1e9,ub=-1e9;
+    for(let i=0;i<p2.length;i++){const p=p2[i],q=p2[(i+1)%p2.length];if((p.y-vy)*(q.y-vy)<=0&&p.y!==q.y){const x=p.x+(q.x-p.x)*(vy-p.y)/(q.y-p.y);ua=Math.min(ua,x);ub=Math.max(ub,x)}}
+    ua+=1.2;ub-=1.2;if(ub>ua)for(let i=0;i<nWin;i++){const x=ua+(i+.5)*(ub-ua)/nWin;
+      mesh(new THREE.BoxGeometry(.86,1.2,.12),M.frame,grp,x,vy,.03);mesh(new THREE.BoxGeometry(.7,1.02,.04),M.glass,grp,x,vy,.08)}}
 }
-function door(g,x,z){
-  if(RAW){mesh(bx(1.1,2.25,.04),M.hole,g,x,1.125,z+.005);mesh(bx(1.6,.24,.04),M.ring,g,x,2.37,z+.012);return}
-  mesh(bx(1.16,2.3,.08),M.frame,g,x,1.15,z+.03);mesh(bx(.98,2.18,.06),M.door,g,x-.05,1.12,z+.06);
-  mesh(bx(.14,1.7,.02),M.glass,g,x+.36,1.15,z+.09);mesh(bx(.035,.9,.05),M.inox,g,x+.22,1.15,z+.12);
-  mesh(bx(1.9,.08,1),M.fascia,g,x,2.55,z+.5);
+function capLine(g,a,b){rod(g,M.ridge,new V3(...a).add(new V3(0,.05,0)),new V3(...b).add(new V3(0,.05,0)),.13,10)}
+
+// przedziały [t0,t1] linii, z wyciętymi fragmentami pod innymi bryłami
+function clipLine(p0,p1,blocks,self){let iv=[[0,1]];
+  for(const b of blocks){if(b===self)continue;const m=Math.max(b.ov,b.og)+.06,x0=b.x0-m,x1=b.x1+m,z0=b.z0-m,z1=b.z1+m;
+    // odcinek osiowy: liczymy t wejścia/wyjścia
+    let t0=0,t1=1;const d=[p1[0]-p0[0],p1[1]-p0[1]],lo=[x0,z0],hi=[x1,z1];let ok=true;
+    for(let k=0;k<2;k++){if(Math.abs(d[k])<1e-9){if(p0[k]<lo[k]||p0[k]>hi[k])ok=false}else{let a=(lo[k]-p0[k])/d[k],c=(hi[k]-p0[k])/d[k];if(a>c)[a,c]=[c,a];t0=Math.max(t0,a);t1=Math.min(t1,c)}}
+    if(!ok||t0>=t1)continue;iv=iv.flatMap(([s,e])=>{const r=[];if(t0>s)r.push([s,Math.min(e,t0)]);if(t1<e)r.push([Math.max(s,t1),e]);return r.filter(q=>q[1]-q[0]>1e-3)})}
+  return iv}
+
+function buildRoof(u,g,allBlocks,winBudget){
+  let wl=winBudget;
+  for(const b of u.blocks){
+    const r=rng(b),cb=(r.b0+r.b1)/2,hs=(r.b1-r.b0)/2,yr=TR+hs*b.tn,ov=b.ov,P=(a,y,c)=>{const [x,z]=XZ(b,a,c);return [x,y,z]};
+    if(b.dach==='flat')continue;
+    const ye=TR-ov*b.tn,eav=[];
+    if(b.dach==='gable'){
+      const nw=b===u.blocks[0]?wl:0;wl-=nw;
+      roofPlane(g,[P(b.e0,ye,r.b1+ov),P(b.e1,ye,r.b1+ov),P(b.e1,yr,cb),P(b.e0,yr,cb)],Math.ceil(nw/2));
+      roofPlane(g,[P(b.e0,ye,r.b0-ov),P(b.e1,ye,r.b0-ov),P(b.e1,yr,cb),P(b.e0,yr,cb)],Math.floor(nw/2));
+      capLine(g,P(b.e0,yr,cb),P(b.e1,yr,cb));eav.push([b.e0,b.e1,r.b1+ov],[b.e0,b.e1,r.b0-ov]);
+    }else if(b.dach==='hip'){
+      const A0=r.a0-ov,A1=r.a1+ov,B0=r.b0-ov,B1=r.b1+ov,ca=(r.a0+r.a1)/2,hl=Math.max(hs,(r.a1-r.a0)/2),q0=ca-(hl-hs),q1=ca+(hl-hs);
+      const nw=b===u.blocks[0]?wl:0;wl-=nw;
+      roofPlane(g,[P(A0,ye,B1),P(A1,ye,B1),P(q1,yr,cb),P(q0,yr,cb)].filter((p,i,a)=>i<3||q1-q0>.01),Math.ceil(nw/2));
+      roofPlane(g,[P(A0,ye,B0),P(A1,ye,B0),P(q1,yr,cb),P(q0,yr,cb)].filter((p,i,a)=>i<3||q1-q0>.01),Math.floor(nw/2));
+      roofPlane(g,[P(A1,ye,B0),P(A1,ye,B1),P(q1,yr,cb)]);roofPlane(g,[P(A0,ye,B0),P(A0,ye,B1),P(q0,yr,cb)]);
+      if(q1-q0>.01)capLine(g,P(q0,yr,cb),P(q1,yr,cb));
+      for(const [ea,eb,q] of[[A0,B0,q0],[A0,B1,q0],[A1,B0,q1],[A1,B1,q1]])capLine(g,P(ea,ye,eb),P(q,yr,cb));
+      eav.push([A0,A1,B1],[A0,A1,B0]);
+    }else if(b.dach==='mono'){
+      const yb=TR+(r.b1-r.b0+ov)*b.tn;roofPlane(g,[P(b.e0,ye,r.b1+ov),P(b.e1,ye,r.b1+ov),P(b.e1,yb,r.b0-ov),P(b.e0,yb,r.b0-ov)],wl);wl=0;
+      eav.push([b.e0,b.e1,r.b1+ov]);
+    }
+    // rynny i rury spustowe (w stodole rynny są schowane)
+    if(G.K==='stodola')continue;
+    for(const [e0,e1,bb] of eav){const p0=XZ(b,e0,bb),p1=XZ(b,e1,bb),gy=ye-RT/Math.cos(Math.atan(b.tn))-.06,out=Math.sign(bb-cb);
+      for(const [t0,t1] of clipLine(p0,p1,allBlocks,b)){const a0=e0+(e1-e0)*t0,a1=e0+(e1-e0)*t1;if(a1-a0<.6)continue;
+        const [xa,za]=XZ(b,a0,bb+out*.06),[xb,zb]=XZ(b,a1,bb+out*.06);rod(g,M.gutter,new V3(xa,gy,za),new V3(xb,gy,zb),.075,12);
+        if(a1-a0<2.5)continue;
+        for(const ae of[a0,a1]){const ap=Math.max(r.a0+.35,Math.min(r.a1-.35,ae+(ae===a0?.4:-.4))),wb=r.b1*(out>0)+r.b0*(out<0)+out*.12;
+          const [x1,z1]=XZ(b,ap,bb),[x2,z2]=XZ(b,ap,wb);rod(g,M.gutter,new V3(x1,gy-.08,z1),new V3(x2,gy-.25,z2),.05,8);
+          rod(g,M.gutter,new V3(x2,gy-.25,z2),new V3(x2,-u.H-FT+.05,z2),.05,8)}}}
+  }
+  // dach płaski: membrana za attyką
+  if(u.blocks[0].dach==='flat'){flatPoly(offsetPoly(u.foot,-WT+.01),.25,M.roof,g);}
 }
 
-let D={};
-function dims(st){
-  const A=Math.max(30,Math.min(600,+st.A||120)),d=Math.sqrt(A/1.5),w=1.5*d,kat=Math.max(10,Math.min(60,+st.kat||40));
-  const fl=st.typ==='pietro'?2:1,H=fl*FLOOR+(st.typ==='poddasze'?KNEE:0),rise=d/2*Math.tan(kat*Math.PI/180);
-  return {w,d,H,rise,kat,fl};
+// --- otwory w ścianach ---
+const STYLE={trad:{win:[1.4,1.5,.85],back:[1.25,1.45,.9],side:[1.25,1.45,.9],taras:[2.8,2.3]},
+  mod:{win:[1.0,2.25,.12],back:[2.6,2.35,.05],side:[.9,2.25,.12],taras:[3.8,2.4],up:[2.0,1.6,.8]}};
+function covered(u,x,z,y){for(const o of G.units)if(o!==u&&inPoly(o.foot,x,z)&&y<o.H+1.2)return true;return false}
+function openingsFor(u,e,toLocal){
+  const st=MOD?STYLE.mod:STYLE.trad,O=[],L=e.L,front=e.nz>.7,back=e.nz<-.7,fl=G.fl;
+  const at=s=>{const [x,z]=toLocal.w(s);return [x,z]};
+  const top=s=>{const [x,z]=at(s);return wallTop(u,x,z)};
+  const free=(s0,s1,y0,y1)=>{for(const s of[s0,(s0+s1)/2,s1]){const [x,z]=at(s);if(covered(u,x+e.nx*.4,z+e.nz*.4,y1))return false;if(top(s)<y1+.3)return false}return s0>.45&&s1<L-.45};
+  if(u.kind==='garaz'){
+    if(front&&L>5){const w=Math.min(4.9,L-1.2),s0=(L-w)/2;O.push({s0,s1:s0+w,y0:.03,y1:2.3,kind:'gdoor'})}
+    else if(!back&&L>3){const s0=L/2-.45;if(free(s0,s0+.9,1.3,2.2))O.push({s0,s1:s0+.9,y0:1.3,y1:2.2,kind:'win'})}
+    return O}
+  const n=L<2.2?0:Math.max(1,Math.floor(L/3.3)),slot=i=>(i+.5)*L/n;
+  for(let f=0;f<fl;f++){const y=f*FLOOR;
+    for(let i=0;i<n;i++){const c=slot(i);let [w,h,sill]=front?st.win:back?st.back:st.side,kind='win';
+      if(f>0&&MOD)[w,h,sill]=back?st.up:[w,Math.min(h,2.1),.3];
+      if(front&&f===0&&e.door&&i===e.doorSlot(n)){O.push({s0:c-.55,s1:c+.55,y0:.03,y1:2.28,kind:'door'});continue}
+      if(back&&f===0&&e.taras&&i===Math.floor(n/2)){[w,h,sill]=[...st.taras,.03];kind='taras'}
+      w=Math.min(w,L/n-.5);if(w<.6)continue;
+      const o={s0:c-w/2,s1:c+w/2,y0:y+sill,y1:y+sill+h,kind};if(free(o.s0,o.s1,o.y0,o.y1))O.push(o)}}
+  // szczyt: okna poddasza / przeszklenie stodoły / pas okien przy wysokiej ścianie
+  const c=L/2,tc=top(c),room=tc-u.H;
+  if(G.K==='stodola'&&room>2&&e.nx>.7){const pts=[],m=.55,base=G.typ==='poddasze'?u.H-G.knee+.15:.03;
+    // przeszklony szczyt: wielokąt pod linią dachu
+    const s0=Math.max(.8,c-G.d*.36),s1=Math.min(L-.8,c+G.d*.36);pts.push([s0,base],[s1,base]);
+    for(let k=0;k<=8;k++){const s=s1-(s1-s0)*k/8;pts.push([s,Math.min(top(s)-m,u.H+room*.78)])}
+    if(G.typ!=='poddasze')O.length=0;O.push({poly:pts,kind:'glass',mull:5})}
+  else if(room>2.1&&!(u.blocks[0].dach==='flat')){
+    const h=Math.min(1.2,room-1.2),y0=u.H+.55;if(h>.6){const w=room>3.4?1.2:.9;if(free(c-w/2,c+w/2,y0,y0+h))O.push({s0:c-w/2,s1:c+w/2,y0,y1:y0+h,kind:'win'});
+      if(room>3.6&&G.K!=='jednospadowy'){for(const s of[c-2.2,c+2.2])if(free(s-.45,s+.45,y0,y0+h*.85))O.push({s0:s-.45,s1:s+.45,y0,y1:y0+h*.85,kind:'win'})}}}
+  return O}
+
+function frameRing(g,pts,mat,fw,z,fd){const n=pts.length;let cx=0,cy=0;pts.forEach(p=>{cx+=p[0]/n;cy+=p[1]/n});
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<.02)continue;
+    let nx=-dy/L,ny=dx/L;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;if((cx-mx)*nx+(cy-my)*ny<0)nx=-nx,ny=-ny;
+    const m=mesh(new THREE.BoxGeometry(L+fw,fw,fd),mat,g,mx+nx*fw/2,my+ny*fw/2,z);m.rotation.z=Math.atan2(dy,dx)}}
+function fillOpening(g,o){
+  const pts=o.poly||[[o.s0,o.y0],[o.s1,o.y0],[o.s1,o.y1],[o.s0,o.y1]];
+  if(RAW){if(!o.poly)mesh(new THREE.BoxGeometry(o.s1-o.s0+.5,.24,.03),M.ring,g,(o.s0+o.s1)/2,o.y1+.12,-.016);return}
+  const zF=.13,w=o.poly?0:o.s1-o.s0,cx=(o.s0+o.s1)/2;
+  if(o.kind==='door'){mesh(new THREE.BoxGeometry(w,o.y1-o.y0,.07),M.frame,g,cx,(o.y0+o.y1)/2,zF+.03);
+    mesh(new THREE.BoxGeometry(w-.14,o.y1-o.y0-.08,.06),M.door,g,cx-.02,(o.y0+o.y1)/2-.02,zF-.01);
+    mesh(new THREE.BoxGeometry(.12,1.6,.02),M.glass,g,cx+.33,1.2,zF-.05);mesh(new THREE.BoxGeometry(.03,.9,.05),M.inox,g,cx+.2,1.15,zF-.07);
+    if(!MOD)mesh(new THREE.BoxGeometry(1.9,.08,1.05),M.fascia,g,cx,o.y1+.32,-.52);
+    mesh(new THREE.BoxGeometry(.12,.22,.1),M.dark,g,cx-.85,1.95,-.05);return}
+  if(o.kind==='gdoor'){mesh(new THREE.BoxGeometry(w+.02,o.y1-o.y0,.05),M.gdoor,g,cx,(o.y0+o.y1)/2,zF);return}
+  frameRing(g,pts,M.frame,.075,zF,.09);
+  const gg=new THREE.ShapeGeometry(new THREE.Shape(pts.map(p=>new V2(-p[0],p[1]))));gg.rotateY(Math.PI);mesh(gg,M.glass,g,0,0,zF+.01,false);
+  // szprosy pionowe
+  const ys=pts.map(p=>p[1]),xs=pts.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys);
+  const nm=o.mull||(x1-x0>1.6?Math.ceil((x1-x0)/1.4)-1:x1-x0>1.25&&!MOD?1:0);
+  for(let k=1;k<=nm;k++){const x=x0+(x1-x0)*k/(nm+1);let yt=-1;
+    for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];if((p[0]-x)*(q[0]-x)<=0&&p[0]!==q[0]){const y=p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]);yt=Math.max(yt,y)}}
+    if(yt>y0)mesh(new THREE.BoxGeometry(.06,yt-y0,.07),M.frame,g,x,(y0+yt)/2,zF+.01)}
+  if(o.kind==='taras'||o.kind==='glass'&&y0<.3){}else if(y0>.25&&!o.poly)mesh(new THREE.BoxGeometry(w+.12,.035,.24),M.sill,g,cx,y0-.02,-.07);
 }
+
+// ściana wzdłuż krawędzi rzutu: kształt z linią dachu u góry + otwory, grubość WT do środka
+function buildWall(u,e,par){
+  let a=e.a,b=e.b;const dir=new V3(b[0]-a[0],0,b[1]-a[1]).normalize(),inw=new V3(-e.nx,0,-e.nz);
+  if(new V3().crossVectors(dir,new V3(0,1,0)).dot(inw)<0){[a,b]=[b,a];dir.negate()}
+  const L=e.L,w=s=>[a[0]+dir.x*s,a[1]+dir.z*s];
+  // punkty załamania linii dachu
+  const ss=new Set([0,L]);for(const bl of u.blocks){const r=rng(bl),ca=(r.a0+r.a1)/2,hs=(r.b1-r.b0)/2,hl=(r.a1-r.a0)/2;
+    for(const [k,v] of[['b',(r.b0+r.b1)/2],['a',ca-(hl-hs)],['a',ca+(hl-hs)],['a',r.a0],['a',r.a1],['b',r.b0],['b',r.b1]]){
+      const [vx,vz]=bl.ax==='x'?(k==='a'?[v,null]:[null,v]):(k==='a'?[null,v]:[v,null]);
+      const s=vx!==null&&Math.abs(dir.x)>1e-6?(vx-a[0])/dir.x:vz!==null&&Math.abs(dir.z)>1e-6?(vz-a[1])/dir.z:-1;if(s>0&&s<L)ss.add(s)}}
+  const S=[...ss].sort((p,q)=>p-q),tops=S.map(s=>{const [x,z]=w(s);return [s,wallTop(u,x,z)]});
+  const sh=new THREE.Shape([new V2(0,0),new V2(L,0),...tops.reverse().map(([s,y])=>new V2(s,y))]);
+  const ops=openingsFor(u,e,{w});
+  for(const o of ops){const pts=o.poly||[[o.s0,o.y0],[o.s1,o.y0],[o.s1,o.y1],[o.s0,o.y1]];const pp=pts.map(p=>new V2(p[0],p[1]));if(!THREE.ShapeUtils.isClockWise(pp))pp.reverse();sh.holes.push(new THREE.Path(pp))}
+  const eg=new THREE.Group();eg.matrixAutoUpdate=false;eg.matrix.makeBasis(dir,new V3(0,1,0),inw).setPosition(a[0],0,a[1]);par.add(eg);
+  mesh(new THREE.ExtrudeGeometry(sh,{depth:WT,bevelEnabled:false}),M.wall,eg);
+  for(const o of ops)fillOpening(eg,o);
+  if(RAW)for(let k=1;k<=G.fl;k++)if(k*FLOOR<u.H-.05||k===G.fl)mesh(new THREE.BoxGeometry(L+.02,.24,.03),M.ring,eg,L/2,Math.min(k*FLOOR,u.H)-.12,-.016);
+  if(u.blocks[0].dach==='flat'){const t=u.H+ATT;mesh(new THREE.BoxGeometry(L+.06,.06,WT+.1),M.cap,eg,L/2,t+.03,WT/2-.03)}
+  return {eg,ops,dir,a}}
+
+// --- wymiary i przesunięcie geometrii, żeby dom stał na środku działki ---
+function shiftG(g){const pts=g.units.flatMap(u=>u.foot),xs=pts.map(p=>p[0]),zs=pts.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2;
+  for(const u of g.units){u.foot=u.foot.map(p=>[p[0]-cx,p[1]-cz]);for(const b of u.blocks){b.x0-=cx;b.x1-=cx;b.z0-=cz;b.z1-=cz;if(b.ax==='x'){b.e0-=cx;b.e1-=cx}else{b.e0-=cz;b.e1-=cz}}}
+  const all=g.units.flatMap(u=>u.foot);g.bx=Math.max(...all.map(p=>Math.abs(p[0])));g.bz=Math.max(...all.map(p=>Math.abs(p[1])));
+  g.top=Math.max(...g.units.map(u=>u.H+Math.max(0,...u.blocks.map(b=>b.dach==='flat'?ATT:b.rise+TR))));return g}
 
 // rusztowanie (pokazuje się, gdy mury i dach rosną)
-const tubeIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.025,1,5),M.steel,420),plankIM=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.plank,60);
+const TUBES=900,PLANKS=120;
+const tubeIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.025,1,5),M.steel,TUBES),plankIM=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.plank,PLANKS);
 tubeIM.castShadow=plankIM.castShadow=true;gS.add(tubeIM,plankIM);gS.visible=false;
-function buildScaffold(w,d,H){
-  const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),top=FT+H+1;let ti=0,pi=0;
-  const tube=(a,b)=>{if(ti>=420)return;const dv=b.clone().sub(a),L=dv.length();o.position.copy(a).addScaledVector(dv,.5);o.quaternion.setFromUnitVectors(up,dv.normalize());o.scale.set(1,L,1);o.updateMatrix();tubeIM.setMatrixAt(ti++,o.matrix)};
-  const V=(x,y,z)=>new THREE.Vector3(x,y,z),lev=[];for(let y=2;y<top-.5;y+=2)lev.push(y);
-  for(const [ax,half,oth] of[['x',w/2,d/2],['z',d/2,w/2]])for(const s of[1,-1]){
-    const n=Math.ceil((2*half+2)/2.2);
-    for(const off of[.35,1.05]){const P=(t,y)=>ax==='x'?V(-half-1+t*(2*half+2)/n,y,s*(oth+off)):V(s*(oth+off),y,-half-1+t*(2*half+2)/n);
+function buildScaffold(){
+  const o=new THREE.Object3D(),up=new V3(0,1,0);let ti=0,pi=0;
+  const tube=(a,b)=>{if(ti>=TUBES)return;const dv=b.clone().sub(a),L=dv.length();o.position.copy(a).addScaledVector(dv,.5);o.quaternion.setFromUnitVectors(up,dv.normalize());o.scale.set(1,L,1);o.updateMatrix();tubeIM.setMatrixAt(ti++,o.matrix)};
+  const u=G.units[0];
+  for(const e of edgesOf(u.foot)){if(e.L<2)continue;const top=FT+u.H+1,lev=[];for(let y=2;y<top-.5;y+=2)lev.push(y);
+    const dx=(e.b[0]-e.a[0])/e.L,dz=(e.b[1]-e.a[1])/e.L,n=Math.ceil((e.L+1.4)/2.2);
+    for(const off of[.35,1.05]){const P=(t,y)=>new V3(e.a[0]+dx*(-.7+t*(e.L+1.4)/n)+e.nx*off,y,e.a[1]+dz*(-.7+t*(e.L+1.4)/n)+e.nz*off);
       for(let i=0;i<=n;i++)tube(P(i,0),P(i,top));
       for(const y of lev){tube(P(0,y),P(n,y));if(off>1)tube(P(0,y+1),P(n,y+1))}
       if(off>1)for(let i=0;i<n;i+=2)tube(P(i,0),P(i+1,Math.min(2,top)))}
-    for(const y of lev){if(pi>=60)break;const L=2*half+2;o.quaternion.identity();o.position.set(ax==='x'?0:s*(oth+.7),y+.03,ax==='x'?s*(oth+.7):0);
-      o.scale.set(ax==='x'?L:.7,.05,ax==='x'?.7:L);o.updateMatrix();plankIM.setMatrixAt(pi++,o.matrix)}}
+    for(const y of lev){if(pi>=PLANKS)break;o.quaternion.setFromUnitVectors(new V3(1,0,0),new V3(dx,0,dz));
+      o.position.set((e.a[0]+e.b[0])/2+e.nx*.7,y+.03,(e.a[1]+e.b[1])/2+e.nz*.7);o.scale.set(e.L+1.4,.05,.7);o.updateMatrix();plankIM.setMatrixAt(pi++,o.matrix)}}
   tubeIM.count=ti;plankIM.count=pi;tubeIM.instanceMatrix.needsUpdate=plankIM.instanceMatrix.needsUpdate=true;tubeIM.computeBoundingSphere();plankIM.computeBoundingSphere();
 }
 
+const gRg=[];   // dachy niższych brył (garaż) – podnoszone razem z murami
 function build(p,st){
-  clear(gF);clear(gM);clear(gR);clear(gD);
-  const {w,d,H,rise,fl}=p,kat=Math.atan2(rise,d/2);RAW=st.elew==='surowy';
-  const n=Math.max(2,Math.floor(w/3.2)),slot=i=>-w/2+(i+.5)*w/n,mid=Math.floor(n/2),dx=slot(mid);
-  // fundamenty + cokół + schody
-  mesh(bx(w+.6,.3,d+.6),M.conc,gF,0,.15,0);mesh(bx(w+.12,.3,d+.12),RAW?M.conc:M.plinth,gF,0,.45,0);
-  for(let i=0;i<3;i++)mesh(bx(1.8,.2*(3-i),.32),RAW?M.conc:M.plinth,gF,dx,.1*(3-i),d/2+.06+.16+i*.32);
-  // mury
-  mesh(bx(w,H,d),M.wall,gM,0,H/2,0);
-  mesh(bx(w-.02,.04,d-.02),M.conc,gM,0,H+.02,0);
-  if(RAW){for(let k=1;k<=fl;k++)mesh(bx(w+.05,.24,d+.05),M.ring,gM,0,k*FLOOR-.12,0);if(H>fl*FLOOR)mesh(bx(w+.05,.18,d+.05),M.ring,gM,0,H-.09,0)}
-  const tri=new THREE.Shape([new THREE.Vector2(-d/2,0),new THREE.Vector2(d/2,0),new THREE.Vector2(0,rise)]);
-  for(const s of[1,-1]){const gg=wuv(new THREE.ExtrudeGeometry(tri,{depth:.3,bevelEnabled:false}));const m=mesh(gg,M.wall,gM,s>0?w/2-.3:-w/2,H+.04,0);m.rotation.y=Math.PI/2;
-    if(s<0)m.position.x=-w/2+.3,m.rotation.y=-Math.PI/2}
-  // okna i drzwi
-  for(let f=0;f<fl;f++){const y0=f*FLOOR;
-    for(let i=0;i<n;i++){
-      if(f===0&&i===mid)door(gM,slot(i),d/2);else win(gM,slot(i),y0+1.55,d/2,1.4,1.5,'z+');
-      if(f===0&&i===mid)win(gM,slot(i),1.2,-d/2,2.8,2.3,'z-');else win(gM,slot(i),y0+1.55,-d/2,1.25,1.45,'z-');
-    }
-    for(const s of[1,-1])win(gM,s*w/2,y0+1.55,0,1.25,1.45,s>0?'x+':'x-');
+  clear(gF);clear(gM);clear(gR);clear(gD);gRg.length=0;
+  G=shiftG(window.houseGeom({...st,A:p.A,kat:p.kat,H:p.H}));RAW=st.elew==='surowy';MOD=!!G.T.nowoczesny;
+  const H=G.units[0].H,allBlocks=G.units.flatMap(u=>u.blocks);
+  let door=null;
+  for(const u of G.units){
+    // fundament + cokół
+    prism(offsetPoly(u.foot,.3),0,.3,M.conc,gF);prism(offsetPoly(u.foot,.06),.3,.3,RAW?M.conc:M.plinth,gF);
+    // wnętrze (widać je przez otwory w stanie surowym)
+    for(const b of u.blocks){const iw=b.x1-b.x0-2*WT,id=b.z1-b.z0-2*WT;if(iw>0&&id>0){const m=mesh(new THREE.BoxGeometry(iw,u.H,id),M.inside,gM,(b.x0+b.x1)/2,u.H/2,(b.z0+b.z1)/2,false);m.receiveShadow=true}}
+    const E=edgesOf(u.foot);
+    if(u.kind==='dom'){const fr=E.filter(e=>e.nz>.7).sort((p,q)=>q.L-p.L)[0],bk=E.filter(e=>e.nz<-.7).sort((p,q)=>q.L-p.L)[0];
+      if(fr){fr.door=true;fr.doorSlot=n=>Math.floor(n/2)}if(bk)bk.taras=true}
+    for(const e of E){if(u.open&&u.open.includes(e.i))continue;const r=buildWall(u,e,gM);
+      const d=r.ops.find(o=>o.kind==='door');if(d){const s=(d.s0+d.s1)/2;door={x:r.a[0]+r.dir.x*s,z:r.a[1]+r.dir.z*s,nx:e.nx,nz:e.nz}}
+      const gd=r.ops.find(o=>o.kind==='gdoor');if(gd){const s=(gd.s0+gd.s1)/2;u.gate={x:r.a[0]+r.dir.x*s,z:r.a[1]+r.dir.z*s}}}
+    // dach
+    const g=u.kind==='dom'?gR:new THREE.Group();if(g!==gR){g.userData.dh=u.H-H;gR.add(g);gRg.push(g)}
+    buildRoof(u,g,allBlocks,u.kind==='dom'?Math.min(6,st.okna||0):0);
   }
-  const gy=.95,gh=1.1;if(rise>2.2&&d/2*(1-(gy+gh/2+.15)/rise)>.6)for(const s of[1,-1])win(gM,s*w/2,H+gy,0,.9,gh,s>0?'x+':'x-');
-  // kominy
-  const roofY=z=>H+rise*(1-Math.abs(z)/(d/2));
-  for(let k=0;k<Math.min(2,st.kominy||0);k++){const x=(k?-1:1)*w*.22,z=-.9,top=roofY(z)+1.1;mesh(bx(.62,top,.62),M.brick,gM,x,top/2,z);mesh(bx(.8,.1,.8),M.cap,gM,x,top+.05,z);mesh(bx(.5,.18,.5),M.cap,gM,x,top+.19,z)}
-  // dach: połacie (wierzch = pokrycie, spód = podbitka), rynny, rury spustowe, gąsiory
-  const ov=.6,L=w+1,S=(d/2+ov)/Math.cos(kat),t=.24,ca=Math.cos(kat),sa=Math.sin(kat),okna=Math.min(6,st.okna||0);
-  const slabM=[M.fascia,M.fascia,M.roof,M.soffit,M.fascia,M.fascia];
-  for(const s of[1,-1]){const geo=bx(L,t,S);if(s<0)geo.rotateY(Math.PI);
-    const sl=mesh(geo,slabM,gR,0,rise-S/2*sa+t/2*ca,s*(S/2*ca+t/2*sa));sl.rotation.x=s*kat;
-    const cnt=s>0?Math.ceil(okna/2):Math.floor(okna/2);
-    for(let i=0;i<cnt;i++){const x=-L/2+(i+.5)*L/cnt*.8+L*.1;
-      const fr=new THREE.Mesh(bx(.86,.1,1.2),M.frame);fr.position.set(x,t/2+.03,s>0?-S*.08:S*.08);fr.castShadow=true;sl.add(fr);
-      const gl=new THREE.Mesh(bx(.7,.06,1.02),M.glass);gl.position.set(x,t/2+.07,s>0?-S*.08:S*.08);sl.add(gl);fr.userData.mat=M.frame;gl.userData.mat=M.glass}
-    const gz=s*(d/2+ov+.05),gyy=-ov*Math.tan(kat)-.08;
-    const gu=mesh(new THREE.CylinderGeometry(.08,.08,L,12),M.gutter,gR,0,gyy,gz);gu.rotation.z=Math.PI/2;
-    for(const e of[1,-1]){const px=e*(w/2-.25),len=H+FT+gyy;
-      mesh(new THREE.CylinderGeometry(.05,.05,len,10),M.gutter,gR,px,gyy-len/2,s*(d/2+.12));
-      const cn=mesh(new THREE.CylinderGeometry(.05,.05,ov,8),M.gutter,gR,px,gyy-.12,s*(d/2+.12+ov/2));cn.rotation.x=Math.PI/2}}
-  const rid=mesh(new THREE.CylinderGeometry(.15,.15,L,12),M.ridge,gR,0,rise+t/ca-.05,0);rid.rotation.z=Math.PI/2;
-  // otoczenie domu: opaska żwirowa albo plac budowy, podjazd z kostki, cień kontaktowy
-  const PX=Math.max(16,Math.round(w/2+7)),PZ=Math.max(13,Math.round(d/2+9));
-  if(RAW){flat(gD,new THREE.MeshStandardMaterial({map:TX.ziemia().map,roughness:1,transparent:true,alphaMap:BLOB,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),w+11,d+11,0,0,.02,1);
-    const px=w/2+2.6;
-    for(let i=0;i<3;i++){const pz=-d/2+1+i*1.4;mesh(bx(1,.14,1.2),M.pallet,gD,px,.07,pz);mesh(bx(.96,.85,1.16),M.wall,gD,px,.57,pz)}
+  // kominy na głównej bryle, tuż za kalenicą
+  const b0=G.units[0].blocks[0],r0=rng(b0);
+  for(let k=0;k<Math.min(2,st.kominy||0);k++){const ca=(r0.a0+r0.a1)/2+(k?-1:1)*(r0.a1-r0.a0)*.22,cb=(r0.b0+r0.b1)/2-(b0.dach==='mono'?-.8:.9);
+    const [x,z]=XZ(b0,ca,cb),top=H+(b0.dach==='flat'?ATT+.9:roofY(b0,x,z)+1.1);
+    mesh(bx(.62,top,.62),M.brick,gM,x,top/2,z);mesh(bx(.8,.1,.8),M.cap,gM,x,top+.05,z);mesh(bx(.5,.18,.5),M.cap,gM,x,top+.19,z)}
+  // schody do drzwi
+  if(door)for(let i=0;i<3;i++)mesh(bx(Math.abs(door.nz)>.5?1.8:.32,.2*(3-i),Math.abs(door.nz)>.5?.32:1.8),RAW?M.conc:M.plinth,gF,door.x+door.nx*(.22+i*.32),.1*(3-i),door.z+door.nz*(.22+i*.32));
+  // otoczenie: opaska żwirowa albo plac budowy, podjazd z kostki, cień kontaktowy
+  const PX=Math.max(16,Math.round(G.bx+7)),PZ=Math.max(13,Math.round(G.bz+9)),gate=(G.units[1]&&G.units[1].gate)||null,dx=door?door.x:0;
+  if(RAW){flat(gD,new THREE.MeshStandardMaterial({map:TX.ziemia().map,roughness:1,transparent:true,alphaMap:BLOB,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),2*G.bx+11,2*G.bz+11,0,0,.02,1);
+    const px=G.bx+2.6;
+    for(let i=0;i<3;i++){const pz=-G.bz+1+i*1.4;mesh(bx(1,.14,1.2),M.pallet,gD,px,.07,pz);mesh(bx(.96,.85,1.16),M.wall,gD,px,.57,pz)}
     const sand=new THREE.ConeGeometry(1.5,1.1,18,3),sp=sand.attributes.position;for(let k=0;k<sp.count;k++)if(sp.getY(k)<.5)sp.setX(k,sp.getX(k)*(1+(hash(k,2)-.5)*.2));sand.computeVertexNormals();
-    mesh(sand,M.sand,gD,px+.6,.55,d/2+1.4);
+    mesh(sand,M.sand,gD,px+.6,.55,G.bz+1.4);
     const mx=new THREE.Group();mesh(new THREE.CylinderGeometry(.42,.48,.65,16),M.orange,mx,0,.95,0);mesh(new THREE.CylinderGeometry(.22,.42,.4,16),M.orange,mx,0,1.47,0);
     for(const a of[0,2.1,4.2]){const l=mesh(new THREE.CylinderGeometry(.03,.03,.9,5),M.dark,mx,Math.cos(a)*.35,.42,Math.sin(a)*.35);l.rotation.set(Math.sin(a)*.25,0,-Math.cos(a)*.25)}
-    mx.rotation.z=.45;mx.position.set(-w/2-2.6,0,d/2+1.2);gD.add(mx);
-  }else flat(gD,M.zwir,w+1.4,d+1.4,0,0,.015,1);
-  const dl=PZ-(d/2+.3);flat(gD,M.kostka,3.2,dl,dx,d/2+.3+dl/2,.025,1);
-  for(const s of[-1,1])mesh(bx(.08,.1,dl),M.curb,gD,dx+s*1.64,.05,d/2+.3+dl/2);
-  flat(gD,decal(.55,BLOB),w+3.2,d+3.2,0,0,.04,3);
-  buildPlot(PX,PZ,dx);
-  if(gS.visible)buildScaffold(w,d,H);D={w,d,H};
+    mx.rotation.z=.45;mx.position.set(-G.bx-2.6,0,G.bz+1.2);gD.add(mx);
+  }else for(const u of G.units)flatPoly(offsetPoly(u.foot,.7),.015,M.zwir,gD,1);
+  if(door&&door.nz>.5){const z0=door.z+1.2,dl=PZ-z0;if(dl>.3){flat(gD,M.kostka,1.6,dl,dx,z0+dl/2,.025,1)}}
+  if(gate){const z0=gate.z+.2,dl=PZ-z0;flat(gD,M.kostka,5.2,dl,gate.x,z0+dl/2,.026,1);for(const s of[-1,1])mesh(bx(.08,.1,dl),M.curb,gD,gate.x+s*2.64,.05,z0+dl/2)}
+  // taras z deski za domem
+  if(!RAW){const bk=edgesOf(G.units[0].foot).filter(e=>e.nz<-.7).sort((p,q)=>q.L-p.L)[0];if(bk){const L=Math.min(bk.L-1,7),cx=(bk.a[0]+bk.b[0])/2;mesh(bx(L,.12,3),M.pallet,gD,cx,.06,bk.a[1]-1.5-.3)}}
+  flat(gD,decal(.55,BLOB),2*G.bx+3.2,2*G.bz+3.2,0,0,.04,3);
+  buildPlot(PX,PZ,gate?gate.x:dx);
+  if(gS.visible)buildScaffold();
   applyLooks();
 }
 
@@ -1368,29 +1626,32 @@ const P={fund:{p:0,a:null},mury:{p:0,a:null},dach:{p:0,a:null}};
 let st=null,cur=null,tgt=null,dirty=true,on={fund:true,mury:true,dach:true},sig='';
 const now=()=>performance.now()/1000;
 const ease=x=>x<0?0:x>1?1:1-(1-x)**3;
-function applyLooks(){for(const k in parts){const gh=!on[k];parts[k].traverse(o=>{if(o.isMesh&&o.userData.mat){o.material=gh?ghost:o.userData.mat;o.castShadow=!gh}})}}
-function animate(k,delay=0){const dur=still?0:1.2;P[k].a={t0:now()+delay,dur}}
+function applyLooks(){for(const k in parts){const gh=!on[k];parts[k].traverse(o=>{if(o.isMesh&&o.userData.mat){o.material=gh?ghost:o.userData.mat;o.castShadow=!gh&&o.material!==M.inside}})}}
+function animate(k,delay=0,dur=1.2){P[k].a={t0:now()+delay,dur:still?0:dur}}
 function buildAll(){let i=0;for(const k of['fund','mury','dach'])if(on[k]){P[k].p=0;animate(k,still?0:.15+i*.95);i++}else P[k].p=1}
-const roofKind={ceramiczna:'dachowka',betonowa:'dachowka',blachodach:'blacho',rabek:'rabek'};
+const roofKind={ceramiczna:'dachowka',betonowa:'dachowka',blachodach:'blacho',rabek:'rabek',papa:'papa'};
 const ELEW={surowy:null,bialy:['tynk','#eeebe4'],szary:['tynk','#a9adb0'],piaskowy:['tynk','#d8c6a5'],grafit:['tynk','#4a4e52'],drewno:['deska','#9a6a42']};
 function setMats(){
   const e=st.elew in ELEW?ELEW[st.elew]:ELEW.bialy;
   withT(M.wall,e?TX[e[0]](e[1]):TX.mur(st.murKolor||'#ebe6dc'),e&&e[0]==='deska'?.8:1.3);
   withT(M.plinth,TX.tynk(st.elew==='grafit'?'#2f3236':'#55595d'),1.2);
-  const rk=roofKind[st.pokr]||'dachowka',rc=st.dachKolor||'#b84a2c',metal=rk!=='dachowka';
-  withT(M.roof,TX[rk](rc),metal?1:2.2);M.roof.metalness=metal?.45:0;M.roof.roughness=metal?.4:st.pokr==='betonowa'?.8:.62;
+  const rk=roofKind[st.pokr]||'dachowka',rc=st.dachKolor||'#b84a2c',metal=rk==='blacho'||rk==='rabek';
+  withT(M.roof,TX[rk](rc),metal?1:rk==='papa'?1.5:2.2);M.roof.metalness=metal?.45:0;M.roof.roughness=metal?.4:rk==='papa'?.9:st.pokr==='betonowa'?.8:.62;
   M.ridge.color.set(rc);M.ridge.metalness=M.roof.metalness;M.ridge.roughness=M.roof.roughness;
+  M.ridge.map=rk==='rabek'||rk==='papa'?null:M.ridge.map;M.ridge.needsUpdate=true;
 }
 function receive(s){
   if(!s)return;const first=!st;st=s;
-  tgt=dims(s);if(!cur)cur={...tgt};
-  const nsig=[s.typ,s.elew,s.kominy,s.okna].join();if(nsig!==sig){sig=nsig;dirty=true}
+  const g=window.houseGeom(s);tgt={A:Math.max(30,Math.min(600,+s.A||120)),kat:g.kat,H:g.H};if(!cur)cur={...tgt};
+  const nsig=[s.ksztalt,s.garaz,s.typ,s.elew,s.kominy,s.okna].join(),shape=sig&&sig.split(',').slice(0,2).join()!==nsig.split(',').slice(0,2).join();
+  if(nsig!==sig){sig=nsig;dirty=true}
+  if(shape&&!first&&!still){cur.kat=tgt.kat;cur.H=tgt.H;for(const k of['mury','dach'])if(on[k]){P[k].p=0;animate(k,k==='dach'?.35:0,.7)}}
   setMats();
   for(const k in on){const was=on[k];on[k]=!!s.on[k];if(!first&&!was&&on[k]){P[k].p=0;animate(k)}}
   applyLooks();
   if(first)buildAll();
-  const L=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1});
-  document.getElementById('dims').textContent=`${L(tgt.w)} × ${L(tgt.d)} m · wysokość ok. ${L(FT+tgt.H+tgt.rise)} m · dach ${Math.round(tgt.kat)}°`;
+  const L=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1}),gg=shiftG(g),span=[2*gg.bx,2*gg.bz];
+  document.getElementById('dims').textContent=`${g.T.kr} · ${L(span[0])} × ${L(span[1])} m · wys. ok. ${L(FT+gg.top)} m${g.dach==='flat'?'':' · dach '+Math.round(g.kat)+'°'}`;
   wake();
 }
 document.getElementById('rebuild').onclick=()=>{buildAll();wake()};
@@ -1398,8 +1659,26 @@ addEventListener('dom:zmiana',e=>receive(e.detail));
 
 // Kamera dopasowana do wielkości domu
 const tgtLook=new THREE.Vector3(),off=new THREE.Vector3();
-function camGoal(p){const hh=FT+p.H+p.rise,span=Math.max(p.w+5,hh*2,15);
-  const a=cam.aspect,dist=span/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)))*(a<1.2?1.25/a:1)*1.1;return {dist:dist+p.d*.5,y:hh*.4}}
+function camGoal(){const hh=FT+G.top,span=Math.max(2*G.bx+5,hh*2,15),dd=2*G.bz;
+  const a=cam.aspect,dist=span/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)))*(a<1.2?1.25/a:1)*1.08;return {dist:dist+dd*.5,y:hh*.4}}
+
+// Post-processing (tylko komputer): AO w narożnikach, delikatny blask, winieta jak w aparacie
+let composer=null,aoPass=null;
+if(!mob){
+  const rt=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4});
+  composer=new EffectComposer(R,rt);composer.addPass(new RenderPass(scene,cam));
+  aoPass=new GTAOPass(scene,cam,1,1);aoPass.output=GTAOPass.OUTPUT.Default;aoPass.blendIntensity=1;
+  aoPass.updateGtaoMaterial({radius:.9,distanceExponent:1.4,thickness:1,scale:1.1,samples:12,distanceFallOff:1,screenSpaceRadius:false});
+  aoPass.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:12});
+  const ov0=aoPass.overrideVisibility.bind(aoPass);aoPass.overrideVisibility=function(){ov0();scene.traverse(o=>{if(o.userData.noAO&&o.visible){this._visibilityCache.set(o,true);o.visible=false}})};
+  composer.addPass(aoPass);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.12,.5,.92));
+  composer.addPass(new OutputPass());
+  composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;float v=1.-dot(d,d)*.55;c.rgb*=v;c.rgb+=(h(gl_FragCoord.xy)-.5)/255.*1.5;gl_FragColor=c;}'}));
+}
+sky.userData.noAO=true;
+const render=()=>composer?composer.render():R.render(scene,cam);
 
 // Pętla: rysuje tylko, gdy widok jest na ekranie; na telefonie obrót sam staje po chwili (bateria)
 let visible=true,raf=0,last=0,spinEnd=now()+25;
@@ -1407,34 +1686,66 @@ function wake(){if(!raf&&visible&&!document.hidden){last=now();raf=requestAnimat
 function loop(){
   raf=0;const t=now(),dt=Math.min(.05,t-last);last=t;
   let busy=false;
-  if(cur&&tgt){for(const k of['w','d','H','rise']){const df=tgt[k]-cur[k];if(Math.abs(df)>.003){cur[k]+=still?df:df*Math.min(1,dt*6);dirty=true;busy=true}else if(df)cur[k]=tgt[k],dirty=true}
-    cur.fl=tgt.fl;cur.kat=tgt.kat;
+  if(cur&&tgt){for(const k of['A','kat','H']){const df=tgt[k]-cur[k],eps=k==='A'?.05:.003;if(Math.abs(df)>eps){cur[k]+=still?df:df*Math.min(1,dt*6);dirty=true;busy=true}else if(df)cur[k]=tgt[k],dirty=true}
     if(dirty){build(cur,st);dirty=false}}
   for(const k in P){const a=P[k].a;if(a){const x=a.dur?(t-a.t0)/a.dur:1;P[k].p=ease(x);if(x>=1)P[k].a=null;else busy=true}}
-  if(cur){
-    const pf=on.fund?P.fund.p:1,pm=on.mury?P.mury.p:1,pr=on.dach?P.dach.p:1;
+  if(cur&&G){
+    const pf=on.fund?P.fund.p:1,pm=on.mury?P.mury.p:1,pr=on.dach?P.dach.p:1,H=G.units[0].H;
     gF.scale.y=Math.max(.001,pf);gF.visible=pf>.01;
     gM.position.y=FT*pf;gM.scale.y=Math.max(.001,pm);gM.visible=pm>.01;
-    gR.position.y=FT*pf+cur.H*pm+(1-pr)*2.5;gR.scale.y=Math.max(.001,pr);gR.visible=pr>.01;
-    const sc=on.mury&&!still&&(P.mury.a||P.dach.a)&&pm>.02;
-    if(sc&&!gS.visible){gS.visible=true;buildScaffold(D.w,D.d,cur.H)}else if(!sc)gS.visible=false;
+    gR.position.y=FT*pf+H*pm+(1-pr)*2.5;gR.scale.y=Math.max(.001,pr);gR.visible=pr>.01;
+    for(const g of gRg)g.position.y=g.userData.dh*pm/Math.max(.001,pr);
+    const sc=on.mury&&!still&&(P.mury.a&&P.mury.a.dur>1||P.dach.a&&P.dach.a.dur>1)&&pm>.02;
+    if(sc&&!gS.visible){gS.visible=true;buildScaffold()}else if(!sc)gS.visible=false;
     if(sc)gS.scale.y=Math.max(.05,pm);
-    const g=camGoal(cur);tgtLook.set(0,g.y,0);const k=still?1:Math.min(1,dt*3);
+    const g=camGoal();tgtLook.set(0,g.y,0);const k=still?1:Math.min(1,dt*3);
     ctl.target.lerp(tgtLook,k);off.copy(cam.position).sub(ctl.target);const len=off.length();
     if(Math.abs(len-g.dist)>.02){off.setLength(len+(g.dist-len)*k);cam.position.copy(ctl.target).add(off);busy=true}
   }
   if(mob&&ctl.autoRotate&&t>spinEnd)ctl.autoRotate=false;
   if(ctl.update())busy=true;
-  R.render(scene,cam);
+  render();
   if(busy||ctl.autoRotate)wake();
 }
 ctl.addEventListener('change',wake);
-const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wake()});ro.observe(host);
+const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  if(composer){const pr=R.getPixelRatio();composer.setPixelRatio(pr);composer.setSize(w,h)}wake()});ro.observe(host);
 const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake()});io.observe(host);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 
 receive(window.domStan);
 }
+</script>
+<script>
+// Wizualizacje realistyczne (render Blender/Cycles) dla każdego typu domu, przełączane razem z typem
+(()=>{
+const N={klasyczny:'Dom z dachem dwuspadowym',kopertowy:'Dom z dachem kopertowym',stodola:'Nowoczesna stodoła',L:'Dom w kształcie L',jednospadowy:'Dom z dachem jednospadowym',plaski:'Dom z płaskim dachem'};
+const K={
+ klasyczny:[['dzien','Dzień','bialy'],['zachod','Zachód słońca','bialy'],['w2','Piaskowy, dachówka grafit','piaskowy'],['w3','Szary, blacha na rąbek','szary'],['garaz','Z garażem']],
+ kopertowy:[['dzien','Dzień'],['zachod','Zachód słońca'],['garaz','Z garażem']],
+ stodola:[['dzien','Dzień','bialy'],['zachod','Zachód słońca','bialy'],['w2','Deska elewacyjna','drewno'],['garaz','Z garażem']],
+ L:[['dzien','Dzień'],['zachod','Zachód słońca'],['garaz','Z garażem']],
+ jednospadowy:[['dzien','Dzień'],['zachod','Zachód słońca'],['garaz','Z garażem']],
+ plaski:[['dzien','Dzień'],['zachod','Zachód słońca'],['garaz','Z garażem']]};
+const $=id=>document.getElementById(id),box=$('stage3d'),fig=$('viz'),img=$('vizImg'),cap=$('vizCap'),nav=$('vizNav'),t3=$('tab3d'),tv=$('tabViz');
+let typ=null,gar=null,cur=0,on=false;
+function pick(st){const L=K[typ];if(st.garaz){const g=L.findIndex(k=>k[0]==='garaz');if(g>=0)return g}
+  const e=L.findIndex(k=>k[2]&&k[2]===st.elew);return e>=0?e:0}
+function show(i){const L=K[typ];cur=i;const k=L[i];
+  for(const b of nav.children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+  cap.textContent=N[typ]+' · '+k[1];img.alt='Wizualizacja: '+N[typ].toLowerCase()+', '+k[1].toLowerCase();
+  if(!on)return;const src='wiz-'+typ+'-'+k[0]+'.webp';if(img.getAttribute('src')!==src){img.classList.add('ld');img.src=src}
+  const nx=L[(i+1)%L.length];const pre=new Image();pre.src='wiz-'+typ+'-'+nx[0]+'.webp'}
+img.addEventListener('load',()=>img.classList.remove('ld'));
+function build(){nav.innerHTML=K[typ].map((k,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${k[1]}</button>`).join('')}
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)});
+function sync(st){if(!st)return;const t=st.ksztalt in K?st.ksztalt:'klasyczny';
+  if(t!==typ){typ=t;gar=!!st.garaz;build();show(pick(st))}
+  else if(!!st.garaz!==gar){gar=!!st.garaz;show(pick(st))}}
+function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
+t3.onclick=()=>mode(false);tv.onclick=()=>mode(true);
+addEventListener('dom:zmiana',e=>sync(e.detail));sync(window.domStan);
+})();
 </script>
 </body>
 </html>
