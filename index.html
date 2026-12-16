@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budowa Domów Żywiec | Budowa domów Żywiec i okolice, kalkulator kosztów</title>
+<meta name="description" content="Budowa domów od fundamentów po stan deweloperski. Żywiec, Jeleśnia i okolice. Policz orientacyjny koszt stanu surowego w kalkulatorze z modelem 3D i zadzwoń: 504 055 546.">
+<meta property="og:title" content="Budowa Domów Żywiec | kalkulator kosztów budowy domu">
+<meta property="og:description" content="Stan surowy, zamknięty i deweloperski. Z materiałem albo sama robocizna. Żywiec i okolice.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL">
+<meta name="theme-color" content="#23272b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323272b'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23f0650f'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Strona firmy budowlanej z Żywca i okolic z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Grafitowe pasy, betonowe tło i pomarańczowy akcent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ecebe7,#141619);--panel:light-dark(#fff,#1e2125);--ink:light-dark(#1c1d1f,#ecebe7);--mut:light-dark(#5b5f64,#a4a8ad);
+--line:light-dark(#d6d4cf,#33373c);--soft:light-dark(#f5f4f1,#25292e);--acc:#f0650f;--accInk:light-dark(#b8470a,#ff8a45);--dark:#23272b;--dark2:#2d3237}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:24px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dk{background:var(--dark);color:#f1efeb}
+.dk .mut{color:#b5b9be}
+.mut{color:var(--mut)}
+small,.small{font-size:14px}
+
+/* nav */
+nav{background:var(--dark);color:#f1efeb;padding:12px max(5vw,16px);position:sticky;top:0;z-index:20;border-bottom:1px solid #3a3f45}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
+.logo i{width:34px;height:34px;border:2px dashed #8a9096;border-radius:6px;display:grid;place-items:center;font:600 11px Barlow;font-style:normal;color:#8a9096}
+nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600}
+nav .links a{text-decoration:none;padding:10px 0}
+nav .links a:hover{color:var(--acc)}
+
+/* hero */
+.hero{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;max-width:34em;color:#d4d7da;margin:16px 0 22px}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:baseline}
+.steps b{color:var(--acc);font:700 20px "Barlow Condensed"}
+.where{display:inline-block;margin-bottom:14px;color:var(--acc);font-weight:600}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.cta:hover{filter:brightness(1.07)}
+.cta.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.heroRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.house{position:relative}
+.house svg{width:100%;height:auto;display:block}
+.live{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid #3d434a;padding-top:12px;margin-top:4px}
+.live strong{font:700 clamp(28px,3.4vw,40px) "Barlow Condensed";color:#fff}
+.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.house{display:grid;gap:16px}
+.stage3d{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a5660 0%,#2e353b 55%,#1f2327 100%)}
+.stage3d.on3d #hs{display:none}
+.v3d{width:100%;aspect-ratio:4/3;cursor:grab}
+.v3d:active{cursor:grabbing}
+.v3d canvas{display:block;width:100%!important;height:100%!important}
+.dims{position:absolute;left:10px;top:10px;margin:0;font:600 14px Barlow;color:#eceef0;background:#1c1f23cc;padding:4px 10px;border-radius:6px;pointer-events:none}
+.dims:empty,.hint:empty{display:none}
+.vbtn{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.vbtn button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff45;background:#1c1f23d9;color:#fff;font:600 15px Barlow;cursor:pointer}
+.vbtn button:hover{border-color:var(--acc)}
+.stage3d:not(.on3d) .vbtn,.stage3d:not(.on3d) .dims,.stage3d:not(.on3d) .hint{display:none}
+.hint{position:absolute;left:10px;bottom:10px;margin:0;max-width:50%;font-size:13px;line-height:1.3;color:#e6e8ea;background:#1c1f23b3;padding:4px 10px;border-radius:6px;pointer-events:none}
+@media(max-width:600px){.hint{display:none}.dims{font-size:13px}}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 20px}
+.cfg .f>span{color:#c3c7cb;display:flex;justify-content:space-between;gap:8px}
+.cfg .f>span b{color:#fff}
+.cfg .wide{grid-column:1/-1}
+.dk select{background:#1c1f23;border-color:#454b52;color:#f1efeb}
+input[type=range]{accent-color:var(--acc);min-height:36px;padding:0;border:0;background:none}
+.dk .seg{background:#1c1f23;border-color:#454b52;display:flex;flex-wrap:wrap}
+.dk .seg button{color:#e3e5e7;flex:1 1 auto}
+.dk .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff35;cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #5a6168;background:transparent;color:#c9cdd1;font:600 15px Barlow;cursor:pointer}
+.chips button[aria-pressed=true]{background:#f1efeb;color:#1c1d1f;border-color:#f1efeb}
+.chips button[aria-pressed=false]{text-decoration:line-through}
+.lay{transition:opacity .35s}
+.lay.off{opacity:.18}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--dark);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin-bottom:16px}
+.card.offc .body{opacity:.4;pointer-events:none}
+.ch{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
+.ch label.on{display:flex;gap:10px;align-items:center;cursor:pointer}
+.ch h3{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 16px}
+.f{display:grid;gap:5px}
+.f>span{font-size:14px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500}
+.unit{display:flex;align-items:center;gap:8px}.unit em{font-style:normal;color:var(--mut);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap}
+td input{max-width:120px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.house-par{border-left:4px solid var(--acc)}
+
+/* result */
+aside{position:sticky;top:76px}
+.res{background:var(--dark);color:#f1efeb;border-radius:12px;padding:22px}
+.res .big{font:700 clamp(34px,4vw,44px)/1 "Barlow Condensed";color:#fff;margin:6px 0 4px}
+.res .m2{color:#b5b9be;font-size:15px}
+.bars{display:grid;gap:12px;margin:20px 0}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar .tr{height:10px;background:#3a3f45;border-radius:5px;overflow:hidden;margin-top:5px}
+.bar .tr i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
+.bar .tag{font-size:13px;color:#b5b9be}
+.warn{background:#3a3027;border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;font-size:14px;color:#efe6dc}
+.res .cta{width:100%;margin-top:16px}
+.mbar{display:none}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.svc div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.svc h3{margin-bottom:6px}
+.svc .soon{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accInk)}
+.pitch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.pitch div{padding:20px;border-radius:12px;background:var(--dark);color:#f1efeb}
+.pitch div:last-child{background:var(--acc);color:#fff}
+.pitch p{margin:8px 0 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.contact form{display:grid;gap:14px;background:var(--dark2);padding:clamp(16px,2.4vw,26px);border-radius:12px}
+.contact .f>span{color:#c3c7cb}
+.contact input,.contact textarea{background:#1c1f23;border-color:#454b52;color:#f1efeb}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.rodo{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c3c7cb}
+.err{color:#ff9b8a;font-size:14px;min-height:1em}
+.ok{background:#1c1f23;border:1px solid #454b52;border-radius:10px;padding:16px;white-space:pre-wrap;font-size:15px}
+footer{background:#1a1d20;color:#a4a8ad;font-size:14px}
+footer a{color:#d4d7da}
+.navTel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.navTel:hover{filter:brightness(1.07)}
+.ico{width:18px;height:18px;flex:none}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.build article{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;border-top:4px solid var(--acc)}
+.build h3{margin-bottom:8px}
+.build ul{margin:10px 0 0;padding-left:18px;color:var(--mut)}
+.build li{margin:3px 0}
+.build .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accInk);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.sub{margin:36px 0 0;font-size:clamp(24px,2.6vw,30px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about p{margin:14px 0 0;max-width:36em}
+.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:2px}
+.facts b{font:700 22px "Barlow Condensed",sans-serif}
+.facts span{color:var(--mut)}
+.clist{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.clist a{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;text-decoration:none;min-height:44px}
+.clist a:hover{color:var(--acc)}
+.clist .ico{width:22px;height:22px;color:var(--acc)}
+.mbar .call{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:8px;padding:10px 14px}
+.mbar .r{display:flex;gap:14px;align-items:center}
+.hp{position:absolute;left:-9999px}
+@media(max-width:960px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.navTel span{display:none}.navTel{padding:0 12px}.logo{font-size:18px}.logo i{display:none}nav .wrap{flex-wrap:nowrap;gap:14px}nav .links{gap:14px}nav .links a[href="#uslugi"]{display:none}.steps{display:none}.hero p.lead{margin-bottom:0}}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media(max-width:960px){
+ .hero,.calc,.contact{grid-template-columns:minmax(0,1fr)}
+ aside{position:static}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--dark);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -4px 16px #0004}
+ .mbar strong{font:700 24px "Barlow Condensed"}
+ .mbar a{color:var(--acc);font-weight:700;padding:10px 0}
+ body{padding-bottom:70px}
+ nav .links a.hide{display:none}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}td input{max-width:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i>logo</i><span class="fname">Budowa Domów Żywiec</span></a>
+ <div class="links"><a class="hide" href="#kalkulator">Kalkulator</a><a href="#uslugi">Usługi</a><a class="hide" href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div>
+ <a class="navTel" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>504 055 546</span></a>
+</div></nav>
+
+<header class="band dk" id="top"><div class="wrap hero">
+ <div>
+  <span class="where">Budowa domów · Żywiec i okolice</span>
+  <h1>Sprawdź, ile może kosztować stan surowy Twojego domu</h1>
+  <p class="lead">Ustaw wielkość domu i dach, a model obok zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
+  <ul class="steps">
+   <li><b>Krok 1</b><span>Podaj wielkość domu albo dokładne ilości z projektu</span></li>
+   <li><b>Krok 2</b><span>Zaznacz etapy, które mamy wykonać</span></li>
+   <li><b>Krok 3</b><span>Wyślij zapytanie, a oddzwonimy z dokładną wyceną</span></li>
+  </ul>
+  <div class="heroRow"><a class="cta" href="#kalkulator">Policz koszt budowy</a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
+ </div>
+ <div class="house">
+  <div class="stage3d" id="stage3d">
+  <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
+  <p class="dims" id="dims"></p>
+  <p class="hint" id="hint"></p>
+  <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
+  <svg id="hs" viewBox="0 0 520 360" role="img" aria-label="Rysunek domu: podświetlone etapy wchodzą do wyceny">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f353b"/><stop offset="1" stop-color="#23272b"/></linearGradient>
+    <pattern id="tiles" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5H18M9 0V12" stroke="#0003" stroke-width="1.4"/></pattern>
+    <pattern id="brick" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5H24M12 0V6M0 6H24M0 6V12M24 6V12" stroke="#0002" stroke-width="1"/></pattern>
+   </defs>
+   <rect width="520" height="360" fill="url(#sky)"/>
+   <ellipse cx="260" cy="336" rx="250" ry="22" fill="#1b1e21"/>
+   <rect x="0" y="300" width="520" height="60" fill="#3b342c"/>
+   <rect x="0" y="298" width="520" height="4" fill="#5a4e40"/>
+   <!-- fundamenty -->
+   <g id="L-fund" class="lay">
+    <rect x="66" y="286" width="388" height="44" fill="#9ba1a7"/>
+    <rect x="66" y="286" width="388" height="6" fill="#b9bec3"/>
+    <rect x="58" y="322" width="404" height="12" fill="#7d838a"/>
+    <path d="M60 340H460" stroke="#e7c75a" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="260" y="316" text-anchor="middle" fill="#1c1d1f" font-family="Barlow" font-weight="700" font-size="16">Fundamenty</text>
+   </g>
+   <!-- komin -->
+   <g id="L-komin" class="lay"><rect x="336" y="38" width="30" height="80" fill="#8d4a33"/><rect x="331" y="32" width="40" height="9" fill="#5b5f64"/></g>
+   <!-- mury -->
+   <g id="L-mury" class="lay">
+    <rect id="wall" x="78" y="152" width="364" height="134" fill="#ebe6dc"/>
+    <rect x="78" y="152" width="364" height="134" fill="url(#brick)"/>
+    <rect x="72" y="176" width="376" height="10" fill="#9ba1a7"/>
+    <rect x="72" y="146" width="376" height="8" fill="#9ba1a7"/>
+    <g fill="#3a5a72" stroke="#f1efeb" stroke-width="3">
+     <rect x="104" y="204" width="56" height="58"/><rect x="292" y="204" width="56" height="58"/>
+    </g>
+    <rect x="196" y="200" width="56" height="86" fill="#5a3f2c" stroke="#f1efeb" stroke-width="3"/>
+    <rect x="370" y="204" width="44" height="58" fill="#3a5a72" stroke="#f1efeb" stroke-width="3"/>
+    <text x="260" y="174" text-anchor="middle" fill="#1c1d1f" font-family="Barlow" font-weight="700" font-size="16">Mury, wieńce i strop</text>
+   </g>
+   <!-- dach -->
+   <g id="L-dach" class="lay">
+    <polygon id="roof" points="40,152 260,34 480,152 462,152 260,46 58,152" fill="#b84a2c"/>
+    <polygon id="roof2" points="58,152 260,46 462,152" fill="#b84a2c"/>
+    <polygon points="58,152 260,46 462,152" fill="url(#tiles)"/>
+    <polygon points="58,152 260,46 260,60 84,152" fill="#fff1"/>
+    <polygon id="okno" points="168,104 196,90 206,108 178,122" fill="#6fa2c4" stroke="#f1efeb" stroke-width="2.5"/>
+    <rect x="34" y="150" width="452" height="7" rx="3" fill="#cfd3d6"/>
+    <text x="300" y="120" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="700" font-size="16">Dach</text>
+   </g>
+  </svg>
+  </div>
+  <div class="cfg">
+   <label class="f"><span>Powierzchnia zabudowy <b id="aOut"></b></span><input type="range" id="rA" min="50" max="300" step="5"></label>
+   <label class="f"><span>Kąt dachu <b id="kOut"></b></span><input type="range" id="rK" min="15" max="50" step="1"></label>
+   <div class="f wide"><span>Rodzaj domu</span><div class="seg" id="segTyp" role="group" aria-label="Rodzaj domu"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
+   <label class="f"><span>Pokrycie dachu</span><select id="hPokr"></select></label>
+   <div class="f"><span>Elewacja, tylko podgląd <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
+   <div class="f wide"><span>Etapy w wycenie</span><div class="chips" id="chips" role="group" aria-label="Etapy w wycenie"><button type="button" data-st="fund">Fundamenty</button><button type="button" data-st="mury">Mury i stropy</button><button type="button" data-st="dach">Dach</button></div></div>
+  </div>
+  <div class="live"><span class="mut">Orientacyjnie, brutto z VAT 8%</span><strong id="heroSum">…</strong></div>
+ </div>
+</div></header>
+
+<main class="band" id="kalkulator"><div class="wrap">
+ <div class="head">
+  <div><h2>Kalkulator stanu surowego</h2><p class="mut" style="margin:6px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
+  <div class="seg" role="group" aria-label="Tryb kalkulatora">
+   <button id="mQuick" aria-pressed="true">Szybko, z grubsza</button>
+   <button id="mDet" aria-pressed="false">Szczegółowo, z projektu</button>
+  </div>
+ </div>
+ <div class="calc">
+  <div>
+   <div class="card house-par" id="houseCard">
+    <div class="ch"><h3>Twój dom</h3></div>
+    <div class="grid">
+     <label class="f"><span>Powierzchnia zabudowy</span><div class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1"><em>m²</em></div></label>
+     <label class="f"><span>Rodzaj domu</span><select id="hTyp">
+      <option value="parter">Parterowy</option>
+      <option value="poddasze">Z poddaszem użytkowym</option>
+      <option value="pietro">Piętrowy</option>
+     </select></label>
+     <label class="f"><span>Kąt dachu dwuspadowego</span><div class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1"><em>°</em></div></label>
+    </div>
+    <p class="note" id="houseNote">Na tej podstawie liczymy ilości. W trybie szczegółowym możesz je poprawić według projektu.</p>
+   </div>
+   <div id="stages"></div>
+  </div>
+  <aside id="wynik">
+   <div class="res">
+    <div class="mut small">Orientacyjny koszt wybranych etapów</div>
+    <div class="big" id="sum">…</div>
+    <div class="m2" id="m2"></div>
+    <div class="bars" id="bars"></div>
+    <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
+    <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną</a>
+   </div>
+  </aside>
+ </div>
+</div></main>
+
+<section class="band" id="uslugi" style="background:var(--panel)"><div class="wrap">
+ <h2>Budujemy domy od fundamentów po klucz</h2>
+ <p class="mut" style="max-width:40em;margin:10px 0 0">Możesz zlecić nam cały dom albo tylko wybrany etap. Pracujemy na naszym materiale lub na Twoim, wtedy płacisz tylko za robociznę.</p>
+ <div class="build">
+  <article><span class="tag">Etap 1</span><h3>Stan surowy otwarty</h3><p class="mut" style="margin:0">Dom stoi i ma dach.</p><ul><li>fundamenty lub płyta fundamentowa</li><li>mury, wieńce, stropy i schody</li><li>kominy i więźba dachowa</li><li>pokrycie dachu z obróbkami i rynnami</li></ul></article>
+  <article><span class="tag">Etap 2</span><h3>Stan surowy zamknięty</h3><p class="mut" style="margin:0">Dom jest zamknięty i bezpieczny na zimę.</p><ul><li>okna i drzwi zewnętrzne</li><li>brama garażowa</li><li>okna dachowe</li></ul></article>
+  <article><span class="tag">Etap 3</span><h3>Stan deweloperski</h3><p class="mut" style="margin:0">Dom gotowy do wykończenia wnętrz.</p><ul><li>instalacje i tynki</li><li>wylewki i ocieplenie</li><li>elewacja</li></ul></article>
+ </div>
+ <div class="pitch">
+  <div><h3>Z materiałem</h3><p>Zajmiemy się wszystkim: materiałem, dostawami i ekipą. Ty doglądasz postępów.</p></div>
+  <div><h3>Sama robocizna</h3><p>Masz własny materiał? W porządku. Wykonamy samą robociznę, a kalkulator policzy ją osobno.</p></div>
+ </div>
+ <h3 class="sub">Robimy też</h3>
+ <div class="svc">
+  <div><h3>Adaptacje poddaszy</h3><p class="mut">Zamieniamy nieużytkowe poddasze w pokoje: ocieplenie, ścianki, okna dachowe.</p></div>
+  <div><h3>Łazienki</h3><p class="mut">Remonty i wykończenia łazienek pod klucz, od skucia po biały montaż.</p></div>
+  <div><h3>Kostka brukowa</h3><p class="mut">Podjazdy, tarasy, ścieżki i obrzeża wokół domu.</p></div>
+ </div>
+ <div class="heroRow"><a class="cta" href="#kontakt">Zapytaj o termin i wycenę</a></div>
+</div></section>
+
+<section class="band" id="o-nas"><div class="wrap about">
+ <div>
+  <h2>O nas</h2>
+  <p>Jesteśmy lokalną ekipą budowlaną z Jeleśni. Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
+  <p>Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
+  <div class="heroRow"><a class="cta" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
+ </div>
+ <ul class="facts">
+  <li><b>Jeden wykonawca</b><span>Od fundamentów po stan deweloperski, bez szukania kolejnych ekip.</span></li>
+  <li><b>Uczciwa wycena</b><span>Kalkulator pokazuje widełki od razu, a dokładną ofertę dostajesz po obejrzeniu projektu.</span></li>
+  <li><b>Blisko Ciebie</b><span>Żywiec, Jeleśnia, Milówka, Węgierska Górka, Łodygowice, Radziechowy-Wieprz, Gilowice, Świnna i okolice.</span></li>
+ </ul>
+</div></section>
+
+<section class="band dk" id="kontakt"><div class="wrap contact">
+ <div>
+  <h2>Porozmawiajmy o Twojej budowie</h2>
+  <p class="lead" style="color:#d4d7da">Zostaw numer, a oddzwonimy, przejrzymy projekt i przygotujemy dokładną ofertę. Twoja wycena z kalkulatora dołączy się sama.</p>
+  <ul class="clist">
+   <li><a href="tel:+48504055546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>504 055 546</a></li>
+   <li><a href="mailto:domhartaz@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>domhartaz@gmail.com</a></li>
+   <li><span style="display:inline-flex;gap:10px;align-items:center;color:#d4d7da"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jeleśnia, działamy w Żywcu i okolicach</span></li>
+  </ul>
+ </div>
+ <form id="form" novalidate>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="two">
+   <label class="f"><span>Imię</span><input id="fName" autocomplete="given-name"></label>
+   <label class="f"><span>Telefon</span><input id="fTel" type="tel" autocomplete="tel" inputmode="tel"></label>
+  </div>
+  <div class="two">
+   <label class="f"><span>E-mail</span><input id="fMail" type="email" autocomplete="email"></label>
+   <label class="f"><span>Miejscowość budowy</span><input id="fCity" placeholder="np. Żywiec"></label>
+  </div>
+  <label class="f"><span>Wiadomość i Twoja wycena</span><textarea id="fMsg" rows="7"></textarea></label>
+  <label class="rodo"><input type="checkbox" id="fRodo"><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania oferty i kontaktu w tej sprawie, zgodnie z RODO. Zgodę mogę w każdej chwili wycofać.</span></label>
+  <div class="err" id="fErr" aria-live="polite"></div>
+  <button class="cta" type="submit" id="fBtn">Wyślij zapytanie</button>
+  <div id="fOk" hidden></div>
+ </form>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>© <span id="yr">2026</span> Budowa Domów Żywiec · Jeleśnia · budowa domów Żywiec i okolice</span><span><a href="tel:+48504055546">504 055 546</a> · <a href="mailto:domhartaz@gmail.com">domhartaz@gmail.com</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div></footer>
+
+<div class="mbar"><div><div class="small" style="color:#b5b9be">Orientacyjnie</div><strong id="mSum">…</strong></div><div class="r"><a href="#wynik">Szczegóły</a><a class="call" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a></div></div>
+
+<script>
+{
+/* =========================================================================
+   STAWKI – tutaj zmieniasz ceny.
+   Wszystkie kwoty w zł NETTO za jednostkę (jm), jako widełki [od, do].
+   rob = robocizna, mat = materiał. VAT dolicza się sam na końcu.
+   ========================================================================= */
+/* Klucz formularza z web3forms.com (darmowy). Pusty = formularz otwiera program pocztowy. */
+const WEB3FORMS_KEY = '';
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const STAWKI = {
+  vat: 0.08,            // 8% – budownictwo mieszkaniowe do 300 m²
+  zaokraglij: 1000,     // wynik zaokrąglany do pełnych 1000 zł
+  etapy: [
+    { id:'fund', nazwa:'Fundamenty', pozycje:[
+      { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,35],   mat:[45,60] },
+      { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,150], mat:[190,250] },
+      { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,120],  mat:[110,150] },
+      { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,210], mat:[380,480] },
+      { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,90],   mat:[50,80] },
+      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę',        jm:'m²',  rob:[30,40],   mat:[50,65] },
+      { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[45,65],   mat:[80,120] },
+      { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[70,100],  mat:[60,90] },
+    ]},
+    { id:'mury', nazwa:'Mury i stropy', pozycje:[
+      { id:'murZew',    nazwa:'Mury zewnętrzne',                 jm:'m²',  wariant:'sciany' },
+      { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,80],   mat:[60,90] },
+      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2500,4000],mat:[4500,8000] },
+      { id:'slupy',     nazwa:'Słupy żelbetowe',                 jm:'mb',  rob:[120,180], mat:[90,130] },
+      { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[180,260], mat:[150,220] },
+      { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[90,130],  mat:[80,120] },
+      { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
+      { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4000,6500],mat:[3500,5500] },
+      { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[150,220], mat:[150,220] },
+    ]},
+    { id:'dach', nazwa:'Dach', pozycje:[
+      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[70,100],  mat:[110,150] },
+      { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[25,35],   mat:[55,75] },
+      { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[20,30],   mat:[30,45] },
+      { id:'pokr',      nazwa:'Pokrycie',                        jm:'m²',  wariant:'pokrycie' },
+      { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[80,120],  mat:[80,130] },
+      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[40,60],   mat:[60,100] },
+      { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[500,800], mat:[2200,3500] },
+      { id:'obrKom',    nazwa:'Obróbka komina',                  jm:'szt.',rob:[600,1000],mat:[400,800] },
+      { id:'obrOkap',   nazwa:'Obróbki okapów i wiatrownic',     jm:'mb',  rob:[25,40],   mat:[30,50] },
+    ]},
+  ],
+  // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
+  warianty: {
+    sciany:   { nazwa:'Materiał ścian', domyslnie:'thermalica', opcje:{
+      thermalica:   { nazwa:'Beton komórkowy (np. Thermalica)', rob:[90,120], mat:[150,190], kolor:'#ebe6dc' },
+      ceramika:     { nazwa:'Pustak ceramiczny',               rob:[95,130], mat:[170,220], kolor:'#c56a42' },
+      silikat:      { nazwa:'Silikat',                         rob:[90,125], mat:[120,160], kolor:'#f3f1ec' },
+    }},
+    strop:    { nazwa:'Rodzaj stropu', domyslnie:'monolit', opcje:{
+      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[150,200], mat:[230,300] },
+      teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[110,150], mat:[190,250] },
+    }},
+    pokrycie: { nazwa:'Pokrycie dachu', domyslnie:'ceramiczna', opcje:{
+      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[70,100], mat:[120,180], kolor:'#b84a2c' },
+      betonowa:     { nazwa:'Dachówka betonowa',               rob:[60,85],  mat:[70,100],  kolor:'#6b6f74' },
+      blachodach:   { nazwa:'Blachodachówka',                  rob:[45,65],  mat:[65,90],   kolor:'#8a2d2d' },
+      rabek:        { nazwa:'Blacha na rąbek',                 rob:[70,100], mat:[110,150], kolor:'#4a5560' },
+    }},
+  },
+};
+/* ====================== koniec stawek ====================== */
+
+const $=id=>document.getElementById(id);
+// Elewacja to tylko podgląd na modelu, nie wchodzi w cenę stanu surowego
+const ELEW_N={surowy:'Surowy mur',bialy:'Tynk biały',szary:'Tynk szary',piaskowy:'Tynk piaskowy',grafit:'Tynk grafitowy',drewno:'Deska elewacyjna'};
+const ELEW_C={bialy:'#eeeae3',szary:'#a7abae',piaskowy:'#d9c7a6',grafit:'#45494d',drewno:'#9a6a42'};
+const fmt=n=>new Intl.NumberFormat('pl-PL').format(n);
+const zl=n=>fmt(n)+' zł';
+const varOf={murZew:'sciany',strop:'strop',pokr:'pokrycie'};
+const stageVar={fund:[],mury:['sciany','strop'],dach:['pokrycie']};
+
+// Pytania trybu szybkiego dla każdego etapu
+const QUICK={
+  fund:[
+    {k:'fundTyp',t:'sel',l:'Rodzaj fundamentu',o:{trad:'Tradycyjny (ławy i ściany)',plyta:'Płyta fundamentowa'}},
+    {k:'kanal',t:'yn',l:'Kanalizacja podposadzkowa'},
+    {k:'ocFund',t:'yn',l:'Ocieplenie fundamentów'},
+    {k:'drenaz',t:'yn',l:'Drenaż'},
+  ],
+  mury:[
+    {k:'kominy',t:'num',l:'Kominy',u:'szt.'},
+    {k:'schody',t:'yn',l:'Schody betonowe'},
+    {k:'dzialowe',t:'yn',l:'Ściany działowe murowane'},
+  ],
+  dach:[
+    {k:'desk',t:'yn',l:'Dach deskowany'},
+    {k:'okna',t:'num',l:'Okna dachowe',u:'szt.'},
+    {k:'podb',t:'yn',l:'Podbitka'},
+    {k:'rynny',t:'yn',l:'Orynnowanie'},
+    {k:'obr',t:'yn',l:'Obróbki komina i okapów'},
+  ],
+};
+
+const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',
+  st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true}},
+  v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna'},
+  qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:true,kominy:2,schody:true,dzialowe:true,desk:true,okna:4,podb:true,rynny:true,obr:true},
+  q:{}};
+let S;
+try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
+if(!S||!S.st)S=structuredClone(DEF);
+for(const k of ['st','v','qk'])S[k]=Object.assign({},DEF[k],S[k]);
+if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;
+const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
+
+// Ilości z trybu szybkiego (szacunek z powierzchni zabudowy)
+function estimate(){
+  const A=Math.max(30,+S.A||0),side=Math.sqrt(A),P=4*side*1.1,t=S.typ,Q=S.qk,r=x=>Math.round(x);
+  const kond=t==='pietro'?2:1, trad=Q.fundTyp==='trad';
+  const lawy=P*1.35;
+  const murH=t==='pietro'?5.6:2.8;
+  const kat=Math.min(60,Math.max(10,+S.kat||40))*Math.PI/180;   // kąt dachu
+  const szczyt=t==='parter'?0:A*Math.tan(kat)/3;                 // dwie ściany szczytowe
+  const R=A*1.2/Math.cos(kat);                                   // połać z okapami
+  return {
+    chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, plyta:trad?0:r(A),
+    kanal:Q.kanal?r(25+A*0.05):0, chudyPos:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
+    murZew:r(P*murH*0.85+szczyt), murDz:Q.dzialowe?r(A*0.5*kond):0, komin:+Q.kominy||0, slupy:r(3*kond+2),
+    podciag:r(side*0.8), wieniec:r(P*(t==='parter'?1:2)), strop:t==='parter'?0:r(A*0.95),
+    schody:t!=='parter'&&Q.schody?1:0, kolank:t==='poddasze'?r(P*0.55):0,
+    wiezba:r(R), desk:Q.desk?r(R):0, membr:r(R), pokr:r(R), podb:Q.podb?r(P*0.6):0,
+    rynny:Q.rynny?r(P*0.6):0, oknaD:+Q.okna||0, obrKom:Q.obr?(+Q.kominy||0):0, obrOkap:Q.obr?r(P*0.9):0,
+  };
+}
+
+function rates(p){
+  if(p.wariant){const o=STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]];return o}
+  return p;
+}
+
+function calc(){
+  const out=[];let lo=0,hi=0;
+  for(const e of STAWKI.etapy){
+    const s=S.st[e.id];let a=0,b=0;
+    if(s.on)for(const p of e.pozycje){
+      const q=+S.q[p.id]||0;if(!q)continue;const R=rates(p);
+      a+=q*(R.rob[0]+(s.mat?R.mat[0]:0));b+=q*(R.rob[1]+(s.mat?R.mat[1]:0));
+    }
+    const k=1+STAWKI.vat,z=STAWKI.zaokraglij;
+    a=Math.floor(a*k/z)*z;b=Math.ceil(b*k/z)*z;
+    out.push({e,s,a,b});lo+=a;hi+=b;
+  }
+  return {out,lo,hi};
+}
+
+function yn(id,v,l){return `<label class="tg"><input type="checkbox" data-qk="${id}" ${v?'checked':''}>${l}</label>`}
+function renderStages(){
+  const det=S.mode==='det';
+  $('stages').innerHTML=STAWKI.etapy.map(e=>{
+    const s=S.st[e.id];
+    const vars=stageVar[e.id].map(k=>{const w=STAWKI.warianty[k];
+      return `<label class="f"><span>${w.nazwa}</span><select data-v="${k}">${Object.entries(w.opcje).map(([ok,o])=>`<option value="${ok}" ${S.v[k]===ok?'selected':''}>${o.nazwa}</option>`).join('')}</select></label>`}).join('');
+    const quick=det?'':QUICK[e.id].map(f=>f.t==='yn'?yn(f.k,S.qk[f.k],f.l)
+      :f.t==='num'?`<label class="f"><span>${f.l}</span><div class="unit"><input type="number" min="0" max="30" inputmode="numeric" data-qk="${f.k}" value="${S.qk[f.k]}"><em>${f.u}</em></div></label>`
+      :`<label class="f"><span>${f.l}</span><select data-qk="${f.k}">${Object.entries(f.o).map(([ok,ol])=>`<option value="${ok}" ${S.qk[f.k]===ok?'selected':''}>${ol}</option>`).join('')}</select></label>`).join('');
+    const rows=det?`<div style="overflow-x:auto;margin-top:16px"><table class="stack"><thead><tr><th>Pozycja</th><th>Ilość</th><th>Stawka za jm.</th><th style="text-align:right">Kwota netto</th></tr></thead><tbody>${
+      e.pozycje.map(p=>{const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
+        return `<tr><td>${p.nazwa}${p.wariant?`<div class="small mut">${STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]].nazwa}</div>`:''}</td>
+        <td><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-q="${p.id}" value="${q||''}" placeholder="0" aria-label="${p.nazwa}, ilość w ${p.jm}"><em>${p.jm}</em></div></td>
+        <td>${fmt(ra)}–${fmt(rb)} zł</td><td class="n" data-row="${p.id}">${q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}</td></tr>`}).join('')
+    }</tbody></table></div><p class="note">Wpisz 0 albo zostaw puste, żeby pominąć pozycję.</p>`:'';
+    return `<section class="card ${s.on?'':'offc'}" id="c-${e.id}">
+      <div class="ch"><label class="on"><input type="checkbox" data-on="${e.id}" ${s.on?'checked':''}><h3>${e.nazwa}</h3></label>
+       <div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div></div>
+      <div class="body">${vars||quick?`<div class="grid">${vars}${quick}</div>`:''}${rows}</div></section>`;
+  }).join('');
+}
+
+function update(){
+  if(S.mode==='quick')S.q=estimate();
+  const {out,lo,hi}=calc();
+  const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
+  $('sum').textContent=txt;$('heroSum').textContent=txt;$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
+  $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/S.A))}–${fmt(Math.round(hi/S.A))} zł za m² zabudowy`:'';
+  const mx=Math.max(1,...out.map(o=>o.b));
+  $('bars').innerHTML=out.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('');
+  // rysunek
+  const on=id=>S.st[id].on;
+  $('L-fund').classList.toggle('off',!on('fund'));
+  $('L-mury').classList.toggle('off',!on('mury'));
+  $('L-dach').classList.toggle('off',!on('dach'));
+  $('L-komin').classList.toggle('off',!on('mury')||!(+S.q.komin));
+  $('okno').style.display=+S.q.oknaD?'':'none';
+  $('wall').setAttribute('fill',STAWKI.warianty.sciany.opcje[S.v.sciany].kolor);
+  const rc=STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].kolor;$('roof').setAttribute('fill',rc);$('roof2').setAttribute('fill',rc);
+  // model 3D i suwaki w nagłówku
+  const set=(el,v)=>{if(document.activeElement!==el)el.value=v};
+  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);set($('hTyp'),S.typ);set($('hPokr'),S.v.pokrycie);
+  $('aOut').textContent=fmt(S.A)+' m²';$('kOut').textContent=S.kat+'°';$('eOut').textContent=ELEW_N[S.elew]||'';
+  for(const b of document.querySelectorAll('#segTyp button'))b.setAttribute('aria-pressed',b.dataset.typ===S.typ);
+  for(const b of document.querySelectorAll('#swElew button'))b.setAttribute('aria-pressed',b.dataset.e===S.elew);
+  for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',S.st[b.dataset.st].on);
+  const W=STAWKI.warianty;
+  window.domStan={A:S.A,typ:S.typ,kat:S.kat,elew:S.elew,on:{fund:on('fund'),mury:on('mury'),dach:on('dach')},
+    murKolor:W.sciany.opcje[S.v.sciany].kolor,pokr:S.v.pokrycie,dachKolor:W.pokrycie.opcje[S.v.pokrycie].kolor,
+    kominy:on('mury')?+S.q.komin||0:0,okna:+S.q.oknaD||0};
+  dispatchEvent(new CustomEvent('dom:zmiana',{detail:window.domStan}));
+  // wiersze tabeli
+  if(S.mode==='det')for(const e of STAWKI.etapy){const s=S.st[e.id];for(const p of e.pozycje){const c=document.querySelector(`[data-row="${p.id}"]`);if(!c)continue;
+    const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
+    c.textContent=q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}}
+  fillMsg(out,lo,hi);
+  save();
+}
+
+let msgTouched=false;
+function summary(out,lo,hi){
+  const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ];
+  const L=[`Dom ${typ}, ok. ${S.A} m² zabudowy, dach dwuspadowy ${S.kat}°.`];
+  for(const o of out)if(o.s.on)L.push(`${o.e.nazwa} (${o.s.mat?'z materiałem':'tylko robocizna'}): ${zl(o.a)} – ${zl(o.b)}`);
+  L.push(`Ściany: ${STAWKI.warianty.sciany.opcje[S.v.sciany].nazwa}; strop: ${STAWKI.warianty.strop.opcje[S.v.strop].nazwa}; pokrycie: ${STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].nazwa}.`);
+  L.push(`Razem orientacyjnie: ${zl(lo)} – ${zl(hi)} brutto.`);
+  return L.join('\n');
+}
+function fillMsg(out,lo,hi){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi)}
+$('fMsg').addEventListener('input',()=>{msgTouched=true});
+
+function setMode(m){S.mode=m;$('mQuick').setAttribute('aria-pressed',m==='quick');$('mDet').setAttribute('aria-pressed',m==='det');
+  $('houseNote').textContent=m==='det'?'Ilości startowe policzyliśmy z powierzchni. Popraw je według projektu. Zmiana powierzchni, rodzaju domu albo powrót do trybu szybkiego przeliczy je od nowa.':'Na tej podstawie liczymy ilości. W trybie szczegółowym możesz je poprawić według projektu.';
+  if(m==='quick')S.q=estimate();renderStages();update()}
+$('mQuick').onclick=()=>setMode('quick');
+$('mDet').onclick=()=>setMode('det');
+
+// Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
+function setHouse(p){Object.assign(S,p);if(S.mode==='det'){S.q=estimate();renderStages()}update()}
+$('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
+$('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
+$('hTyp').addEventListener('change',e=>setHouse({typ:e.target.value}));
+$('hK').addEventListener('change',e=>setHouse({kat:Math.min(60,Math.max(10,Math.round(+e.target.value)||40))}));
+$('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
+$('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(b)setHouse({typ:b.dataset.typ})});
+$('hPokr').innerHTML=Object.entries(STAWKI.warianty.pokrycie.opcje).map(([k,o])=>`<option value="${k}">${o.nazwa}</option>`).join('');
+$('hPokr').addEventListener('change',e=>{S.v.pokrycie=e.target.value;renderStages();update()});
+$('swElew').innerHTML=Object.entries(ELEW_N).map(([k,n])=>`<button type="button" data-e="${k}" aria-label="${n}" title="${n}" style="background:${k==='surowy'?'repeating-linear-gradient(0deg,#ebe6dc 0 8px,#9a958c 8px 10px)':ELEW_C[k]}"></button>`).join('');
+$('swElew').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){S.elew=b.dataset.e;update()}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=S.st[b.dataset.st];s.on=!s.on;renderStages();update()});
+
+const st=$('stages');
+st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';renderStages();update()});
+st.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.on){S.st[t.dataset.on].on=t.checked;renderStages();update();return}
+  if(t.dataset.v){S.v[t.dataset.v]=t.value;renderStages();update();return}
+  if(t.dataset.qk){S.qk[t.dataset.qk]=t.type==='checkbox'?t.checked:t.type==='number'?Math.max(0,+t.value||0):t.value;update()}
+});
+st.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.q){S.q[t.dataset.q]=Math.max(0,+t.value||0);update()}
+  else if(t.dataset.qk&&t.type==='number'){S.qk[t.dataset.qk]=Math.max(0,+t.value||0);update()}
+});
+
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('fName').value.trim(),tel=$('fTel').value.trim(),m=$('fMail').value.trim(),err=[];
+  if(!n)err.push('imię');
+  if(tel.replace(/\D/g,'').length<9)err.push('poprawny telefon');
+  if(!/^\S+@\S+\.\S+$/.test(m))err.push('poprawny e-mail');
+  if(!$('fRodo').checked)err.push('zgodę RODO');
+  if(err.length){$('fErr').textContent='Uzupełnij: '+err.join(', ')+'.';$('fOk').hidden=true;return}
+  $('fErr').textContent='';
+  const city=$('fCity').value.trim(),msg=$('fMsg').value;
+  const body=`${n}, tel. ${tel}, ${m}${city?', budowa: '+city:''}\n\n${msg}`;
+  const ok=$('fOk'),btn=$('fBtn');
+  const done=t=>{ok.hidden=false;ok.className='ok';ok.textContent=t};
+  if(!WEB3FORMS_KEY){ // brak klucza: otwórz program pocztowy
+    location.href='mailto:domhartaz@gmail.com?subject='+encodeURIComponent('Zapytanie ze strony: '+n)+'&body='+encodeURIComponent(body);
+    done('Otworzyliśmy Twój program pocztowy z gotową wiadomością. Jeśli się nie otworzył, zadzwoń: 504 055 546.');return}
+  btn.disabled=true;btn.textContent='Wysyłanie…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zapytanie ze strony: '+n+(city?' ('+city+')':''),from_name:'Strona Budowa Domów Żywiec',
+      name:n,email:m,replyto:m,telefon:tel,miejscowosc:city,message:msg,botcheck:$('form').botcheck.checked})})
+  .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
+    done('Dziękujemy! Zapytanie zostało wysłane. Oddzwonimy najszybciej, jak to możliwe, zwykle tego samego lub następnego dnia roboczego.');
+    $('form').querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>{if(x.id!=='fMsg')x.value=''});$('fRodo').checked=false})
+  .catch(()=>{$('fErr').textContent='Nie udało się wysłać. Zadzwoń: 504 055 546 lub napisz na domhartaz@gmail.com.'})
+  .finally(()=>{btn.disabled=false;btn.textContent='Wyślij zapytanie'});
+});
+
+setMode(S.mode==='det'?'det':'quick');
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+/* ===== Widok 3D domu: dane przychodzą z kalkulatora (window.domStan + zdarzenie 'dom:zmiana') ===== */
+const box3d=document.getElementById('stage3d'),host=document.getElementById('v3d');
+const coarse=matchMedia('(pointer:coarse)').matches;
+const mob=coarse||innerWidth<700||(navigator.hardwareConcurrency||8)<=4;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new THREE.WebGLRenderer({antialias:!mob,powerPreference:mob?'low-power':'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:2));
+R.shadowMap.enabled=true;R.shadowMap.type=mob?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.62;
+host.appendChild(R.domElement);
+host.hidden=false;box3d.classList.add('on3d');
+
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,4/3,.5,2500);
+cam.position.set(21,6.2,25);
+const ctl=new OrbitControls(cam,R.domElement);
+Object.assign(ctl,{enableDamping:true,enablePan:false,enableZoom:false,minPolarAngle:.45,maxPolarAngle:1.47,autoRotate:!still,autoRotateSpeed:mob?.45:.6});
+let resumeT=0;
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(resumeT);hint.hidden=true});
+ctl.addEventListener('end',()=>{if(!still)resumeT=setTimeout(()=>{ctl.autoRotate=true;spinEnd=now()+25;wake()},7000)});
+
+// Na telefonie przeciąganie palcem przewija stronę, dopóki ktoś nie włączy obracania
+const hint=document.getElementById('hint'),tBtn=document.getElementById('touchRot');
+if(coarse){
+  ctl.enabled=false;R.domElement.style.touchAction='pan-y';tBtn.hidden=false;hint.textContent='Włącz obracanie, żeby obejrzeć dom z każdej strony';
+  tBtn.onclick=()=>{ctl.enabled=!ctl.enabled;R.domElement.style.touchAction=ctl.enabled?'none':'pan-y';
+    tBtn.textContent=ctl.enabled?'Gotowe':'Obracaj palcem';tBtn.setAttribute('aria-pressed',ctl.enabled)};
+}else hint.textContent='Przeciągnij myszą, żeby obrócić dom';
+
+// ---------- Niebo, słońce, odbicia ----------
+const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-30),THREE.MathUtils.degToRad(62));
+const sky=new Sky();sky.scale.setScalar(2000);
+Object.assign(sky.material.uniforms,{});
+const su=sky.material.uniforms;su.turbidity.value=4.5;su.rayleigh.value=1.1;su.mieCoefficient.value=.004;su.mieDirectionalG.value=.86;su.sunPosition.value.copy(sunDir);
+scene.add(sky);
+{ // otoczenie do odbić w szybach i miękkiego światła z nieba
+  const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene(),s2=new Sky();s2.material=sky.material;s2.scale.setScalar(50);es.add(s2);
+  const gr=new THREE.Mesh(new THREE.CircleGeometry(40,24),new THREE.MeshBasicMaterial({color:0x8d9a78}));gr.rotation.x=-Math.PI/2;gr.position.y=-3;es.add(gr);
+  scene.environment=pm.fromScene(es,.04,.1,200).texture;scene.environmentIntensity=.55;pm.dispose();
+}
+const HAZE=0xb9c9d6;scene.fog=new THREE.Fog(HAZE,70,780);
+scene.add(new THREE.HemisphereLight(0xcfe0f0,0x4d4a3a,.35));
+const sun=new THREE.DirectionalLight(0xffeedb,4.2);
+sun.position.copy(sunDir).multiplyScalar(60);sun.castShadow=true;
+const sm=mob?1024:2048;sun.shadow.mapSize.set(sm,sm);
+Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:10,far:120});
+sun.shadow.bias=-.0003;sun.shadow.normalBias=.04;if(!mob)sun.shadow.radius=3;
+scene.add(sun,sun.target);
+
+// ---------- Szum (do terenu i drzew) ----------
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const fbm=(x,y,o=4)=>{let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f);f*=2.03;a*=.5}return s/(1-.5**o)};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const smooth=g=>{g.deleteAttribute('normal');g.deleteAttribute('uv');g=mergeVertices(g,.02);g.computeVertexNormals();return g};
+const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+
+// ---------- Tekstury rysowane w kodzie (bez plików do pobrania) ----------
+const TS=mob?256:512,TC={};
+function mkT(key,meters,draw){
+  if(TC[key])return TC[key];
+  const mk=()=>{const c=document.createElement('canvas');c.width=c.height=TS;return c};
+  const c=mk(),hc=mk(),g=c.getContext('2d'),h=hc.getContext('2d');
+  h.fillStyle='#808080';h.fillRect(0,0,TS,TS);
+  const same=draw(g,h,TS);
+  const wrap=cv=>{const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/meters[0],1/meters[1]);t.anisotropy=mob?4:8;return t};
+  const map=wrap(c);map.colorSpace=THREE.SRGBColorSpace;
+  return TC[key]={map,bump:same?map:wrap(hc)};
+}
+const hsl=(h,s,l)=>`hsl(${h},${s}%,${l}%)`;
+function grain(g,S,amt,col=false){const d=g.getImageData(0,0,S,S),a=d.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*amt;a[i]+=n+(col?(Math.random()-.5)*amt*.4:0);a[i+1]+=n;a[i+2]+=n}g.putImageData(d,0,0)}
+function shade(hex,k){const c=new THREE.Color(hex);c.offsetHSL(0,0,k);return '#'+c.getHexString()}
+// cztery kopie, żeby wzór nie miał szwów na brzegach
+function tile4(S,x,y,f){for(const dx of[0,-S,S])for(const dy of[0,-S,S])f(x+dx,y+dy)}
+
+const TX={
+  tynk:col=>mkT('tynk'+col,[1.6,1.6],(g,h,S)=>{g.fillStyle=col;g.fillRect(0,0,S,S);grain(g,S,10);
+    for(let i=0;i<S*3;i++){const x=rnd()*S,y=rnd()*S;g.fillStyle=`rgba(0,0,0,${.025*rnd()})`;g.fillRect(x,y,3,3)}
+    grain(h,S,90)}),
+  deska:col=>mkT('deska'+col,[1.2,1.2],(g,h,S)=>{const n=8,bw=S/n;
+    for(let i=0;i<n;i++){g.fillStyle=shade(col,(rnd()-.5)*.08);g.fillRect(i*bw,0,bw,S);
+      for(let k=0;k<26;k++){const x=i*bw+rnd()*bw;g.fillStyle=`rgba(40,20,5,${.04+rnd()*.1})`;g.fillRect(x,0,1+rnd()*1.5,S)}
+      g.fillStyle='rgba(15,8,3,.75)';g.fillRect(i*bw,0,2,S);h.fillStyle='#c0c0c0';h.fillRect(i*bw+3,0,bw-4,S);h.fillStyle='#202020';h.fillRect(i*bw,0,3,S)}
+    grain(g,S,8)}),
+  // mur z bloczków: ceramika (rowkowane pustaki) albo beton komórkowy / silikat
+  mur:col=>{const cer=new THREE.Color(col).getHSL({}).s>.3;
+    return mkT('mur'+col,cer?[1.5,1]:[1.2,1],(g,h,S)=>{const cols=cer?4:2,rows=4,bw=S/cols,bh=S/rows,j=Math.max(2,S/200);
+      g.fillStyle=cer?'#b5aea4':'#cfcac1';g.fillRect(0,0,S,S);h.fillStyle='#303030';h.fillRect(0,0,S,S);
+      for(let r=0;r<rows;r++){const o=r%2?bw/2:0;for(let c=-1;c<=cols;c++){const x=c*bw+o,y=r*bh;
+        g.fillStyle=shade(col,(rnd()-.5)*(cer?.09:.035));g.fillRect(x+j/2,y+j,bw-j,bh-j);
+        h.fillStyle='#a8a8a8';h.fillRect(x+j/2,y+j,bw-j,bh-j);
+        if(cer)for(let k=1;k<14;k++){const gx=x+k*bw/14;g.fillStyle='rgba(60,20,5,.16)';g.fillRect(gx,y+j,1.2,bh-j);h.fillStyle='#8a8a8a';h.fillRect(gx,y+j,1.5,bh-j)}
+        g.fillStyle='rgba(255,255,255,.07)';g.fillRect(x+j/2,y+j,bw-j,2)}}
+      grain(g,S,cer?16:12);grain(h,S,40)})},
+  klinkier:()=>mkT('klinkier',[.5,.5],(g,h,S)=>{const rows=7,cols=2,bw=S/cols,bh=S/rows,j=S/70;
+    g.fillStyle='#a9a196';g.fillRect(0,0,S,S);h.fillStyle='#404040';h.fillRect(0,0,S,S);
+    for(let r=0;r<rows;r++){const o=r%2?bw/2:0;for(let c=-1;c<=cols;c++){g.fillStyle=hsl(10+rnd()*10,45+rnd()*15,24+rnd()*12);g.fillRect(c*bw+o+j/2,r*bh+j/2,bw-j,bh-j);h.fillStyle='#b0b0b0';h.fillRect(c*bw+o+j/2,r*bh+j/2,bw-j,bh-j)}}
+    grain(g,S,18)}),
+  // dachówki: wiersz = rząd dachówek, góra płótna = strona okapu
+  dachowka:col=>mkT('dach'+col,[1.2,1.05],(g,h,S)=>{const cols=4,rows=3,bw=S/cols,bh=S/rows,beton=new THREE.Color(col).getHSL({}).s<.2;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=c*bw,y=r*bh,base=shade(col,(rnd()-.5)*(beton?.04:.1));
+      const gr=g.createLinearGradient(x,0,x+bw,0);gr.addColorStop(0,shade(base,-.1));gr.addColorStop(.35,shade(base,.07));gr.addColorStop(.7,base);gr.addColorStop(.92,shade(base,-.13));gr.addColorStop(1,shade(base,-.2));
+      g.fillStyle=gr;g.fillRect(x,y,bw,bh);
+      const hg=h.createLinearGradient(x,0,x+bw,0);hg.addColorStop(0,'#606060');hg.addColorStop(.35,'#d0d0d0');hg.addColorStop(.92,'#707070');hg.addColorStop(1,'#404040');h.fillStyle=hg;h.fillRect(x,y,bw,bh)}
+    for(let r=0;r<rows;r++){const y=r*bh,sh=g.createLinearGradient(0,y,0,y+bh*.22);sh.addColorStop(0,'rgba(0,0,0,.55)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(0,y,S,bh*.22);
+      const lt=g.createLinearGradient(0,y+bh*.75,0,y+bh);lt.addColorStop(0,'rgba(255,255,255,0)');lt.addColorStop(1,'rgba(255,255,255,.08)');g.fillStyle=lt;g.fillRect(0,y+bh*.75,S,bh*.25);
+      h.fillStyle='#000';h.fillRect(0,y,S,S/90)}
+    grain(g,S,beton?14:10,!beton)}),
+  blacho:col=>mkT('blacho'+col,[1.1,1.05],(g,h,S)=>{const cols=6,rows=3,bw=S/cols,bh=S/rows;g.fillStyle=col;g.fillRect(0,0,S,S);
+    for(let c=0;c<cols;c++){const x=c*bw,gr=g.createLinearGradient(x,0,x+bw,0);gr.addColorStop(0,'rgba(0,0,0,.25)');gr.addColorStop(.45,'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(0,0,0,.25)');g.fillStyle=gr;g.fillRect(x,0,bw,S);
+      const hg=h.createLinearGradient(x,0,x+bw,0);hg.addColorStop(0,'#404040');hg.addColorStop(.45,'#d0d0d0');hg.addColorStop(1,'#404040');h.fillStyle=hg;h.fillRect(x,0,bw,S)}
+    for(let r=0;r<rows;r++){const y=r*bh;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,y,S,S/60);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,y+S/60,S,S/50);h.fillStyle='#101010';h.fillRect(0,y,S,S/60)}}),
+  rabek:col=>mkT('rabek'+col,[1.05,1],(g,h,S)=>{g.fillStyle=col;g.fillRect(0,0,S,S);const bw=S/2;
+    for(let c=0;c<2;c++){const x=c*bw;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x,0,S/90,S);g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x+S/90,0,S/120,S);
+      h.fillStyle='#ffffff';h.fillRect(x,0,S/60,S);g.fillStyle='rgba(255,255,255,.03)';g.fillRect(x+bw*.3,0,bw*.3,S)}grain(g,S,4)}),
+  beton:()=>mkT('beton',[2,2],(g,h,S)=>{g.fillStyle='#a5a49f';g.fillRect(0,0,S,S);
+    for(let i=0;i<300;i++){const x=rnd()*S,y=rnd()*S,r=2+rnd()*S/12;tile4(S,x,y,(a,b)=>{g.fillStyle=`rgba(${rnd()<.5?'0,0,0':'255,255,255'},.025)`;g.beginPath();g.arc(a,b,r,0,7);g.fill()})}
+    g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,S/2,S,2);grain(g,S,22);grain(h,S,70)}),
+  kostka:()=>mkT('kostka',[1,1],(g,h,S)=>{const cols=5,rows=10,bw=S/cols,bh=S/rows,j=S/110;
+    g.fillStyle='#4b4945';g.fillRect(0,0,S,S);h.fillStyle='#202020';h.fillRect(0,0,S,S);
+    for(let r=0;r<rows;r++){const o=r%2?bw/2:0;for(let c=-1;c<=cols;c++){const x=c*bw+o+j,y=r*bh+j,l=rnd();
+      g.fillStyle=l<.3?hsl(30,6,44+rnd()*6):l<.6?hsl(25,8,55+rnd()*6):hsl(35,5,63+rnd()*6);g.fillRect(x,y,bw-2*j,bh-2*j);
+      g.fillStyle='rgba(255,255,255,.08)';g.fillRect(x,y,bw-2*j,j);h.fillStyle='#b8b8b8';h.fillRect(x+j,y+j,bw-4*j,bh-4*j)}}
+    grain(g,S,20)}),
+  trawa:()=>mkT('trawa',[3,3],(g,h,S)=>{g.fillStyle='#4d6634';g.fillRect(0,0,S,S);g.lineCap='round';
+    for(let i=0;i<S*S/22;i++){const x=rnd()*S,y=rnd()*S,a=rnd()*6.3,l=S/170+rnd()*S/70;g.strokeStyle=hsl(68+rnd()*30,22+rnd()*28,18+rnd()*26);g.lineWidth=S/400+rnd()*S/350;
+      tile4(S,x,y,(px,py)=>{if(px<-20||py<-20||px>S+20||py>S+20)return;g.beginPath();g.moveTo(px,py);g.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);g.stroke()})}
+    for(let i=0;i<S/6;i++){g.fillStyle=rnd()<.6?'rgba(110,90,50,.35)':'rgba(240,240,220,.5)';g.fillRect(rnd()*S,rnd()*S,S/300+1,S/300+1)}
+    return true}),
+  ziemia:()=>mkT('ziemia',[2.5,2.5],(g,h,S)=>{g.fillStyle='#6b543d';g.fillRect(0,0,S,S);
+    for(let i=0;i<S*4;i++){const x=rnd()*S,y=rnd()*S,r=.5+rnd()*S/150;g.fillStyle=rnd()<.5?hsl(28,22,20+rnd()*20):hsl(30,8,45+rnd()*25);g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    grain(g,S,30);return true}),
+  zwir:()=>mkT('zwir',[1,1],(g,h,S)=>{g.fillStyle='#8d8981';g.fillRect(0,0,S,S);
+    for(let i=0;i<S*6;i++){const x=rnd()*S,y=rnd()*S,r=S/300+rnd()*S/140;g.fillStyle=hsl(30,4+rnd()*6,40+rnd()*40);g.beginPath();g.ellipse(x,y,r,r*.8,rnd()*3,0,7);g.fill()}
+    return true}),
+  asfalt:()=>mkT('asfalt',[3,3],(g,h,S)=>{g.fillStyle='#46474a';g.fillRect(0,0,S,S);grain(g,S,40);
+    for(let i=0;i<40;i++){const x=rnd()*S,y=rnd()*S;g.fillStyle='rgba(0,0,0,.035)';g.beginPath();g.ellipse(x,y,S/8*rnd(),S/14*rnd(),rnd()*3,0,7);g.fill()}return true}),
+  drewno:()=>mkT('drewno',[1,2.2],(g,h,S)=>{g.fillStyle='#6e4a2e';g.fillRect(0,0,S,S);
+    for(let k=0;k<160;k++){const x=rnd()*S;g.fillStyle=`rgba(30,15,5,${.05+rnd()*.12})`;g.fillRect(x,0,1+rnd()*2,S)}
+    for(let k=1;k<4;k++){g.fillStyle='rgba(20,10,3,.6)';g.fillRect(0,k*S/4,S,2)}return true}),
+  siatka:()=>{if(TC.siatka)return TC.siatka;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+    g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(0,0,128,128);g.lineWidth=3;for(let x=0;x<=128;x+=16){g.beginPath();g.moveTo(x,0);g.lineTo(x,128);g.stroke()}
+    for(const y of[0,64]){g.beginPath();g.moveTo(0,y);g.lineTo(128,y);g.stroke()}
+    const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;return TC.siatka={map:t}},
+};
+// miękka plama: cień pod budynkiem, ziemia wokół budowy
+function blob(soft){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,128,128);
+  g.shadowColor='#fff';g.shadowBlur=soft;g.shadowOffsetX=500;g.fillStyle='#fff';const m=soft*.9;g.beginPath();g.roundRect(m-500,m,128-2*m,128-2*m,soft*.6);g.fill();
+  return new THREE.CanvasTexture(c)}
+const BLOB=blob(22);BLOB.channel=1;const BLOBR=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+  r.addColorStop(0,'#fff');r.addColorStop(.5,'#888');r.addColorStop(1,'#000');g.fillStyle=r;g.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);t.channel=1;return t})();
+
+const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
+const withT=(m,T,bs=1)=>{m.map=T.map;m.bumpMap=T.bump;m.bumpScale=bs;m.needsUpdate=true;return m};
+const M={
+  conc:withT(std(0xffffff,{roughness:.95}),TX.beton(),1.2),ring:withT(std(0xd8d8d4,{roughness:.95}),TX.beton(),1),
+  plinth:std(0xffffff,{roughness:.9}),wall:std(0xffffff,{roughness:.92}),roof:std(0xffffff,{roughness:.7}),
+  soffit:withT(std(0xe8dccb,{roughness:.8}),TX.deska('#a57a52'),.6),fascia:std(0x3b3f43,{roughness:.6}),ridge:std(0xffffff,{roughness:.65}),
+  frame:std(0x34383c,{roughness:.45}),glass:std(0xa9bccb,{roughness:.03,metalness:1,envMapIntensity:2.2}),hole:std(0x16181a,{roughness:1}),
+  sill:std(0x4c5054,{roughness:.35,metalness:.55}),door:withT(std(0xffffff,{roughness:.55}),TX.drewno(),.5),inox:std(0xd6dadd,{roughness:.25,metalness:1}),
+  brick:withT(std(0xffffff,{roughness:.85}),TX.klinkier(),1.5),cap:std(0x4b4f53,{roughness:.5,metalness:.4}),
+  gutter:std(0x3d4246,{roughness:.35,metalness:.6}),kostka:withT(std(0xffffff,{roughness:.9}),TX.kostka(),2),
+  zwir:withT(std(0xffffff,{roughness:1}),TX.zwir(),2),curb:withT(std(0xc8c6c0,{roughness:.9}),TX.beton(),1),
+  pallet:withT(std(0xcaa57a,{roughness:.9}),TX.deska('#b08a5e'),.4),sand:std(0xc9ad7c,{roughness:1}),orange:std(0xe0732a,{roughness:.45,metalness:.2}),
+  steel:std(0x9aa0a5,{roughness:.35,metalness:.8}),plank:std(0x9b7a52,{roughness:.9}),dark:std(0x222426,{roughness:.6})};
+const ghost=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,depthWrite:false});
+
+// UV w metrach, żeby wzór cegły i dachówki miał stały rozmiar przy każdej wielkości domu
+function wuv(geo){
+  const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
+    if(ax>=ay&&ax>=az)uv.setXY(i,p.getZ(i),p.getY(i));else if(ay>=az)uv.setXY(i,p.getX(i),p.getZ(i));else uv.setXY(i,p.getX(i),p.getY(i))}
+  uv.needsUpdate=true;return geo;
+}
+function mesh(geo,mat,parent,x=0,y=0,z=0,shadow=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=shadow;m.userData.mat=mat;parent.add(m);return m}
+const bx=(w,h,d)=>wuv(new THREE.BoxGeometry(w,h,d));
+function flat(parent,mat,w,d,x,z,y=.01,ord=0){const pg=new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2);pg.setAttribute('uv1',pg.attributes.uv.clone());const m=new THREE.Mesh(wuv(pg),mat);m.position.set(x,y,z);m.receiveShadow=true;m.renderOrder=ord;parent.add(m);return m}
+const decal=(op,tex)=>new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:op,alphaMap:tex,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+
+// ---------- Teren: działka w dolinie, w tle pagórki z lasem ----------
+const ROADZ0=18;
+function terrainH(x,z){const r=Math.hypot(x,z);if(r<60)return 0;
+  let h=sstep(70,340,r)*(8+62*fbm(x*.005+3.1,z*.005-1.7,5))+sstep(55,120,r)*2.5*fbm(x*.03,z*.03,3);
+  return h*(1-(1-sstep(10,50,Math.abs(z-ROADZ0)))*(1-sstep(140,230,Math.abs(x))))}
+{
+  const seg=mob?90:150,geo=new THREE.PlaneGeometry(900,900,seg,seg).rotateX(-Math.PI/2),p=geo.attributes.position,col=[];
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=terrainH(x,z),r=Math.hypot(x,z);p.setY(i,h);
+    const v=.72+.45*fbm(x*.04+9,z*.04,3),forest=sstep(.44,.52,fbm(x*.012+5,z*.012+2,4))*sstep(90,125,r),dry=sstep(.55,.75,fbm(x*.02-4,z*.02+8,3))*sstep(30,60,r),hi=sstep(70,200,r);
+    const c=new THREE.Color(v,v*1.02,v*.92).lerp(new THREE.Color(1.05,.95,.62),dry*.45).lerp(new THREE.Color(.2,.27,.18),forest*.92).lerp(new THREE.Color(.75,.8,.7),hi*.25*(1-forest));col.push(c.r,c.g,c.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
+  const gT=TX.trawa(),gm=std(0xffffff,{roughness:1,vertexColors:true,map:gT.map.clone(),bumpMap:gT.bump.clone(),bumpScale:1.4});
+  gm.map.repeat.set(300,300);gm.bumpMap.repeat.set(300,300);gm.map.needsUpdate=gm.bumpMap.needsUpdate=true;
+  const ground=new THREE.Mesh(geo,gm);ground.receiveShadow=true;scene.add(ground);
+}
+// las na pagórkach
+{
+  const tiers=[];for(let i=0;i<4;i++)tiers.push(smooth(new THREE.ConeGeometry(.36-i*.07,.42,6).translate(0,.3+i*.2,0)));
+  const cone=mergeGeometries(tiers);
+  const n=mob?700:2600,im=new THREE.InstancedMesh(cone,std(0xffffff,{roughness:1}),n),o=new THREE.Object3D(),c=new THREE.Color();
+  let k=0,tries=0;while(k<n&&tries<40000){tries++;const a=rnd()*6.283,r=115+rnd()*320,x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(fbm(x*.012+5,z*.012+2,4)<.46||Math.abs(z-ROADZ0)<14&&Math.abs(x)<240)continue;
+    const s=6+rnd()*6;o.position.set(x,terrainH(x,z)-.5,z);o.scale.set(s*(.8+rnd()*.3),s,s*(.8+rnd()*.3));o.rotation.y=rnd()*6;o.updateMatrix();im.setMatrixAt(k,o.matrix);
+    im.setColorAt(k,c.setHSL(.29+rnd()*.06,.3+rnd()*.15,.04+rnd()*.04));k++}
+  im.count=k;scene.add(im);
+}
+// sąsiednie domy w oddali
+{
+  const nb=[[-62,32,.08,11,9,'#e7e1d6','#7a3426'],[70,35,-.05,10,8,'#d9cdb6','#4a4f55'],[-125,8,.5,12,9,'#ece9e2','#8a3a2a'],[38,-88,.9,10,9,'#cfc8bb','#5a3a30'],[-40,-120,.2,13,10,'#e2dccf','#3f4448'],[125,-30,-.6,11,8,'#ddd3c2','#7d3227']].slice(0,mob?4:6);
+  for(const [x,z,ry,w,d,wc,rc] of nb){const g=new THREE.Group(),H=3.6,rise=d/2*Math.tan(.68),y=terrainH(x,z);
+    mesh(bx(w,H,d),std(0xffffff,{roughness:.95,map:TX.tynk(wc).map}),g,0,H/2,0,false);
+    const tri=new THREE.Shape([new THREE.Vector2(-d/2-.5,0),new THREE.Vector2(d/2+.5,0),new THREE.Vector2(0,rise+.5*Math.tan(.68))]);
+    const rg=new THREE.ExtrudeGeometry(tri,{depth:w+1,bevelEnabled:false}).translate(0,0,-(w+1)/2).rotateY(Math.PI/2);
+    mesh(rg,std(rc,{roughness:.7}),g,0,H-.2,0,false);
+    for(const s of[-1,1])for(let i=-1;i<=1;i++)mesh(bx(1.2,1.3,.05),M.glass,g,i*w/3.4,1.8,s*d/2,false);
+    g.position.set(x,y,z);g.rotation.y=ry;scene.add(g)}
+}
+// drzewa: świerki i liściaste
+const spruceGeo=[0,1].map(v=>{const parts=[];for(let i=0;i<7;i++){const r=1.7*(1-i/7.5)+.15,cg=new THREE.ConeGeometry(r,1.9-i*.1,9,2);
+    const p=cg.attributes.position;for(let k=0;k<p.count;k++){const y=p.getY(k);if(y<.9-i*.05){const f=1+(hash(k*1.3+v,i*7.1)-.5)*.45;p.setX(k,p.getX(k)*f);p.setZ(k,p.getZ(k)*f);p.setY(k,y-(hash(k,i+v)*.25))}}
+    cg.translate(0,1.4+i*.82,0);parts.push(smooth(cg))}return mergeGeometries(parts)});
+const leafGeo=[0,1].map(v=>{const parts=[];for(let i=0;i<6;i++){const r=1.1+hash(i,v)*.7;let ig=smooth(new THREE.IcosahedronGeometry(r,mob?1:2));const p=ig.attributes.position;
+    for(let k=0;k<p.count;k++){const f=1+(vn(p.getX(k)*2+i*5,p.getY(k)*2+p.getZ(k)*1.7+v*9)-.5)*.5;p.setXYZ(k,p.getX(k)*f,p.getY(k)*f,p.getZ(k)*f)}
+    const a=i/6*6.28+v,rr=i?1.2:0;ig.translate(Math.cos(a)*rr,3.6+hash(i,v+3)*1.6+(i?0:1),Math.sin(a)*rr);ig.computeVertexNormals();parts.push(ig)}return mergeGeometries(parts)});
+const speckle=(g,lo,hi)=>{const p=g.attributes.position,c=[];for(let k=0;k<p.count;k++){const v=lo+(hi-lo)*vn(p.getX(k)*3.1,p.getY(k)*3.3+p.getZ(k)*2.9);c.push(v,v,v)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g};
+spruceGeo.forEach(g=>speckle(g,.6,1.25));leafGeo.forEach(g=>speckle(g,.55,1.3));
+const trunkG=new THREE.CylinderGeometry(.13,.22,3.4,7).translate(0,1.7,0),trunkM=std(0x4e3b2a,{roughness:1});
+const vc={roughness:.95,vertexColors:true},spruceM=[std(0x24402a,vc),std(0x2c4a2c,vc)],leafM=[std(0x4b6a2b,vc),std(0x5c7a33,vc),std(0x3f5f2a,vc)];
+const treeAO=decal(.38,BLOBR);
+function tree(par,x,z,kind,s,shadow){const t=new THREE.Group();
+  if(kind==='s'){mesh(new THREE.CylinderGeometry(.12,.2,1.6,6).translate(0,.8,0),trunkM,t,0,0,0,shadow);mesh(spruceGeo[(x*7&1)],spruceM[(z&1)],t,0,0,0,shadow)}
+  else{mesh(trunkG,trunkM,t,0,0,0,shadow);mesh(leafGeo[(x*3&1)],leafM[Math.abs(Math.round(x+z))%3],t,0,0,0,shadow)}
+  const ao=flat(t,treeAO,4.5,4.5,0,0,.03,2);ao.receiveShadow=false;
+  t.position.set(x,terrainH(x,z),z);t.scale.setScalar(s);t.rotation.y=x+z;par.add(t);return t}
+{
+  const far=[['s',-31,-6,1.15],['s',-37,5,1],['l',31,6,1.1],['s',-28,-23,1.2],['s',31,-19,1.05],['l',-26,-31,1],['s',38,-3,1.3],['l',14,-31,1.15],['s',-12,-33,1.25],['s',6,-38,1.1],
+    ['s',24,-35,1.3],['l',-40,-34,1.2],['s',-46,-18,1.3],['s',47,12,1.2],['l',21,37,1.1],['l',-23,38,1.2],['s',42,33,1.3],['l',-52,6,1.2]];
+  for(const [k,x,z,s] of far.slice(0,mob?10:far.length))tree(scene,x,z,k,s,Math.hypot(x,z)<36);
+}
+
+// ---------- Działka: ogrodzenie, droga, tuje (przebudowa tylko gdy zmieni się rozmiar) ----------
+const gPlot=new THREE.Group();scene.add(gPlot);let plotKey='';
+const meshM=new THREE.MeshStandardMaterial({color:0x3a3f43,roughness:.5,metalness:.5,alphaMap:TX.siatka().map,alphaTest:.5,side:THREE.DoubleSide});
+function buildPlot(PX,PZ,gx){
+  const key=[PX,PZ,gx.toFixed(1)].join();if(key===plotKey)return;plotKey=key;clear(gPlot);
+  const H=1.35,base=.25,post=[];
+  function run(x1,z1,x2,z2){const L=Math.hypot(x2-x1,z2-z1);if(L<.3)return;const a=Math.atan2(z2-z1,x2-x1),cx=(x1+x2)/2,cz=(z1+z2)/2;
+    const b=mesh(new THREE.BoxGeometry(L,base,.14),M.curb,gPlot,cx,base/2,cz);b.rotation.y=-a;
+    const pt=new THREE.Mesh(new THREE.PlaneGeometry(L,H-base-.05),meshM);pt.position.set(cx,base+(H-base)/2,cz);pt.rotation.y=-a;pt.castShadow=true;
+    const t=meshM.alphaMap;pt.geometry.attributes.uv.array.forEach((v,i,arr)=>{if(i%2===0)arr[i]=v*L/2.5});gPlot.add(pt);
+    const n=Math.ceil(L/2.5);for(let i=0;i<=n;i++)post.push([x1+(x2-x1)*i/n,z1+(z2-z1)*i/n])}
+  run(-PX,-PZ,PX,-PZ);run(PX,-PZ,PX,PZ);run(-PX,-PZ,-PX,PZ);run(-PX,PZ,gx-2.2,PZ);run(gx+2.2,PZ,PX,PZ);
+  const pg=new THREE.BoxGeometry(.06,H+.08,.06),pim=new THREE.InstancedMesh(pg,M.frame,post.length),o=new THREE.Object3D();
+  post.forEach(([x,z],i)=>{o.position.set(x,(H+.1)/2,z);o.updateMatrix();pim.setMatrixAt(i,o.matrix)});pim.castShadow=true;gPlot.add(pim);
+  // brama przesuwna obok wjazdu
+  mesh(bx(4.3,1.3,.05),meshM,gPlot,gx+4.4,base+.75,PZ+.18).castShadow=true;mesh(bx(4.3,.06,.06),M.frame,gPlot,gx+4.4,base+1.4,PZ+.18);mesh(bx(4.3,.06,.06),M.frame,gPlot,gx+4.4,base+.1,PZ+.18);
+  // tuje przy tylnym płocie
+  const nt=Math.floor((2*PX-2)/1.1),tg=new THREE.SphereGeometry(.5,mob?7:10,mob?6:9).scale(1,3.4,1).translate(0,1.55,0),tim=new THREE.InstancedMesh(tg,std(0x2e4a26,{roughness:.95}),nt),c=new THREE.Color();
+  for(let i=0;i<nt;i++){const s=.9+rnd()*.25;o.position.set(-PX+1+i*1.1,0,-PZ+.8);o.scale.set(s,s*(.9+rnd()*.2),s);o.updateMatrix();tim.setMatrixAt(i,o.matrix);tim.setColorAt(i,c.setHSL(.29,.35,.17+rnd()*.06))}
+  tim.castShadow=tim.receiveShadow=true;gPlot.add(tim);
+  // droga przed działką z krawężnikiem
+  const rz=PZ+4.2;flat(gPlot,withT(std(0xffffff,{roughness:.95}),TX.asfalt(),1),420,5.5,0,rz,.03,1);
+  flat(gPlot,M.kostka,3.6,rz-2.75-PZ,gx,PZ+(rz-2.75-PZ)/2,.035,1);
+  for(const s of[-1,1])mesh(bx(420,.12,.15),M.curb,gPlot,0,.06,rz+s*2.82);
+  // drzewa na działce
+  tree(gPlot,-PX+3.2,PZ-3.6,'l',1,true);tree(gPlot,PX-3,-PZ+3.4,'s',.9,true);
+}
+
+// ---------- Bryła: trzy grupy = trzy etapy wyceny + otoczenie ----------
+const gF=new THREE.Group(),gM=new THREE.Group(),gR=new THREE.Group(),gD=new THREE.Group(),gS=new THREE.Group();scene.add(gF,gM,gR,gD,gS);
+const FT=.6,FLOOR=2.8,KNEE=1.0;
+function clear(g){for(let i=g.children.length-1;i>=0;i--){const c=g.children[i];c.traverse(o=>{if(o.geometry)o.geometry.dispose()});g.remove(c)}}
+
+// element przy ścianie: u = przesunięcie wzdłuż ściany, a = szerokość, dep = grubość, out = odsunięcie od lica
+function part(g,mat,face,cx,cy,cz,u,a,h,dep,out){const sg=face[1]==='+'?1:-1;
+  return face[0]==='z'?mesh(bx(a,h,dep),mat,g,cx+u,cy,cz+sg*out):mesh(bx(dep,h,a),mat,g,cx+sg*out,cy,cz+u)}
+let RAW=false;
+function win(g,x,y,z,ww,hh,face){
+  if(RAW){part(g,M.hole,face,x,y,z,0,ww,hh,.04,.005);part(g,M.ring,face,x,y+hh/2+.12,z,0,ww+.5,.24,.04,.012);return}
+  part(g,M.frame,face,x,y,z,0,ww,hh,.07,.02);
+  part(g,M.glass,face,x,y,z,0,ww-.16,hh-.16,.02,.05);
+  if(ww>1.25)part(g,M.frame,face,x,y,z,0,.07,hh-.1,.03,.07);
+  part(g,M.sill,face,x,y-hh/2-.02,z,0,ww+.14,.04,.24,.1);
+}
+function door(g,x,z){
+  if(RAW){mesh(bx(1.1,2.25,.04),M.hole,g,x,1.125,z+.005);mesh(bx(1.6,.24,.04),M.ring,g,x,2.37,z+.012);return}
+  mesh(bx(1.16,2.3,.08),M.frame,g,x,1.15,z+.03);mesh(bx(.98,2.18,.06),M.door,g,x-.05,1.12,z+.06);
+  mesh(bx(.14,1.7,.02),M.glass,g,x+.36,1.15,z+.09);mesh(bx(.035,.9,.05),M.inox,g,x+.22,1.15,z+.12);
+  mesh(bx(1.9,.08,1),M.fascia,g,x,2.55,z+.5);
+}
+
+let D={};
+function dims(st){
+  const A=Math.max(30,Math.min(600,+st.A||120)),d=Math.sqrt(A/1.5),w=1.5*d,kat=Math.max(10,Math.min(60,+st.kat||40));
+  const fl=st.typ==='pietro'?2:1,H=fl*FLOOR+(st.typ==='poddasze'?KNEE:0),rise=d/2*Math.tan(kat*Math.PI/180);
+  return {w,d,H,rise,kat,fl};
+}
+
+// rusztowanie (pokazuje się, gdy mury i dach rosną)
+const tubeIM=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.025,1,5),M.steel,420),plankIM=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.plank,60);
+tubeIM.castShadow=plankIM.castShadow=true;gS.add(tubeIM,plankIM);gS.visible=false;
+function buildScaffold(w,d,H){
+  const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),top=FT+H+1;let ti=0,pi=0;
+  const tube=(a,b)=>{if(ti>=420)return;const dv=b.clone().sub(a),L=dv.length();o.position.copy(a).addScaledVector(dv,.5);o.quaternion.setFromUnitVectors(up,dv.normalize());o.scale.set(1,L,1);o.updateMatrix();tubeIM.setMatrixAt(ti++,o.matrix)};
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),lev=[];for(let y=2;y<top-.5;y+=2)lev.push(y);
+  for(const [ax,half,oth] of[['x',w/2,d/2],['z',d/2,w/2]])for(const s of[1,-1]){
+    const n=Math.ceil((2*half+2)/2.2);
+    for(const off of[.35,1.05]){const P=(t,y)=>ax==='x'?V(-half-1+t*(2*half+2)/n,y,s*(oth+off)):V(s*(oth+off),y,-half-1+t*(2*half+2)/n);
+      for(let i=0;i<=n;i++)tube(P(i,0),P(i,top));
+      for(const y of lev){tube(P(0,y),P(n,y));if(off>1)tube(P(0,y+1),P(n,y+1))}
+      if(off>1)for(let i=0;i<n;i+=2)tube(P(i,0),P(i+1,Math.min(2,top)))}
+    for(const y of lev){if(pi>=60)break;const L=2*half+2;o.quaternion.identity();o.position.set(ax==='x'?0:s*(oth+.7),y+.03,ax==='x'?s*(oth+.7):0);
+      o.scale.set(ax==='x'?L:.7,.05,ax==='x'?.7:L);o.updateMatrix();plankIM.setMatrixAt(pi++,o.matrix)}}
+  tubeIM.count=ti;plankIM.count=pi;tubeIM.instanceMatrix.needsUpdate=plankIM.instanceMatrix.needsUpdate=true;tubeIM.computeBoundingSphere();plankIM.computeBoundingSphere();
+}
+
+function build(p,st){
+  clear(gF);clear(gM);clear(gR);clear(gD);
+  const {w,d,H,rise,fl}=p,kat=Math.atan2(rise,d/2);RAW=st.elew==='surowy';
+  const n=Math.max(2,Math.floor(w/3.2)),slot=i=>-w/2+(i+.5)*w/n,mid=Math.floor(n/2),dx=slot(mid);
+  // fundamenty + cokół + schody
+  mesh(bx(w+.6,.3,d+.6),M.conc,gF,0,.15,0);mesh(bx(w+.12,.3,d+.12),RAW?M.conc:M.plinth,gF,0,.45,0);
+  for(let i=0;i<3;i++)mesh(bx(1.8,.2*(3-i),.32),RAW?M.conc:M.plinth,gF,dx,.1*(3-i),d/2+.06+.16+i*.32);
+  // mury
+  mesh(bx(w,H,d),M.wall,gM,0,H/2,0);
+  mesh(bx(w-.02,.04,d-.02),M.conc,gM,0,H+.02,0);
+  if(RAW){for(let k=1;k<=fl;k++)mesh(bx(w+.05,.24,d+.05),M.ring,gM,0,k*FLOOR-.12,0);if(H>fl*FLOOR)mesh(bx(w+.05,.18,d+.05),M.ring,gM,0,H-.09,0)}
+  const tri=new THREE.Shape([new THREE.Vector2(-d/2,0),new THREE.Vector2(d/2,0),new THREE.Vector2(0,rise)]);
+  for(const s of[1,-1]){const gg=wuv(new THREE.ExtrudeGeometry(tri,{depth:.3,bevelEnabled:false}));const m=mesh(gg,M.wall,gM,s>0?w/2-.3:-w/2,H+.04,0);m.rotation.y=Math.PI/2;
+    if(s<0)m.position.x=-w/2+.3,m.rotation.y=-Math.PI/2}
+  // okna i drzwi
+  for(let f=0;f<fl;f++){const y0=f*FLOOR;
+    for(let i=0;i<n;i++){
+      if(f===0&&i===mid)door(gM,slot(i),d/2);else win(gM,slot(i),y0+1.55,d/2,1.4,1.5,'z+');
+      if(f===0&&i===mid)win(gM,slot(i),1.2,-d/2,2.8,2.3,'z-');else win(gM,slot(i),y0+1.55,-d/2,1.25,1.45,'z-');
+    }
+    for(const s of[1,-1])win(gM,s*w/2,y0+1.55,0,1.25,1.45,s>0?'x+':'x-');
+  }
+  const gy=.95,gh=1.1;if(rise>2.2&&d/2*(1-(gy+gh/2+.15)/rise)>.6)for(const s of[1,-1])win(gM,s*w/2,H+gy,0,.9,gh,s>0?'x+':'x-');
+  // kominy
+  const roofY=z=>H+rise*(1-Math.abs(z)/(d/2));
+  for(let k=0;k<Math.min(2,st.kominy||0);k++){const x=(k?-1:1)*w*.22,z=-.9,top=roofY(z)+1.1;mesh(bx(.62,top,.62),M.brick,gM,x,top/2,z);mesh(bx(.8,.1,.8),M.cap,gM,x,top+.05,z);mesh(bx(.5,.18,.5),M.cap,gM,x,top+.19,z)}
+  // dach: połacie (wierzch = pokrycie, spód = podbitka), rynny, rury spustowe, gąsiory
+  const ov=.6,L=w+1,S=(d/2+ov)/Math.cos(kat),t=.24,ca=Math.cos(kat),sa=Math.sin(kat),okna=Math.min(6,st.okna||0);
+  const slabM=[M.fascia,M.fascia,M.roof,M.soffit,M.fascia,M.fascia];
+  for(const s of[1,-1]){const geo=bx(L,t,S);if(s<0)geo.rotateY(Math.PI);
+    const sl=mesh(geo,slabM,gR,0,rise-S/2*sa+t/2*ca,s*(S/2*ca+t/2*sa));sl.rotation.x=s*kat;
+    const cnt=s>0?Math.ceil(okna/2):Math.floor(okna/2);
+    for(let i=0;i<cnt;i++){const x=-L/2+(i+.5)*L/cnt*.8+L*.1;
+      const fr=new THREE.Mesh(bx(.86,.1,1.2),M.frame);fr.position.set(x,t/2+.03,s>0?-S*.08:S*.08);fr.castShadow=true;sl.add(fr);
+      const gl=new THREE.Mesh(bx(.7,.06,1.02),M.glass);gl.position.set(x,t/2+.07,s>0?-S*.08:S*.08);sl.add(gl);fr.userData.mat=M.frame;gl.userData.mat=M.glass}
+    const gz=s*(d/2+ov+.05),gyy=-ov*Math.tan(kat)-.08;
+    const gu=mesh(new THREE.CylinderGeometry(.08,.08,L,12),M.gutter,gR,0,gyy,gz);gu.rotation.z=Math.PI/2;
+    for(const e of[1,-1]){const px=e*(w/2-.25),len=H+FT+gyy;
+      mesh(new THREE.CylinderGeometry(.05,.05,len,10),M.gutter,gR,px,gyy-len/2,s*(d/2+.12));
+      const cn=mesh(new THREE.CylinderGeometry(.05,.05,ov,8),M.gutter,gR,px,gyy-.12,s*(d/2+.12+ov/2));cn.rotation.x=Math.PI/2}}
+  const rid=mesh(new THREE.CylinderGeometry(.15,.15,L,12),M.ridge,gR,0,rise+t/ca-.05,0);rid.rotation.z=Math.PI/2;
+  // otoczenie domu: opaska żwirowa albo plac budowy, podjazd z kostki, cień kontaktowy
+  const PX=Math.max(16,Math.round(w/2+7)),PZ=Math.max(13,Math.round(d/2+9));
+  if(RAW){flat(gD,new THREE.MeshStandardMaterial({map:TX.ziemia().map,roughness:1,transparent:true,alphaMap:BLOB,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),w+11,d+11,0,0,.02,1);
+    const px=w/2+2.6;
+    for(let i=0;i<3;i++){const pz=-d/2+1+i*1.4;mesh(bx(1,.14,1.2),M.pallet,gD,px,.07,pz);mesh(bx(.96,.85,1.16),M.wall,gD,px,.57,pz)}
+    const sand=new THREE.ConeGeometry(1.5,1.1,18,3),sp=sand.attributes.position;for(let k=0;k<sp.count;k++)if(sp.getY(k)<.5)sp.setX(k,sp.getX(k)*(1+(hash(k,2)-.5)*.2));sand.computeVertexNormals();
+    mesh(sand,M.sand,gD,px+.6,.55,d/2+1.4);
+    const mx=new THREE.Group();mesh(new THREE.CylinderGeometry(.42,.48,.65,16),M.orange,mx,0,.95,0);mesh(new THREE.CylinderGeometry(.22,.42,.4,16),M.orange,mx,0,1.47,0);
+    for(const a of[0,2.1,4.2]){const l=mesh(new THREE.CylinderGeometry(.03,.03,.9,5),M.dark,mx,Math.cos(a)*.35,.42,Math.sin(a)*.35);l.rotation.set(Math.sin(a)*.25,0,-Math.cos(a)*.25)}
+    mx.rotation.z=.45;mx.position.set(-w/2-2.6,0,d/2+1.2);gD.add(mx);
+  }else flat(gD,M.zwir,w+1.4,d+1.4,0,0,.015,1);
+  const dl=PZ-(d/2+.3);flat(gD,M.kostka,3.2,dl,dx,d/2+.3+dl/2,.025,1);
+  for(const s of[-1,1])mesh(bx(.08,.1,dl),M.curb,gD,dx+s*1.64,.05,d/2+.3+dl/2);
+  flat(gD,decal(.55,BLOB),w+3.2,d+3.2,0,0,.04,3);
+  buildPlot(PX,PZ,dx);
+  if(gS.visible)buildScaffold(w,d,H);D={w,d,H};
+  applyLooks();
+}
+
+// Stan i animacja
+const parts={fund:gF,mury:gM,dach:gR};
+const P={fund:{p:0,a:null},mury:{p:0,a:null},dach:{p:0,a:null}};
+let st=null,cur=null,tgt=null,dirty=true,on={fund:true,mury:true,dach:true},sig='';
+const now=()=>performance.now()/1000;
+const ease=x=>x<0?0:x>1?1:1-(1-x)**3;
+function applyLooks(){for(const k in parts){const gh=!on[k];parts[k].traverse(o=>{if(o.isMesh&&o.userData.mat){o.material=gh?ghost:o.userData.mat;o.castShadow=!gh}})}}
+function animate(k,delay=0){const dur=still?0:1.2;P[k].a={t0:now()+delay,dur}}
+function buildAll(){let i=0;for(const k of['fund','mury','dach'])if(on[k]){P[k].p=0;animate(k,still?0:.15+i*.95);i++}else P[k].p=1}
+const roofKind={ceramiczna:'dachowka',betonowa:'dachowka',blachodach:'blacho',rabek:'rabek'};
+const ELEW={surowy:null,bialy:['tynk','#eeebe4'],szary:['tynk','#a9adb0'],piaskowy:['tynk','#d8c6a5'],grafit:['tynk','#4a4e52'],drewno:['deska','#9a6a42']};
+function setMats(){
+  const e=st.elew in ELEW?ELEW[st.elew]:ELEW.bialy;
+  withT(M.wall,e?TX[e[0]](e[1]):TX.mur(st.murKolor||'#ebe6dc'),e&&e[0]==='deska'?.8:1.3);
+  withT(M.plinth,TX.tynk(st.elew==='grafit'?'#2f3236':'#55595d'),1.2);
+  const rk=roofKind[st.pokr]||'dachowka',rc=st.dachKolor||'#b84a2c',metal=rk!=='dachowka';
+  withT(M.roof,TX[rk](rc),metal?1:2.2);M.roof.metalness=metal?.45:0;M.roof.roughness=metal?.4:st.pokr==='betonowa'?.8:.62;
+  M.ridge.color.set(rc);M.ridge.metalness=M.roof.metalness;M.ridge.roughness=M.roof.roughness;
+}
+function receive(s){
+  if(!s)return;const first=!st;st=s;
+  tgt=dims(s);if(!cur)cur={...tgt};
+  const nsig=[s.typ,s.elew,s.kominy,s.okna].join();if(nsig!==sig){sig=nsig;dirty=true}
+  setMats();
+  for(const k in on){const was=on[k];on[k]=!!s.on[k];if(!first&&!was&&on[k]){P[k].p=0;animate(k)}}
+  applyLooks();
+  if(first)buildAll();
+  const L=v=>v.toLocaleString('pl-PL',{maximumFractionDigits:1});
+  document.getElementById('dims').textContent=`${L(tgt.w)} × ${L(tgt.d)} m · wysokość ok. ${L(FT+tgt.H+tgt.rise)} m · dach ${Math.round(tgt.kat)}°`;
+  wake();
+}
+document.getElementById('rebuild').onclick=()=>{buildAll();wake()};
+addEventListener('dom:zmiana',e=>receive(e.detail));
+
+// Kamera dopasowana do wielkości domu
+const tgtLook=new THREE.Vector3(),off=new THREE.Vector3();
+function camGoal(p){const hh=FT+p.H+p.rise,span=Math.max(p.w+5,hh*2,15);
+  const a=cam.aspect,dist=span/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)))*(a<1.2?1.25/a:1)*1.1;return {dist:dist+p.d*.5,y:hh*.4}}
+
+// Pętla: rysuje tylko, gdy widok jest na ekranie; na telefonie obrót sam staje po chwili (bateria)
+let visible=true,raf=0,last=0,spinEnd=now()+25;
+function wake(){if(!raf&&visible&&!document.hidden){last=now();raf=requestAnimationFrame(loop)}}
+function loop(){
+  raf=0;const t=now(),dt=Math.min(.05,t-last);last=t;
+  let busy=false;
+  if(cur&&tgt){for(const k of['w','d','H','rise']){const df=tgt[k]-cur[k];if(Math.abs(df)>.003){cur[k]+=still?df:df*Math.min(1,dt*6);dirty=true;busy=true}else if(df)cur[k]=tgt[k],dirty=true}
+    cur.fl=tgt.fl;cur.kat=tgt.kat;
+    if(dirty){build(cur,st);dirty=false}}
+  for(const k in P){const a=P[k].a;if(a){const x=a.dur?(t-a.t0)/a.dur:1;P[k].p=ease(x);if(x>=1)P[k].a=null;else busy=true}}
+  if(cur){
+    const pf=on.fund?P.fund.p:1,pm=on.mury?P.mury.p:1,pr=on.dach?P.dach.p:1;
+    gF.scale.y=Math.max(.001,pf);gF.visible=pf>.01;
+    gM.position.y=FT*pf;gM.scale.y=Math.max(.001,pm);gM.visible=pm>.01;
+    gR.position.y=FT*pf+cur.H*pm+(1-pr)*2.5;gR.scale.y=Math.max(.001,pr);gR.visible=pr>.01;
+    const sc=on.mury&&!still&&(P.mury.a||P.dach.a)&&pm>.02;
+    if(sc&&!gS.visible){gS.visible=true;buildScaffold(D.w,D.d,cur.H)}else if(!sc)gS.visible=false;
+    if(sc)gS.scale.y=Math.max(.05,pm);
+    const g=camGoal(cur);tgtLook.set(0,g.y,0);const k=still?1:Math.min(1,dt*3);
+    ctl.target.lerp(tgtLook,k);off.copy(cam.position).sub(ctl.target);const len=off.length();
+    if(Math.abs(len-g.dist)>.02){off.setLength(len+(g.dist-len)*k);cam.position.copy(ctl.target).add(off);busy=true}
+  }
+  if(mob&&ctl.autoRotate&&t>spinEnd)ctl.autoRotate=false;
+  if(ctl.update())busy=true;
+  R.render(scene,cam);
+  if(busy||ctl.autoRotate)wake();
+}
+ctl.addEventListener('change',wake);
+const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wake()});ro.observe(host);
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake()});io.observe(host);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+
+receive(window.domStan);
+}
+</script>
+</body>
+</html>
