@@ -3,218 +3,387 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Budowa Domów Żywiec | Budowa domów Żywiec i okolice, kalkulator kosztów</title>
-<meta name="description" content="Budowa domów od fundamentów po stan deweloperski. Żywiec, Jeleśnia i okolice. Policz orientacyjny koszt stanu surowego w kalkulatorze z modelem 3D i zadzwoń: 504 055 546.">
-<meta property="og:title" content="Budowa Domów Żywiec | kalkulator kosztów budowy domu">
+<title>DOMHART | Budowa domów Żywiec i okolice, kalkulator kosztów</title>
+<meta name="description" content="DOMHART: budowa domów od fundamentów po stan deweloperski. Żywiec, Jeleśnia i okolice. Policz orientacyjny koszt stanu surowego w kalkulatorze z modelem 3D i zadzwoń: 504 055 546.">
+<meta property="og:title" content="DOMHART – usługi budowlane od A do Z | kalkulator kosztów budowy domu">
 <meta property="og:description" content="Stan surowy, zamknięty i deweloperski. Z materiałem albo sama robocizna. Żywiec i okolice.">
-<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL">
-<meta name="theme-color" content="#23272b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323272b'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23f0650f'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Strona firmy budowlanej z Żywca i okolic z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Grafitowe pasy, betonowe tło i pomarańczowy akcent.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DOMHART"><meta property="og:image" content="https://adampalak1234-sudo.github.io/media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pl_PL">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" type="image/png" href="media/logo/favicon.png"><link rel="apple-touch-icon" href="media/logo/apple-touch-icon.png">
+<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu, rysunek techniczny domu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ecebe7,#141619);--panel:light-dark(#fff,#1e2125);--ink:light-dark(#1c1d1f,#ecebe7);--mut:light-dark(#5b5f64,#a4a8ad);
---line:light-dark(#d6d4cf,#33373c);--soft:light-dark(#f5f4f1,#25292e);--acc:#f0650f;--accInk:light-dark(#b8470a,#ff8a45);--dark:#23272b;--dark2:#2d3237}
+--bg:light-dark(#f2efe9,#121315);--panel:light-dark(#fbfaf7,#1b1d20);--ink:light-dark(#151618,#ece9e3);--mut:light-dark(#5e5f60,#a3a5a8);
+--line:light-dark(#d9d4ca,#2e3135);--soft:light-dark(#e9e4da,#23262a);
+--acc:#a0651f;--accHi:#d49a4c;--accInk:light-dark(#8a5517,#dcaa62);
+--dark:#17181a;--dark2:#212326;--darkLine:#33363a;--paper:#f2efe9;
+--ease:cubic-bezier(.2,.75,.15,1);--r:4px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:24px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.04;margin:0;letter-spacing:-.025em;font-weight:600}
+h1{font-size:clamp(38px,5.4vw,72px);font-weight:500}
+h2{font-size:clamp(32px,4.4vw,60px);font-weight:500}
+h3{font-size:22px;letter-spacing:-.015em}
+em.s,h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{color:var(--accHi)}
+.band:not(.dk) h2 em{color:var(--accInk)}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.dk{background:var(--dark);color:#f1efeb}
-.dk .mut{color:#b5b9be}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.wrap{max-width:1280px;margin:0 auto}
+.dk{background:var(--dark);color:#efece6}
+.dk .mut{color:#a9abae}
 .mut{color:var(--mut)}
 small,.small{font-size:14px}
 
+/* eyebrow: numer sekcji + kreska */
+.eb{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:600 12.5px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.dk .eb{color:#a9abae}
+.eb b{color:var(--accInk);font-weight:700}.dk .eb b{color:var(--accHi)}
+.eb::before{content:"";width:42px;height:1px;background:currentColor;opacity:.6}
+.shead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(24px,6vw,96px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.shead p{margin:0;max-width:34em}
+@media(max-width:860px){.shead{grid-template-columns:minmax(0,1fr)}}
+
+/* przyciski ze strzałką */
+.cta{--h:52px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--h);padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:#1d1e20;transform:translateY(101%);border-radius:inherit;transition:transform .55s var(--ease)}
+.dk .cta::before,.res .cta::before{background:#fff}
+.cta:hover::before{transform:none}
+.dk .cta:hover,.res .cta:hover{color:#17181a}
+.cta:hover{box-shadow:0 14px 30px -14px #a0651f99}
+.cta .ar{width:18px;height:18px;flex:none;transition:transform .5s var(--ease)}
+.cta:hover .ar{transform:translateX(5px)}
+.cta.ghost{background:transparent;border:1px solid currentColor;color:inherit}
+.cta.ghost::before{background:currentColor}
+.dk .cta.ghost:hover{color:#17181a}.dk .cta.ghost::before{background:#efece6}
+.band:not(.dk) .cta.ghost:hover{color:#fff}.band:not(.dk) .cta.ghost::before{background:var(--ink)}
+.heroRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.ul:hover{background-size:100% 1px}
+
+/* pasek postępu przewijania */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accHi);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
+
 /* nav */
-nav{background:var(--dark);color:#f1efeb;padding:12px max(5vw,16px);position:sticky;top:0;z-index:20;border-bottom:1px solid #3a3f45}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Condensed",sans-serif;text-decoration:none}
-.logo i{width:34px;height:34px;border:2px dashed #8a9096;border-radius:6px;display:grid;place-items:center;font:600 11px Barlow;font-style:normal;color:#8a9096}
-nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600}
-nav .links a{text-decoration:none;padding:10px 0}
-nav .links a:hover{color:var(--acc)}
+nav{background:#17181ae6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#efece6;padding:14px max(5vw,18px);position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;transition:padding .4s var(--ease),border-color .4s,background .4s}
+nav.sc{padding-block:8px;border-color:#ffffff14;background:#17181af2}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font:700 17px Manrope,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.logo img{height:40px;width:auto;display:block}nav.sc .logo img{height:34px}.logo img{transition:height .3s}
+nav .links{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;padding:10px 0;position:relative;color:#cfcdc8;transition:color .3s}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--accHi);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
+nav .links a:hover{color:#fff}
+nav .links a:hover::after,nav .links a.act::after{transform:scaleX(1);transform-origin:0 50%}
+nav .links a.act{color:#fff}
+.navTel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .3s}
+.navTel:hover{background:#b4772c}
+.ico{width:18px;height:18px;flex:none}
 
 /* hero */
-.hero{display:grid;gap:clamp(20px,4vw,56px);align-items:center}
-.hero p.lead{font-size:18px;max-width:34em;color:#d4d7da;margin:16px 0 22px}
-.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.steps li{display:flex;gap:12px;align-items:baseline}
-.steps b{color:var(--acc);font:700 20px "Barlow Condensed"}
-.where{display:inline-block;margin-bottom:14px;color:var(--acc);font-weight:600}
-.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
-.cta:hover{filter:brightness(1.07)}
-.cta.ghost{background:transparent;border:2px solid currentColor;color:inherit}
-.heroRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.house{position:relative}
+header.band{padding-top:clamp(36px,6vw,88px);padding-bottom:clamp(40px,6vw,96px);position:relative;overflow:hidden}
+header.band::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(60% 70% at 85% 10%,#c98a3a22,transparent 70%),
+ linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 88px,
+ linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/88px 100%;
+ -webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+.hero{position:relative;display:grid;gap:clamp(28px,4vw,64px);align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.hero p.lead{font-size:18px;max-width:32em;color:#c9c7c2;margin:24px 0 0}
+.where{display:flex;align-items:center;gap:14px;margin-bottom:26px;color:#a9abae;font:600 12.5px/1 Manrope;letter-spacing:.2em;text-transform:uppercase}
+.where::before{content:"";width:42px;height:1px;background:var(--accHi)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--darkLine)}
+.stats li{padding:18px 16px 0 0}
+.stats li+li{padding-left:16px;border-left:1px solid var(--darkLine)}
+.stats b{display:block;font:500 clamp(34px,3.6vw,48px)/1 Manrope;letter-spacing:-.04em;color:#fff}
+.stats b sup{font-size:.45em;color:var(--accHi);margin-left:2px;vertical-align:.9em}
+.stats li>span{display:block;margin-top:8px;font-size:13.5px;line-height:1.4;color:#a9abae}
+.house{position:relative;display:grid;gap:18px}
 .house svg{width:100%;height:auto;display:block}
-.live{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid #3d434a;padding-top:12px;margin-top:4px}
-.live strong{font:700 clamp(28px,3.4vw,40px) "Barlow Condensed";color:#fff}
-.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.house{display:grid;gap:16px}
-.stage3d{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a5660 0%,#2e353b 55%,#1f2327 100%)}
+.live{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid var(--darkLine);padding-top:14px;margin-top:4px}
+.live strong{font:500 clamp(30px,3.4vw,44px)/1 Manrope;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
+.stage3d{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a5660 0%,#2e353b 55%,#1f2327 100%);box-shadow:0 40px 80px -40px #000c}
 .stage3d.on3d #hs{display:none}
 .v3d{width:100%;aspect-ratio:4/3;cursor:grab}
 .v3d:active{cursor:grabbing}
 .v3d canvas{display:block;width:100%!important;height:100%!important}
-.dims{position:absolute;left:10px;top:10px;margin:0;font:600 14px Barlow;color:#eceef0;background:#1c1f23cc;padding:4px 10px;border-radius:6px;pointer-events:none}
+.dims{position:absolute;left:12px;top:12px;margin:0;font:600 13.5px Manrope;color:#eceef0;background:#17181acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;pointer-events:none}
 .dims:empty,.hint:empty{display:none}
-.vbtn{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.vbtn button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff45;background:#1c1f23d9;color:#fff;font:600 15px Barlow;cursor:pointer}
-.vbtn button:hover{border-color:var(--acc)}
+.vbtn{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.vbtn button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff40;background:#17181ad9;color:#fff;font:600 14.5px Manrope;cursor:pointer;transition:border-color .3s,background .3s}
+.vbtn button:hover{border-color:var(--accHi);background:#17181a}
 .stage3d:not(.on3d) .vbtn,.stage3d:not(.on3d) .dims,.stage3d:not(.on3d) .hint{display:none}
-.hint{position:absolute;left:10px;bottom:10px;margin:0;max-width:50%;font-size:13px;line-height:1.3;color:#e6e8ea;background:#1c1f23b3;padding:4px 10px;border-radius:6px;pointer-events:none}
-@media(max-width:600px){.hint{display:none}.dims{font-size:13px}}
-.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 20px}
-.cfg .f>span{color:#c3c7cb;display:flex;justify-content:space-between;gap:8px}
+.hint{position:absolute;left:12px;bottom:12px;margin:0;max-width:50%;font-size:13px;line-height:1.3;color:#e6e8ea;background:#17181ab3;padding:6px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:600px){.hint{display:none}.dims{font-size:12.5px}}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px}
+.cfg .f>span{color:#bdbbb6;display:flex;justify-content:space-between;gap:8px}
 .cfg .f>span b{color:#fff}
 .cfg .wide{grid-column:1/-1}
-.dk select{background:#1c1f23;border-color:#454b52;color:#f1efeb}
-input[type=range]{accent-color:var(--acc);min-height:36px;padding:0;border:0;background:none}
-.dk .seg{background:#1c1f23;border-color:#454b52;display:flex;flex-wrap:wrap}
-.dk .seg button{color:#e3e5e7;flex:1 1 auto}
+.dk select{background:#1f2124;border-color:#3a3d42;color:#efece6}
+input[type=range]{accent-color:var(--accHi);min-height:36px;padding:0;border:0;background:none}
+.dk .seg{background:#1f2124;border-color:#3a3d42;display:flex;flex-wrap:wrap}
+.dk .seg button{color:#dcdad5;flex:1 1 auto}
 .dk .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
-.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff35;cursor:pointer;padding:0}
-.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0;transition:transform .3s var(--ease)}
+.sw button:hover{transform:scale(1.08)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--accHi)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #5a6168;background:transparent;color:#c9cdd1;font:600 15px Barlow;cursor:pointer}
-.chips button[aria-pressed=true]{background:#f1efeb;color:#1c1d1f;border-color:#f1efeb}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4e5156;background:transparent;color:#c4c2bd;font:600 14.5px Manrope;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chips button[aria-pressed=true]{background:#efece6;color:#17181a;border-color:#efece6}
 .chips button[aria-pressed=false]{text-decoration:line-through}
 .lay{transition:opacity .35s}
 .lay.off{opacity:.18}
 
+/* pasek z usługami, przesuwa się w pętli */
+.mq{overflow:hidden;background:var(--dark);color:#efece6;border-top:1px solid var(--darkLine);border-bottom:1px solid var(--darkLine);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:0;animation:mq 42s linear infinite}
+.mq span{font:500 clamp(22px,3vw,38px)/1 Manrope;letter-spacing:-.03em;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.mq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accHi)}
+.mq span:nth-child(even){font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;color:#bdbab4}
+@keyframes mq{to{transform:translateX(-50%)}}
+
 /* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
-.seg button{min-height:40px;padding:0 16px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:600 15px Barlow;cursor:pointer}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:34em}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14.5px Manrope;cursor:pointer;transition:background .35s var(--ease),color .35s}
 .seg button[aria-pressed=true]{background:var(--dark);color:#fff}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.6vw,30px);margin-bottom:16px;transition:border-color .4s,box-shadow .5s var(--ease)}
+.card:hover{border-color:light-dark(#c5bdb0,#44474c);box-shadow:0 24px 48px -36px #0006}
 .card.offc .body{opacity:.4;pointer-events:none}
-.ch{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}
-.ch label.on{display:flex;gap:10px;align-items:center;cursor:pointer}
-.ch h3{font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 16px}
-.f{display:grid;gap:5px}
-.f>span{font-size:14px;font-weight:600;color:var(--mut)}
-input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
-textarea{min-height:110px;resize:vertical}
+.ch{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:18px}
+.ch label.on{display:flex;gap:12px;align-items:center;cursor:pointer}
+.ch h3{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 18px}
+.f{display:grid;gap:6px}
+.f>span{font-size:13.5px;font-weight:600;color:var(--mut)}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-height:46px;padding:8px 12px;width:100%;transition:border-color .3s}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#b3ab9d,#55585d)}
+textarea{min-height:120px;resize:vertical}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accHi);outline-offset:3px}
 .tg{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:500}
 .unit{display:flex;align-items:center;gap:8px}.unit em{font-style:normal;color:var(--mut);white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-weight:600;color:var(--mut);font-size:14px;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.n{text-align:right;white-space:nowrap}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td input{max-width:120px}
-.note{font-size:14px;color:var(--mut);margin:6px 0 0}
-.house-par{border-left:4px solid var(--acc)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.house-par{border-left:3px solid var(--acc)}
 
 /* result */
-aside{position:sticky;top:76px}
-.res{background:var(--dark);color:#f1efeb;border-radius:12px;padding:22px}
-.res .big{font:700 clamp(34px,4vw,44px)/1 "Barlow Condensed";color:#fff;margin:6px 0 4px}
-.res .m2{color:#b5b9be;font-size:15px}
-.bars{display:grid;gap:12px;margin:20px 0}
+aside{position:sticky;top:84px}
+.res{background:var(--dark);color:#efece6;border-radius:var(--r);padding:28px;box-shadow:0 40px 70px -45px #000b}
+.res .big{font:500 clamp(36px,4vw,48px)/1 Manrope;letter-spacing:-.04em;color:#fff;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.res .m2{color:#a9abae;font-size:15px}
+.bars{display:grid;gap:14px;margin:24px 0}
 .bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.bar .tr{height:10px;background:#3a3f45;border-radius:5px;overflow:hidden;margin-top:5px}
-.bar .tr i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
-.bar .tag{font-size:13px;color:#b5b9be}
-.warn{background:#3a3027;border-left:4px solid var(--acc);padding:10px 12px;border-radius:6px;font-size:14px;color:#efe6dc}
-.res .cta{width:100%;margin-top:16px}
+.bar .tr{height:4px;background:#33363a;border-radius:2px;overflow:hidden;margin-top:8px}
+.bar .tr i{display:block;height:100%;background:var(--accHi);border-radius:2px;transition:width .6s var(--ease)}
+.bar .tag{font-size:12.5px;color:#a9abae}
+.warn{background:#24211e;border-left:2px solid var(--accHi);padding:12px 14px;border-radius:2px;font-size:13.5px;color:#d9d3ca}
+.res .cta{width:100%;margin-top:18px}
 .mbar{display:none}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
-.svc div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-.svc h3{margin-bottom:6px}
-.svc .soon{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accInk)}
-.pitch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
-.pitch div{padding:20px;border-radius:12px;background:var(--dark);color:#f1efeb}
+/* usługi: lista etapów z dużymi numerami */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px minmax(0,1.1fr) minmax(0,1fr) 44px;gap:20px clamp(16px,3vw,40px);align-items:start;padding:clamp(26px,3.4vw,40px) 0;border-bottom:1px solid var(--line);position:relative;transition:padding .6s var(--ease)}
+.row::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.row:hover::before{transform:scaleX(1)}
+.row .no{font:400 clamp(44px,5vw,68px)/.9 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--accInk)}
+.row h3{font-size:clamp(24px,2.6vw,34px);font-weight:500}
+.row p{margin:10px 0 0;color:var(--mut)}
+.row ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row li{display:flex;gap:12px;align-items:baseline}
+.row li::before{content:"";flex:none;width:14px;height:1px;background:currentColor;opacity:.5;transform:translateY(-4px)}
+.row .go{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .45s var(--ease),border-color .45s,color .45s,transform .6s var(--ease)}
+.row:hover .go{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}
+@media(max-width:860px){.row{grid-template-columns:64px minmax(0,1fr)}.row ul{grid-column:2}.row .go{display:none}}
+.pitch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.pitch div{padding:clamp(24px,3vw,40px);border-radius:var(--r);background:var(--dark);color:#efece6;position:relative;overflow:hidden}
 .pitch div:last-child{background:var(--acc);color:#fff}
-.pitch p{margin:8px 0 0}
+.pitch h3{font-size:clamp(26px,2.6vw,34px);font-weight:500}
+.pitch p{margin:12px 0 0;max-width:28em;opacity:.9}
+.pitch div::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border:1px solid #ffffff22;border-radius:50%;transition:transform 1.2s var(--ease)}
+.pitch div:hover::after{transform:scale(1.5)}
+.sub{margin:clamp(56px,7vw,96px) 0 0;font-size:clamp(26px,2.8vw,36px);font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.svc div{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.svc div+div{padding-left:24px;border-left:1px solid var(--line)}
+@media(max-width:780px){.svc div+div{padding-left:0;border-left:0}}
+.svc h3{margin-bottom:8px}
+.svc p{margin:0}
+.svc .ic{width:40px;height:40px;color:var(--accInk);margin-bottom:18px;display:block}
 
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
-.contact form{display:grid;gap:14px;background:var(--dark2);padding:clamp(16px,2.4vw,26px);border-radius:12px}
-.contact .f>span{color:#c3c7cb}
-.contact input,.contact textarea{background:#1c1f23;border-color:#454b52;color:#f1efeb}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.rodo{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c3c7cb}
-.err{color:#ff9b8a;font-size:14px;min-height:1em}
-.ok{background:#1c1f23;border:1px solid #454b52;border-radius:10px;padding:16px;white-space:pre-wrap;font-size:15px}
-footer{background:#1a1d20;color:#a4a8ad;font-size:14px}
-footer a{color:#d4d7da}
-.navTel{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.navTel:hover{filter:brightness(1.07)}
-.ico{width:18px;height:18px;flex:none}
-.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
-.build article{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;border-top:4px solid var(--acc)}
-.build h3{margin-bottom:8px}
-.build ul{margin:10px 0 0;padding-left:18px;color:var(--mut)}
-.build li{margin:3px 0}
-.build .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accInk);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.sub{margin:36px 0 0;font-size:clamp(24px,2.6vw,30px)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.about p{margin:14px 0 0;max-width:36em}
-.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.facts li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:2px}
-.facts b{font:700 22px "Barlow Condensed",sans-serif}
+/* jak pracujemy */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,36px);position:relative;list-style:none;margin:0;padding:34px 0 0}
+.proc::before,.proc::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--darkLine)}
+.proc::after{background:var(--accHi);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.proc li{position:relative}
+.proc li::before{content:"";position:absolute;left:0;top:-39px;width:11px;height:11px;border-radius:50%;background:var(--dark);border:1px solid #6d7075;transition:background .5s,border-color .5s,transform .5s var(--ease)}
+.proc li.on::before{background:var(--accHi);border-color:var(--accHi);transform:scale(1.3)}
+.proc .no{font:400 22px/1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--accHi)}
+.proc h3{margin:14px 0 10px;font-size:22px;font-weight:600}
+.proc p{margin:0;color:#a9abae;font-size:15px}
+@media(max-width:860px){
+ .proc{grid-template-columns:minmax(0,1fr);padding:0 0 0 30px;gap:34px}
+ .proc::before,.proc::after{left:0;right:auto;top:0;bottom:0;width:1px;height:auto}
+ .proc::after{transform-origin:50% 0;transform:scaleY(var(--f,0))}
+ .proc li::before{left:-35px;top:4px}
+}
+
+/* o nas + rysunek techniczny */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.about p{margin:18px 0 0;max-width:34em}
+.about p.big{font-size:clamp(20px,1.8vw,24px);line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+.bp{margin-top:36px;color:var(--mut)}
+.bp svg{width:100%;height:auto;display:block}
+.bp path,.bp line,.bp rect,.bp polyline{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.bp .a{stroke:var(--accInk)}
+.bp text{fill:currentColor;font:500 11px Manrope;letter-spacing:.08em;stroke:none}
+.facts{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts li{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
+.facts i{grid-row:span 2;font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--accInk)}
+.facts b{font:600 21px/1.2 Manrope;letter-spacing:-.015em}
 .facts span{color:var(--mut)}
-.clist{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
-.clist a{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;text-decoration:none;min-height:44px}
-.clist a:hover{color:var(--acc)}
-.clist .ico{width:22px;height:22px;color:var(--acc)}
-.mbar .call{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:8px;padding:10px 14px}
+
+/* kontakt */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px)}
+.contact h2{font-size:clamp(38px,5.4vw,76px)}
+.contact form{display:grid;gap:16px;background:var(--dark2);padding:clamp(20px,3vw,36px);border-radius:var(--r);border:1px solid var(--darkLine)}
+.contact .f>span{color:#bdbbb6}
+.contact input,.contact textarea{background:#17181a;border-color:#3a3d42;color:#efece6}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.rodo{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#bdbbb6}
+.err{color:#ff9b8a;font-size:14px;min-height:1em}
+.ok{background:#17181a;border:1px solid #3a3d42;border-radius:var(--r);padding:16px;white-space:pre-wrap;font-size:15px}
+.clist{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0;border-top:1px solid var(--darkLine)}
+.clist li{border-bottom:1px solid var(--darkLine)}
+.clist a,.clist span.loc{display:flex;align-items:center;gap:14px;font-size:clamp(18px,1.8vw,22px);font-weight:600;text-decoration:none;min-height:64px;transition:color .3s,padding .5s var(--ease)}
+.clist a:hover{color:var(--accHi);padding-left:8px}
+.clist span.loc{font-size:16px;font-weight:500;color:#bdbbb6}
+.clist .ico{width:22px;height:22px;color:var(--accHi)}
+
+/* stopka */
+footer{background:#0f1011;color:#97999c;font-size:14px;padding-top:clamp(56px,7vw,96px)!important;padding-bottom:32px!important;overflow:hidden}
+footer a{color:#d4d2cd}
+footer .big{font:500 clamp(44px,11vw,170px)/.9 Manrope;letter-spacing:-.055em;color:#efece6;margin:0 0 clamp(28px,4vw,48px);white-space:nowrap}
+footer .big em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--accHi)}
+footer .flogo{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 28px}footer .flogo img{width:min(260px,60vw);height:auto;display:block}
+.fb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid #33363a;border-radius:999px;text-decoration:none;font-weight:600;color:#efece6;transition:background .3s,border-color .3s}.fb:hover{background:#1877f2;border-color:#1877f2}.fb svg{width:20px;height:20px}
+footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #26282b;padding-top:22px}
+.clist .ico,.navTel .ico{flex:none}
+.mbar .call{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:999px;padding:10px 16px}
 .mbar .r{display:flex;gap:14px;align-items:center}
 .hp{position:absolute;left:-9999px}
-@media(max-width:960px){.about{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.navTel span{display:none}.navTel{padding:0 12px}.logo{font-size:18px}.logo i{display:none}nav .wrap{flex-wrap:nowrap;gap:14px}nav .links{gap:14px}nav .links a[href="#uslugi"]{display:none}.steps{display:none}.hero p.lead{margin-bottom:0}}
-footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
+/* animacje wejścia przy przewijaniu (tylko gdy działa JS i użytkownik nie wyłączył ruchu) */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.fade{transform:none}
+.js .rv.zoom{transform:scale(.96) translateY(20px)}
+.js .rv.zoom.in{transform:none}
+.js [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js [data-split] .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*55ms + 80ms)}
+.js [data-split].in .w>span{transform:none}
+.js .bp .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease);transition-delay:calc(var(--i,0)*120ms)}
+.js .bp.in .dr{stroke-dashoffset:0}
+.js .bp text{opacity:0;transition:opacity 1s 1.6s}
+.js .bp.in text{opacity:1}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .js .rv,.js [data-split] .w>span{opacity:1!important;transform:none!important}
+ .js .bp .dr{stroke-dashoffset:0}.js .bp text{opacity:1}
+}
+
+@media(max-width:960px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .navTel span{display:none}.navTel{padding:0 13px}.logo img{height:32px}
+ nav .wrap{flex-wrap:nowrap;gap:14px}nav .links{gap:16px;font-size:14.5px}nav .links a[href="#uslugi"]{display:none}
+ .stats b{font-size:32px}.stats li>span{font-size:12.5px}.where{letter-spacing:.14em;font-size:11.5px;gap:10px}.where::before{width:24px}.eb{letter-spacing:.16em}.stats li{padding-right:10px}.stats li+li{padding-left:10px}
+ .hero p.lead{font-size:17px}
+ .cta{width:100%}.heroRow{margin-top:26px}
+ .mq{padding:16px 0}
+}
 @media(max-width:960px){
  .hero,.calc,.contact{grid-template-columns:minmax(0,1fr)}
  aside{position:static}
- .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--dark);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -4px 16px #0004}
- .mbar strong{font:700 24px "Barlow Condensed"}
- .mbar a{color:var(--acc);font-weight:700;padding:10px 0}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff14}
+ .mbar strong{font:600 21px Manrope;letter-spacing:-.03em;white-space:nowrap}
+ .mbar a{color:var(--accHi);font-weight:700;padding:10px 0}
+ .mbar a.call{color:#fff}
  body{padding-bottom:70px}
  nav .links a.hide{display:none}
 }
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}td input{max-width:none}}
+
+/* wideo i galeria (media/) */
+.bgv{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgv video,.bgv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header .bgv video,header .bgv img{opacity:.6}
+header .bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181aeb 0%,#17181ab3 40%,#17181a80 70%,#17181acc 100%),linear-gradient(#17181a00 55%,#17181a 100%)}
+header.band>.wrap{position:relative;z-index:1}
+.reels{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:8px}
+.reel{position:relative;margin:0;overflow:hidden;border-radius:var(--r);background:#0d0e10;aspect-ratio:16/9}
+.reel:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s var(--ease)}
+.reel:hover video{transform:scale(1.07)}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(#0000,#000b);color:#fff;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.reel figcaption em{font:italic 400 24px/1.1 "Instrument Serif",Georgia,serif;color:var(--accHi)}
+@media(max-width:760px){.reels{grid-template-columns:minmax(0,1fr)}.reel:first-child{grid-row:auto;aspect-ratio:16/9}}
+.gal{columns:4 240px;column-gap:14px;margin-top:clamp(40px,5vw,64px)}
+.gal button{all:unset;box-sizing:border-box;display:block;width:100%;margin:0 0 14px;break-inside:avoid;cursor:zoom-in;position:relative;overflow:hidden;border-radius:var(--r);background:var(--soft)}
+.gal img{display:block;width:100%;height:auto;transition:transform .9s var(--ease),filter .6s}
+.gal button:hover img{transform:scale(1.045)}
+.gal button:focus-visible{outline:2px solid var(--accHi);outline-offset:3px}
+.gal span{position:absolute;left:10px;bottom:10px;right:10px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 8px #000c;opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
+.gal button:hover span,.gal button:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.gal span{opacity:1;transform:none}}
+.gal.cut button:nth-child(n+13){display:none}
+.galMore{display:flex;justify-content:center;margin-top:18px}
+.lb{border:0;padding:0;background:#0b0c0df2;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+.lb::backdrop{background:#000c}
+.lb[open]{display:grid;place-items:center}
+.lb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:var(--r)}
+.lb p{margin:12px 0 0;text-align:center;color:#cfcdc8;font-size:15px}
+.lb button{position:fixed;top:50%;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#17181acc;color:#fff;font-size:24px;cursor:pointer;transform:translateY(-50%)}
+.lb .pv{left:14px}.lb .nx{right:14px}.lb .cl{top:18px;right:18px;transform:none}
+.lb button:hover{background:var(--acc)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<nav><div class="wrap">
- <a class="logo" href="#top"><i>logo</i><span class="fname">Budowa Domów Żywiec</span></a>
- <div class="links"><a class="hide" href="#kalkulator">Kalkulator</a><a href="#uslugi">Usługi</a><a class="hide" href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="DOMHART – usługi budowlane od A do Z, na górę strony"><img src="media/logo/logo-poziome-jasne.png" width="452" height="96" alt="DOMHART"></a>
+ <div class="links"><a class="hide" href="#kalkulator">Kalkulator</a><a href="#uslugi">Usługi</a><a class="hide" href="#realizacje">Realizacje</a><a class="hide" href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div>
  <a class="navTel" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>504 055 546</span></a>
 </div></nav>
 
-<header class="band dk" id="top"><div class="wrap hero">
+<header class="band dk" id="top"><div class="bgv" aria-hidden="true"><video class="lzv" muted loop playsinline preload="none" poster="media/hero.jpg" data-src="media/hero.mp4"></video></div><div class="wrap hero">
  <div>
-  <span class="where">Budowa domów · Żywiec i okolice</span>
-  <h1>Sprawdź, ile może kosztować stan surowy Twojego domu</h1>
-  <p class="lead">Ustaw wielkość domu i dach, a model obok zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
-  <ul class="steps">
-   <li><b>Krok 1</b><span>Podaj wielkość domu albo dokładne ilości z projektu</span></li>
-   <li><b>Krok 2</b><span>Zaznacz etapy, które mamy wykonać</span></li>
-   <li><b>Krok 3</b><span>Wyślij zapytanie, a oddzwonimy z dokładną wyceną</span></li>
+  <span class="where rv fade">Budowa domów · Żywiec i okolice</span>
+  <h1 data-split>Sprawdź, ile może kosztować stan surowy <em>Twojego domu</em></h1>
+  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model obok zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
+  <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Policz koszt budowy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
+  <ul class="stats rv" style="--i:5">
+   <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na budowę domu jednorodzinnego</span></li>
+   <li><b><span data-count="3">3</span></b><span>etapy: surowy, zamknięty, deweloperski</span></li>
+   <li><b><span data-count="1">1</span></b><span>osoba do kontaktu przez całą budowę</span></li>
   </ul>
-  <div class="heroRow"><a class="cta" href="#kalkulator">Policz koszt budowy</a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
  </div>
- <div class="house">
+ <div class="house rv zoom" style="--i:2">
   <div class="stage3d" id="stage3d">
   <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
   <p class="dims" id="dims"></p>
@@ -236,7 +405,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <rect x="66" y="286" width="388" height="6" fill="#b9bec3"/>
     <rect x="58" y="322" width="404" height="12" fill="#7d838a"/>
     <path d="M60 340H460" stroke="#e7c75a" stroke-width="3" stroke-dasharray="8 6"/>
-    <text x="260" y="316" text-anchor="middle" fill="#1c1d1f" font-family="Barlow" font-weight="700" font-size="16">Fundamenty</text>
+    <text x="260" y="316" text-anchor="middle" fill="#1c1d1f" font-family="Manrope" font-weight="700" font-size="16">Fundamenty</text>
    </g>
    <!-- komin -->
    <g id="L-komin" class="lay"><rect x="336" y="38" width="30" height="80" fill="#8d4a33"/><rect x="331" y="32" width="40" height="9" fill="#5b5f64"/></g>
@@ -251,7 +420,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     </g>
     <rect x="196" y="200" width="56" height="86" fill="#5a3f2c" stroke="#f1efeb" stroke-width="3"/>
     <rect x="370" y="204" width="44" height="58" fill="#3a5a72" stroke="#f1efeb" stroke-width="3"/>
-    <text x="260" y="174" text-anchor="middle" fill="#1c1d1f" font-family="Barlow" font-weight="700" font-size="16">Mury, wieńce i strop</text>
+    <text x="260" y="174" text-anchor="middle" fill="#1c1d1f" font-family="Manrope" font-weight="700" font-size="16">Mury, wieńce i strop</text>
    </g>
    <!-- dach -->
    <g id="L-dach" class="lay">
@@ -261,7 +430,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <polygon points="58,152 260,46 260,60 84,152" fill="#fff1"/>
     <polygon id="okno" points="168,104 196,90 206,108 178,122" fill="#6fa2c4" stroke="#f1efeb" stroke-width="2.5"/>
     <rect x="34" y="150" width="452" height="7" rx="3" fill="#cfd3d6"/>
-    <text x="300" y="120" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="700" font-size="16">Dach</text>
+    <text x="300" y="120" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="700" font-size="16">Dach</text>
    </g>
   </svg>
   </div>
@@ -277,10 +446,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
  </div>
 </div></header>
 
+<div class="mq" aria-hidden="true"><div><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span></div></div>
+
 <main class="band" id="kalkulator"><div class="wrap">
  <div class="head">
-  <div><h2>Kalkulator stanu surowego</h2><p class="mut" style="margin:6px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
-  <div class="seg" role="group" aria-label="Tryb kalkulatora">
+  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
+  <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
    <button id="mQuick" aria-pressed="true">Szybko, z grubsza</button>
    <button id="mDet" aria-pressed="false">Szczegółowo, z projektu</button>
   </div>
@@ -303,64 +474,137 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
    <div id="stages"></div>
   </div>
   <aside id="wynik">
-   <div class="res">
+   <div class="res rv zoom">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
     <div class="big" id="sum">…</div>
     <div class="m2" id="m2"></div>
     <div class="bars" id="bars"></div>
     <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
-    <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną</a>
+    <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
   </aside>
  </div>
 </div></main>
 
 <section class="band" id="uslugi" style="background:var(--panel)"><div class="wrap">
- <h2>Budujemy domy od fundamentów po klucz</h2>
- <p class="mut" style="max-width:40em;margin:10px 0 0">Możesz zlecić nam cały dom albo tylko wybrany etap. Pracujemy na naszym materiale lub na Twoim, wtedy płacisz tylko za robociznę.</p>
- <div class="build">
-  <article><span class="tag">Etap 1</span><h3>Stan surowy otwarty</h3><p class="mut" style="margin:0">Dom stoi i ma dach.</p><ul><li>fundamenty lub płyta fundamentowa</li><li>mury, wieńce, stropy i schody</li><li>kominy i więźba dachowa</li><li>pokrycie dachu z obróbkami i rynnami</li></ul></article>
-  <article><span class="tag">Etap 2</span><h3>Stan surowy zamknięty</h3><p class="mut" style="margin:0">Dom jest zamknięty i bezpieczny na zimę.</p><ul><li>okna i drzwi zewnętrzne</li><li>brama garażowa</li><li>okna dachowe</li></ul></article>
-  <article><span class="tag">Etap 3</span><h3>Stan deweloperski</h3><p class="mut" style="margin:0">Dom gotowy do wykończenia wnętrz.</p><ul><li>instalacje i tynki</li><li>wylewki i ocieplenie</li><li>elewacja</li></ul></article>
+ <div class="shead">
+  <div><p class="eb rv"><b>02</b> Usługi</p><h2 data-split>Budujemy domy od fundamentów <em>po klucz</em></h2></div>
+  <p class="mut rv" style="--i:2">Możesz zlecić nam cały dom albo tylko wybrany etap. Pracujemy na naszym materiale lub na Twoim, wtedy płacisz tylko za robociznę.</p>
+ </div>
+ <div class="rows">
+  <article class="row rv"><span class="no">01</span><div><h3>Stan surowy otwarty</h3><p>Dom stoi i ma dach.</p></div><ul><li>fundamenty lub płyta fundamentowa</li><li>mury, wieńce, stropy i schody</li><li>kominy i więźba dachowa</li><li>pokrycie dachu z obróbkami i rynnami</li></ul><a class="go" href="#kontakt" aria-label="Zapytaj o ten etap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  <article class="row rv"><span class="no">02</span><div><h3>Stan surowy zamknięty</h3><p>Dom jest zamknięty i bezpieczny na zimę.</p></div><ul><li>okna i drzwi zewnętrzne</li><li>brama garażowa</li><li>okna dachowe</li></ul><a class="go" href="#kontakt" aria-label="Zapytaj o ten etap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  <article class="row rv"><span class="no">03</span><div><h3>Stan deweloperski</h3><p>Dom gotowy do wykończenia wnętrz.</p></div><ul><li>instalacje i tynki</li><li>wylewki i ocieplenie</li><li>elewacja</li></ul><a class="go" href="#kontakt" aria-label="Zapytaj o ten etap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
  </div>
  <div class="pitch">
-  <div><h3>Z materiałem</h3><p>Zajmiemy się wszystkim: materiałem, dostawami i ekipą. Ty doglądasz postępów.</p></div>
-  <div><h3>Sama robocizna</h3><p>Masz własny materiał? W porządku. Wykonamy samą robociznę, a kalkulator policzy ją osobno.</p></div>
+  <div class="rv"><h3>Z materiałem</h3><p>Zajmiemy się wszystkim: materiałem, dostawami i ekipą. Ty doglądasz postępów.</p></div>
+  <div class="rv" style="--i:1"><h3>Sama robocizna</h3><p>Masz własny materiał? W porządku. Wykonamy samą robociznę, a kalkulator policzy ją osobno.</p></div>
  </div>
- <h3 class="sub">Robimy też</h3>
+ <h3 class="sub rv">Robimy też</h3>
  <div class="svc">
-  <div><h3>Adaptacje poddaszy</h3><p class="mut">Zamieniamy nieużytkowe poddasze w pokoje: ocieplenie, ścianki, okna dachowe.</p></div>
-  <div><h3>Łazienki</h3><p class="mut">Remonty i wykończenia łazienek pod klucz, od skucia po biały montaż.</p></div>
-  <div><h3>Kostka brukowa</h3><p class="mut">Podjazdy, tarasy, ścieżki i obrzeża wokół domu.</p></div>
+  <div class="rv"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 34 20 8l16 26M10 34V24h20v10M16 18h8M20 14v4"/></svg><h3>Adaptacje poddaszy</h3><p class="mut">Zamieniamy nieużytkowe poddasze w pokoje: ocieplenie, ścianki, okna dachowe.</p></div>
+  <div class="rv" style="--i:1"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 20h30v5a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8zM9 20V9a3 3 0 0 1 6 0M12 33l-1 3M28 33l1 3"/></svg><h3>Łazienki</h3><p class="mut">Remonty i wykończenia łazienek pod klucz, od skucia po biały montaż.</p></div>
+  <div class="rv" style="--i:2"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h14v8H4zM22 8h14v8H22zM4 20h8v8H4zM16 20h20v8H16zM4 32h20v4M28 32h8v4"/></svg><h3>Kostka brukowa</h3><p class="mut">Podjazdy, tarasy, ścieżki i obrzeża wokół domu.</p></div>
  </div>
- <div class="heroRow"><a class="cta" href="#kontakt">Zapytaj o termin i wycenę</a></div>
+ <div class="heroRow rv"><a class="cta" href="#kontakt">Zapytaj o termin i wycenę<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="band" id="realizacje"><div class="wrap">
+ <div class="shead">
+  <div><p class="eb rv"><b>03</b> Realizacje</p><h2 data-split>Prosto z naszych <em>budów</em></h2></div>
+  <p class="mut rv" style="--i:2">Wszystko nagrywaliśmy sami, na naszych budowach w Beskidach: od wykopu i betonu z pompy, przez mury i więźbę, po dach, kostkę i ogród.</p>
+ </div>
+ <div class="reels rv">
+  <figure class="reel"><video class="lzv" muted loop playsinline preload="none" poster="media/beton.jpg" data-src="media/beton.mp4" aria-label="Film: fundamenty i lanie betonu"></video><figcaption><span>Fundamenty i beton<br><em>z pompy i z wozidła</em></span></figcaption></figure>
+  <figure class="reel"><video class="lzv" muted loop playsinline preload="none" poster="media/dach.jpg" data-src="media/dach.mp4" aria-label="Film: więźba i dach"></video><figcaption><span>Więźba i <em>dach</em></span></figcaption></figure>
+  <figure class="reel"><video class="lzv" muted loop playsinline preload="none" poster="media/ogrod.jpg" data-src="media/ogrod.mp4" aria-label="Film: kostka brukowa i ogród"></video><figcaption><span>Kostka i <em>ogród</em></span></figcaption></figure>
+ </div>
+ <div class="gal cut" id="gal">
+  <button type="button" data-full="media/galeria/01-pejzaz-dron.webp"><img src="media/galeria/01-pejzaz-dron-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Budowa w Beskidach, widok z drona"></button>
+  <button type="button" data-full="media/galeria/03-pompa-z-gory.webp"><img src="media/galeria/03-pompa-z-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Lanie betonu z pompy, widok z góry"></button>
+  <button type="button" data-full="media/galeria/04-wozidlo-beton.webp"><img src="media/galeria/04-wozidlo-beton-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Beton z wozidła prosto do wykopu"></button>
+  <button type="button" data-full="media/galeria/02-szczyt-gory.webp"><img src="media/galeria/02-szczyt-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Szczyt domu z widokiem na góry"></button>
+  <button type="button" data-full="media/galeria/06-lawy-dron.webp"><img src="media/galeria/06-lawy-dron-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Ławy fundamentowe z lotu ptaka"></button>
+  <button type="button" data-full="media/galeria/15-beton-lawa.webp"><img src="media/galeria/15-beton-lawa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Świeżo wylana ława"></button>
+  <button type="button" data-full="media/galeria/24-lawy-zbrojenie.webp"><img src="media/galeria/24-lawy-zbrojenie-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Zbrojenie ławy w szalunku"></button>
+  <button type="button" data-full="media/galeria/05-plyta-fundamentowa.webp"><img src="media/galeria/05-plyta-fundamentowa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Płyta fundamentowa na stoku"></button>
+  <button type="button" data-full="media/galeria/07-mury-parter.webp"><img src="media/galeria/07-mury-parter-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Mury parteru"></button>
+  <button type="button" data-full="media/galeria/22-zbrojenie-stropu.webp"><img src="media/galeria/22-zbrojenie-stropu-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Zbrojenie stropu nad doliną"></button>
+  <button type="button" data-full="media/galeria/09-szczyt-niebo.webp"><img src="media/galeria/09-szczyt-niebo-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Szczyt i krokwie"></button>
+  <button type="button" data-full="media/galeria/08-wiezba-szczyt.webp"><img src="media/galeria/08-wiezba-szczyt-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Więźba dachowa"></button>
+  <button type="button" data-full="media/galeria/10-wiezba.webp"><img src="media/galeria/10-wiezba-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Więźba na murach"></button>
+  <button type="button" data-full="media/galeria/14-dom-stan-surowy.webp"><img src="media/galeria/14-dom-stan-surowy-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Stan surowy z dachem"></button>
+  <button type="button" data-full="media/galeria/21-dach-blacha.webp"><img src="media/galeria/21-dach-blacha-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dach z blachodachówki"></button>
+  <button type="button" data-full="media/galeria/11-dachowka.webp"><img src="media/galeria/11-dachowka-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Pokrycie z dachówki i okna dachowe"></button>
+  <button type="button" data-full="media/galeria/12-dach-z-drona.webp"><img src="media/galeria/12-dach-z-drona-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Gotowy dach z drona"></button>
+  <button type="button" data-full="media/galeria/13-jesien-beskidy.webp"><img src="media/galeria/13-jesien-beskidy-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jesienna budowa w Beskidach"></button>
+  <button type="button" data-full="media/galeria/17-altana-noc.webp"><img src="media/galeria/17-altana-noc-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Altana z piecem wieczorem"></button>
+  <button type="button" data-full="media/galeria/16-ogrod.webp"><img src="media/galeria/16-ogrod-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka, obrzeża i ogród"></button>
+  <button type="button" data-full="media/galeria/18-kostka-kolo.webp"><img src="media/galeria/18-kostka-kolo-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka brukowa ułożona w koło"></button>
+  <button type="button" data-full="media/galeria/19-kuchnia-letnia.webp"><img src="media/galeria/19-kuchnia-letnia-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kuchnia letnia z cegły"></button>
+  <button type="button" data-full="media/galeria/20-lazienka.webp"><img src="media/galeria/20-lazienka-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wykończona łazienka"></button>
+  <button type="button" data-full="media/galeria/23-okno-luk.webp"><img src="media/galeria/23-okno-luk-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wnętrze z oknem w łuku"></button>
+ </div>
+ <div class="galMore"><button type="button" class="cta ghost" id="galMore">Pokaż wszystkie zdjęcia (24)</button></div>
+</div></section>
+<dialog class="lb" id="lb" aria-label="Zdjęcie z realizacji"><div><img alt=""></div><button type="button" class="cl" aria-label="Zamknij">×</button><button type="button" class="pv" aria-label="Poprzednie">‹</button><button type="button" class="nx" aria-label="Następne">›</button></dialog>
+
+<section class="band dk" id="proces"><div class="wrap">
+ <div class="shead">
+  <div><p class="eb rv"><b>04</b> Jak pracujemy</p><h2 data-split>Od telefonu <em>do odbioru</em></h2></div>
+  <p class="mut rv" style="--i:2">Najpierw rozmowa i wycena, potem umowa z terminami. W trakcie budowy wiesz, co się dzieje i kto za to odpowiada.</p>
+ </div>
+ <ol class="proc" id="proc">
+  <li class="rv"><span class="no">01</span><h3>Rozmowa</h3><p>Dzwonisz albo wysyłasz zapytanie z kalkulatora. Pytamy o projekt, działkę i termin.</p></li>
+  <li class="rv" style="--i:1"><span class="no">02</span><h3>Wycena</h3><p>Oglądamy projekt i teren, a potem przygotowujemy dokładną ofertę z podziałem na etapy.</p></li>
+  <li class="rv" style="--i:2"><span class="no">03</span><h3>Umowa</h3><p>Spisujemy zakres, cenę i terminy, żebyś wiedział, co i kiedy się wydarzy.</p></li>
+  <li class="rv" style="--i:3"><span class="no">04</span><h3>Budowa i odbiór</h3><p>Jedna osoba prowadzi Twoją budowę i jest z Tobą w kontakcie aż do odbioru.</p></li>
+ </ol>
 </div></section>
 
 <section class="band" id="o-nas"><div class="wrap about">
  <div>
-  <h2>O nas</h2>
-  <p>Jesteśmy lokalną ekipą budowlaną z Jeleśni. Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
-  <p>Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
-  <div class="heroRow"><a class="cta" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
+  <p class="eb rv"><b>05</b> O nas</p>
+  <h2 data-split>Lokalna ekipa <em>z Jeleśni</em></h2>
+  <p class="big rv">Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
+  <p class="mut rv">Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
+  <div class="bp" id="bp" aria-hidden="true"><svg viewBox="0 0 520 250">
+   <line class="dr" pathLength="1" x1="10" y1="214" x2="510" y2="214" style="--i:0"/>
+   <rect class="dr" pathLength="1" x="90" y="200" width="340" height="14" style="--i:1"/>
+   <rect class="dr" pathLength="1" x="100" y="110" width="320" height="90" style="--i:2"/>
+   <polyline class="dr a" pathLength="1" points="80,112 260,22 440,112" style="--i:3"/>
+   <rect class="dr" pathLength="1" x="130" y="140" width="44" height="40" style="--i:4"/>
+   <rect class="dr" pathLength="1" x="238" y="136" width="40" height="64" style="--i:5"/>
+   <rect class="dr" pathLength="1" x="340" y="140" width="44" height="40" style="--i:6"/>
+   <rect class="dr" pathLength="1" x="330" y="36" width="20" height="44" style="--i:4"/>
+   <path class="dr" pathLength="1" d="M100 232H420M100 226v12M420 226v12" style="--i:7"/>
+   <path class="dr" pathLength="1" d="M462 110V214M456 110h12M456 214h12" style="--i:8"/>
+   <text x="260" y="248" text-anchor="middle">12,00 m</text>
+   <text x="476" y="166">3,00</text>
+   <text x="268" y="74" text-anchor="middle" class="t">40°</text>
+  </svg></div>
  </div>
  <ul class="facts">
-  <li><b>Jeden wykonawca</b><span>Od fundamentów po stan deweloperski, bez szukania kolejnych ekip.</span></li>
-  <li><b>Uczciwa wycena</b><span>Kalkulator pokazuje widełki od razu, a dokładną ofertę dostajesz po obejrzeniu projektu.</span></li>
-  <li><b>Blisko Ciebie</b><span>Żywiec, Jeleśnia, Milówka, Węgierska Górka, Łodygowice, Radziechowy-Wieprz, Gilowice, Świnna i okolice.</span></li>
+  <li class="rv"><i>i.</i><b>Jeden wykonawca</b><span>Od fundamentów po stan deweloperski, bez szukania kolejnych ekip.</span></li>
+  <li class="rv" style="--i:1"><i>ii.</i><b>Uczciwa wycena</b><span>Kalkulator pokazuje widełki od razu, a dokładną ofertę dostajesz po obejrzeniu projektu.</span></li>
+  <li class="rv" style="--i:2"><i>iii.</i><b>Blisko Ciebie</b><span>Żywiec, Jeleśnia, Milówka, Węgierska Górka, Łodygowice, Radziechowy-Wieprz, Gilowice, Świnna i okolice.</span></li>
+  <li class="rv" style="--i:3"><a class="cta" href="tel:+48504055546" style="grid-column:1/-1;justify-self:start">Zadzwoń: 504 055 546<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
  </ul>
 </div></section>
 
 <section class="band dk" id="kontakt"><div class="wrap contact">
  <div>
-  <h2>Porozmawiajmy o Twojej budowie</h2>
-  <p class="lead" style="color:#d4d7da">Zostaw numer, a oddzwonimy, przejrzymy projekt i przygotujemy dokładną ofertę. Twoja wycena z kalkulatora dołączy się sama.</p>
-  <ul class="clist">
+  <p class="eb rv"><b>06</b> Kontakt</p>
+  <h2 data-split>Porozmawiajmy o <em>Twojej budowie</em></h2>
+  <p class="lead rv" style="color:#c9c7c2;margin:22px 0 0">Zostaw numer, a oddzwonimy, przejrzymy projekt i przygotujemy dokładną ofertę. Twoja wycena z kalkulatora dołączy się sama.</p>
+  <ul class="clist rv">
    <li><a href="tel:+48504055546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>504 055 546</a></li>
    <li><a href="mailto:domhartaz@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>domhartaz@gmail.com</a></li>
-   <li><span style="display:inline-flex;gap:10px;align-items:center;color:#d4d7da"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jeleśnia, działamy w Żywcu i okolicach</span></li>
+   <li><a href="https://www.facebook.com/profile.php?id=61584384914007" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>Facebook: DOMHART</a></li>
+   <li><span class="loc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jeleśnia, działamy w Żywcu i okolicach</span></li>
   </ul>
  </div>
- <form id="form" novalidate>
+ <form id="form" class="rv zoom" style="--i:2" novalidate>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="two">
    <label class="f"><span>Imię</span><input id="fName" autocomplete="given-name"></label>
@@ -373,12 +617,16 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <label class="f"><span>Wiadomość i Twoja wycena</span><textarea id="fMsg" rows="7"></textarea></label>
   <label class="rodo"><input type="checkbox" id="fRodo"><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania oferty i kontaktu w tej sprawie, zgodnie z RODO. Zgodę mogę w każdej chwili wycofać.</span></label>
   <div class="err" id="fErr" aria-live="polite"></div>
-  <button class="cta" type="submit" id="fBtn">Wyślij zapytanie</button>
+  <button class="cta" type="submit" id="fBtn">Wyślij zapytanie<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <div id="fOk" hidden></div>
  </form>
 </div></section>
 
-<footer class="band"><div class="wrap"><span>© <span id="yr">2026</span> Budowa Domów Żywiec · Jeleśnia · budowa domów Żywiec i okolice</span><span><a href="tel:+48504055546">504 055 546</a> · <a href="mailto:domhartaz@gmail.com">domhartaz@gmail.com</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div></footer>
+<footer class="band"><div class="wrap">
+ <p class="big rv"><a href="#kontakt" style="text-decoration:none;color:inherit">Zbudujmy <em>Twój dom.</em></a></p>
+ <div class="flogo"><img src="media/logo/logo-jasne.png" width="640" height="306" alt="DOMHART – usługi budowlane od A do Z" loading="lazy"><a class="fb" href="https://www.facebook.com/profile.php?id=61584384914007" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>DOMHART na Facebooku</a></div>
+ <div class="line"><span>© <span id="yr">2026</span> DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:domhartaz@gmail.com">domhartaz@gmail.com</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div>
+</div></footer>
 
 <div class="mbar"><div><div class="small" style="color:#b5b9be">Orientacyjnie</div><strong id="mSum">…</strong></div><div class="r"><a href="#wynik">Szczegóły</a><a class="call" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a></div></div>
 
@@ -655,7 +903,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
     done('Otworzyliśmy Twój program pocztowy z gotową wiadomością. Jeśli się nie otworzył, zadzwoń: 504 055 546.');return}
   btn.disabled=true;btn.textContent='Wysyłanie…';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zapytanie ze strony: '+n+(city?' ('+city+')':''),from_name:'Strona Budowa Domów Żywiec',
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zapytanie ze strony: '+n+(city?' ('+city+')':''),from_name:'Strona DOMHART',
       name:n,email:m,replyto:m,telefon:tel,miejscowosc:city,message:msg,botcheck:$('form').botcheck.checked})})
   .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
     done('Dziękujemy! Zapytanie zostało wysłane. Oddzwonimy najszybciej, jak to możliwe, zwykle tego samego lub następnego dnia roboczego.');
@@ -666,6 +914,70 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 
 setMode(S.mode==='det'?'det':'quick');
 }
+</script>
+<script>
+/* ===== Animacje strony: wejścia przy przewijaniu, nagłówki słowo po słowie, liczniki, pasek postępu ===== */
+(()=>{
+const motion=document.documentElement.classList.contains('js');
+const nav=document.getElementById('nav'),prog=document.getElementById('prog'),proc=document.getElementById('proc');
+// nagłówki: każde słowo w osobnej "masce", wjeżdża od dołu
+if(motion)for(const h of document.querySelectorAll('[data-split]')){
+  let i=0;
+  const walk=n=>{for(const c of [...n.childNodes]){
+    if(c.nodeType===3){const f=document.createDocumentFragment();
+      for(const p of c.textContent.split(/(\s+)/)){if(!p)continue;
+        if(/^\s+$/.test(p)){f.append(' ');continue}
+        const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);w.append(s);f.append(w)}
+      c.replaceWith(f)}
+    else if(c.nodeType===1)walk(c)}};
+  h.setAttribute('aria-label',h.textContent.trim());walk(h);
+}
+// liczniki
+const count=el=>{const to=+el.dataset.count;if(!motion||to<2){el.textContent=to;return}
+  const t0=performance.now(),d=1200;const f=t=>{const x=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
+// wejścia
+const els=document.querySelectorAll('.rv,[data-split],.bp');
+if(!motion||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-count]').forEach(count)}
+else{
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+// przewijanie: pasek postępu, nav po zjechaniu, linia procesu, aktywny link
+const links=[...document.querySelectorAll('nav .links a')].map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+let tick=0;
+const onScroll=()=>{tick=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.setProperty('--p',h>0?(y/h).toFixed(4):0);
+  nav.classList.toggle('sc',y>20);
+  if(proc){const r=proc.getBoundingClientRect(),vert=getComputedStyle(proc).paddingLeft!=='0px';
+    const len=vert?r.height:r.width;const start=innerHeight*.78;
+    let f=vert?(start-r.top)/Math.max(1,len):(start-r.top)/Math.max(1,innerHeight*.45);f=Math.max(0,Math.min(1,f));
+    if(!motion)f=1;proc.style.setProperty('--f',f.toFixed(3));
+    const lis=proc.children;for(let k=0;k<lis.length;k++){lis[k].classList.toggle('on',f>0&&f>=(vert?k/lis.length:k/(lis.length-1)*.98))}}
+  let act=null;for(const [a,s] of links){if(s.getBoundingClientRect().top<innerHeight*.4)act=a}
+  for(const [a] of links)a.classList.toggle('act',a===act);
+};
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+
+<script>
+/* wideo: na telefonie i przy oszczędzaniu danych tylko plakat; na komputerze ładuje się, gdy jest widoczne */
+(()=>{const vs=[...document.querySelectorAll('video.lzv')];if(!vs.length)return;
+const ok=matchMedia('(min-width:761px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData);
+if(!ok||!('IntersectionObserver'in window))return;
+const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.preload='auto'}const p=v.play();if(p)p.catch(()=>{})}else if(v.src)v.pause()}},{rootMargin:'200px 0px'});
+vs.forEach(v=>io.observe(v))})();
+/* galeria: pokaż wszystkie + podgląd na pełnym ekranie */
+(()=>{const m=document.getElementById('galMore');if(m)m.onclick=()=>{document.getElementById('gal').classList.remove('cut');m.parentNode.remove()}})();
+(()=>{const g=document.getElementById('gal'),lb=document.getElementById('lb');if(!g||!lb||!lb.showModal)return;
+const bs=[...g.querySelectorAll('button')],im=lb.querySelector('img');let i=0;
+const show=n=>{i=(n+bs.length)%bs.length;const b=bs[i],t=b.querySelector('img');im.src=b.dataset.full;im.alt=t.alt};
+bs.forEach((b,n)=>b.addEventListener('click',()=>{show(n);lb.showModal()}));
+lb.querySelector('.cl').onclick=()=>lb.close();lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lb.firstElementChild)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1));x0=null})})();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
