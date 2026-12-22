@@ -159,6 +159,8 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
 
 /* podstrony */
 nav .links a.hide{display:inline}
+.wstecz{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;min-width:44px;min-height:44px;padding:0 18px 0 14px;border:1px solid #ffffff4d;border-radius:999px;color:#efece6;font:600 15px/1 Manrope,sans-serif;text-decoration:none;transition:border-color .3s,background .3s}
+.wstecz:hover{border-color:#d49a4c;background:#ffffff12}.wstecz svg{width:18px;height:18px;flex:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.wstecz:hover svg{transform:translateX(-3px)}
 .ph{position:relative;overflow:hidden}
 .ph .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,96px);align-items:center}
 .ph h1{font-size:clamp(38px,5.2vw,74px)}
@@ -185,4 +187,4 @@ nav .links a.hide{display:inline}
 footer.band{padding-top:36px!important}
 @media(max-width:860px){.ph .wrap{grid-template-columns:minmax(0,1fr)}.ph .foto{aspect-ratio:3/2}.nav2{display:none}nav .links a.hide{display:none}}
 @media(max-width:640px){.tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tab tr{display:grid;padding:16px 0;border-bottom:1px solid var(--darkLine);gap:6px}.tab th,.tab td{border:0;padding:0}.tab td{display:flex;justify-content:space-between;gap:12px;font-size:16px}.tab td::before{content:attr(data-l);color:#a9abae;font-size:14px}}
-@media(max-width:600px){.navTel span{display:none}.navTel{padding:0 13px}.logo img{height:32px}nav .wrap{flex-wrap:nowrap;gap:14px}nav .links{gap:16px;font-size:14.5px}.cta{width:100%}.eb{letter-spacing:.16em}}
+@media(max-width:600px){.wstecz{padding:0;width:44px}.wstecz span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav .links{display:none}.navTel{margin-left:auto;flex:none}.logo{min-width:0}.logo img{max-width:100%;object-fit:contain;object-position:0 50%}.navTel span{display:none}.navTel{padding:0 13px}.logo img{height:32px}nav .wrap{flex-wrap:nowrap;gap:14px}nav .links{gap:16px;font-size:14.5px}.cta{width:100%}.eb{letter-spacing:.16em}}

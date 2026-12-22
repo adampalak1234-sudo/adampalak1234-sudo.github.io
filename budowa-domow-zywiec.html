@@ -18,6 +18,7 @@
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <nav id="nav" aria-label="Główne menu"><div class="wrap">
+ <a class="wstecz" id="wstecz" href="index.html#uslugi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Wstecz</span></a>
  <a class="logo" href="index.html" aria-label="DOMHART, strona główna"><img src="logo-poziome-jasne.webp" width="701" height="96" alt="DOMHART"></a>
  <div class="links"><a class="hide" href="index.html#kalkulator">Kalkulator</a><a class="hide" href="index.html#uslugi">Usługi</a><a class="hide" href="index.html#realizacje">Realizacje</a><a class="hide" href="index.html#pytania">Pytania</a><a href="index.html?usluga=budowa#kontakt">Kontakt</a></div>
  <a class="navTel" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>504 055 546</span></a>
@@ -69,6 +70,7 @@
 </main>
 <footer class="band"><div class="wrap"><div class="line"><span>© DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span></div></div></footer>
 <script>
+document.getElementById('wstecz').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||history.length<2||!document.referrer.startsWith(location.origin+'/'))return;e.preventDefault();history.back()});
 (()=>{const e=document.querySelectorAll('.rv'),n=document.getElementById('nav'),s=()=>n.classList.toggle('sc',scrollY>20);addEventListener('scroll',s,{passive:true});s();
 if(!document.documentElement.classList.contains('js'))return;const o=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}},{rootMargin:'0px 0px -6% 0px'});e.forEach(x=>o.observe(x))})();
 </script>
