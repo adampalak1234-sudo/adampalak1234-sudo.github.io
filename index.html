@@ -144,7 +144,7 @@ input[type=range]{accent-color:var(--accHi);min-height:36px;padding:0;border:0;b
 .sw button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0;transition:transform .3s var(--ease)}
 .sw button:hover{transform:scale(1.08)}
 .sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--accHi)}
-.typy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.typy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.typy button{grid-column:span 2}.typy button:nth-child(n+4){grid-column:span 3}
 .typy button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;padding:8px 6px 7px;border-radius:12px;border:1px solid #3a3d42;background:#1f2124;color:#dcdad5;font:600 13px/1.15 Manrope;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
 .typy button svg{width:100%;max-width:64px;height:30px}
 .typy button:hover{border-color:#6a6d72}
@@ -469,7 +469,7 @@ header.band>.wrap{position:relative;z-index:1}
    <div class="card house-par dk" id="houseCard">
     <div class="ch"><h3>Twój dom</h3></div>
     <div class="cfg">
-     <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button><button type="button" data-k="plaski" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M8 10H56V13H8Z"/><path d="M8 10H56V36H8ZM8 22H40M40 22V36M14 36V26H34V36"/></svg>Płaski</button></div></div>
+     <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
      <div class="f"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
      <div class="f"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
      <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
@@ -671,6 +671,7 @@ const STAWKI = {
       { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[180,260], mat:[150,220] },
       { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[90,130],  mat:[80,120] },
       { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
+      { id:'stropG',    nazwa:'Strop nad garażem (płaski dach)', jm:'m²',  rob:[150,200], mat:[250,320] },
       { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4500,7500],mat:[4500,6100] },
       { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[150,220], mat:[150,220] },
     ]},
@@ -686,26 +687,27 @@ const STAWKI = {
       { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[40,60],   mat:[50,65] },
       { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[35,55],   mat:[45,80] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[60,90],   mat:[70,110] },
-      { id:'ocDach',    nazwa:'Ocieplenie dachu płaskiego ze spadkami', jm:'m²', rob:[45,65], mat:[110,155] },
+      { id:'ocDach',    nazwa:'Ocieplenie płaskiego dachu garażu', jm:'m²', rob:[45,65], mat:[110,155] },
     ]},
   ],
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
   warianty: {
     sciany:   { nazwa:'Materiał ścian', domyslnie:'thermalica', opcje:{
       thermalica:   { nazwa:'Beton komórkowy (np. Thermalica)', rob:[90,120], mat:[105,125], kolor:'#ebe6dc' },
-      ceramika:     { nazwa:'Pustak ceramiczny',               rob:[130,165], mat:[115,150], kolor:'#c56a42' },
-      silikat:      { nazwa:'Silikat',                         rob:[100,140], mat:[125,155], kolor:'#f3f1ec' },
+      ceramika:     { nazwa:'Pustak ceramiczny (np. Porotherm)', rob:[130,165], mat:[115,150], kolor:'#c56a42' },
+      silikat:      { nazwa:'Silikat',                         rob:[140,175], mat:[125,155], kolor:'#f3f1ec' },
     }},
     strop:    { nazwa:'Rodzaj stropu', domyslnie:'monolit', opcje:{
       monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[150,200], mat:[250,320] },
       teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[110,150], mat:[170,215] },
+      drewniany:    { nazwa:'Drewniany (belkowy)',             rob:[80,120],  mat:[130,170] },  // belki i deskowanie, bez ocieplenia i sufitu
+      brak:         { nazwa:'Brak stropu',                     rob:[0,0],     mat:[0,0] },
     }},
     pokrycie: { nazwa:'Pokrycie dachu', domyslnie:'ceramiczna', opcje:{
       ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[95,130], mat:[90,120], kolor:'#b84a2c' },
       betonowa:     { nazwa:'Dachówka betonowa',               rob:[85,120],  mat:[60,85],  kolor:'#6b6f74' },
       blachodach:   { nazwa:'Blachodachówka',                  rob:[75,110],  mat:[60,85],   kolor:'#8a2d2d' },
       rabek:        { nazwa:'Blacha na rąbek',                 rob:[80,120], mat:[80,105], kolor:'#4a5560' },
-      papa:         { nazwa:'Papa termozgrzewalna / membrana', rob:[45,65],  mat:[55,75],   kolor:'#45484c' },
     }},
   },
 };
@@ -751,7 +753,10 @@ let S;
 try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
 if(!S||!S.st)S=structuredClone(DEF);
 for(const k of ['st','v','qk'])S[k]=Object.assign({},DEF[k],S[k]);
-if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;if(!(S.ksztalt in {klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1,plaski:1}))S.ksztalt='klasyczny';S.garaz=!!S.garaz;
+if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;if(!(S.ksztalt in {klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1}))S.ksztalt='klasyczny';S.garaz=!!S.garaz;
+// zapis z wcześniejszej wizyty: opcje, których już nie ma, wracają do domyślnych; parterowy zaczyna bez stropu
+for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=STAWKI.warianty[k].domyslnie;
+if(S.wer!==2){S.wer=2;S.mode='quick';if(S.typ==='parter')S.v.strop='brak'}
 const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
 
 // ===== Typy domów: bryła i dach. Własne, ogólne typy (nie kopie projektów katalogowych) =====
@@ -761,8 +766,7 @@ const TYPY={
   kopertowy:{nazwa:'Dach kopertowy (czterospadowy)',kr:'Kopertowy',dach:'hip',kat:[18,40,30],r:1.35,ov:.7,og:.7,pokr:['ceramiczna','betonowa','blachodach','rabek'],kond:['parter','poddasze','pietro']},
   stodola:{nazwa:'Nowoczesna stodoła',kr:'Stodoła',dach:'gable',kat:[35,50,42],r:0,ov:.12,og:.12,pokr:['rabek','blachodach','ceramiczna','betonowa'],kond:['parter','poddasze','pietro'],nowoczesny:true},
   L:{nazwa:'Dom w kształcie L',kr:'Kształt L',dach:'L',kat:[25,50,38],r:0,ov:.5,og:.5,pokr:['ceramiczna','betonowa','blachodach','rabek'],kond:['parter','poddasze','pietro']},
-  jednospadowy:{nazwa:'Nowoczesny, dach jednospadowy',kr:'Jednospadowy',dach:'mono',kat:[5,20,10],r:1.6,ov:.5,og:.3,pokr:['rabek','blachodach','papa'],kond:['parter','pietro'],nowoczesny:true},
-  plaski:{nazwa:'Nowoczesny, dach płaski',kr:'Płaski dach',dach:'flat',kat:[3,3,3],r:1.45,ov:0,og:0,pokr:['papa'],kond:['parter','pietro'],nowoczesny:true},
+  jednospadowy:{nazwa:'Nowoczesny, dach jednospadowy',kr:'Jednospadowy',dach:'mono',kat:[5,20,10],r:1.6,ov:.5,og:.3,pokr:['rabek','blachodach'],kond:['parter','pietro'],nowoczesny:true},
 };
 const GAR={w:6.2,d:6.8};   // garaż dwustanowiskowy dobudowany z boku (ok. 42 m²)
 // Geometria domu: wspólna dla wyceny i modelu 3D. o = {A, typ, ksztalt, kat, garaz}, opcjonalnie H (płynna zmiana w 3D)
@@ -825,8 +829,8 @@ function estimate(){
     kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
     murZew:r(g.walls*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(3*kond+2+(g.Ag?2:0)),
     podciag:r(Math.sqrt(g.Ah)*0.8), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
-    strop:r((t==='parter'?0:g.Ah*0.95)+g.flatA*0.95),
-    schody:t!=='parter'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
+    strop:S.v.strop==='brak'?0:r(g.Ah*0.95), stropG:r(g.flatA*0.95),
+    schody:t!=='parter'&&S.v.strop!=='brak'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
     wiezba:r(g.roofA), desk:Q.desk?r(g.roofA):0, membr:r(g.roofA), pokr:r(g.roofA+g.flatA),
     ocDach:r(g.flatA), podb:Q.podb?r(g.soffit):0,
     rynny:Q.rynny?r(g.gutters):0, oknaD:flat?0:+Q.okna||0, obrKom:Q.obr?(+Q.kominy||0):0,
@@ -874,7 +878,7 @@ function renderStages(){
       e.pozycje.map(p=>{const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
         return `<tr><td>${p.nazwa}${p.wariant?`<div class="small mut">${STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]].nazwa}</div>`:''}</td>
         <td><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-q="${p.id}" value="${q||''}" placeholder="0" aria-label="${p.nazwa}, ilość w ${p.jm}"><em>${p.jm}</em></div></td>
-        <td>${fmt(ra)}–${fmt(rb)} zł</td><td class="n" data-row="${p.id}">${q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}</td></tr>`}).join('')
+        <td>${rb?fmt(ra)+'–'+fmt(rb)+' zł':'–'}</td><td class="n" data-row="${p.id}">${q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}</td></tr>`}).join('')
     }</tbody></table></div><p class="note">Wpisz 0 albo zostaw puste, żeby pominąć pozycję.</p>`:'';
     return `<section class="card ${s.on?'':'offc'}" id="c-${e.id}">
       <div class="ch"><label class="on"><input type="checkbox" data-on="${e.id}" ${s.on?'checked':''}><h3>${e.nazwa}</h3></label>
@@ -942,8 +946,7 @@ $('mDet').onclick=()=>setMode('det');
 function fitType(){const T=TYPY[S.ksztalt]||TYPY.klasyczny;
   if(!T.kond.includes(S.typ))S.typ='pietro';
   S.kat=Math.max(T.kat[0],Math.min(T.kat[1],+S.kat||T.kat[2]));
-  if(!T.pokr.includes(S.v.pokrycie))S.v.pokrycie=T.pokr[0];
-  if(T.dach!=='flat'&&S.v.pokrycie==='papa'&&S.ksztalt!=='jednospadowy')S.v.pokrycie=T.pokr[0];}
+  if(!T.pokr.includes(S.v.pokrycie))S.v.pokrycie=T.pokr[0];}
 function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.ksztalt=k;S.kat=T.kat[2];
   if(!T.pokr.includes(S.v.pokrycie)||k==='stodola'||k==='jednospadowy')S.v.pokrycie=T.pokr[0];
   if(S.mode==='det')S.q=estimate();renderStages();update()}
@@ -956,7 +959,10 @@ $('hA').addEventListener('change',e=>{const A=Math.max(30,Math.min(600,Math.roun
 $('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
 $('hK').addEventListener('change',e=>setHouse({kat:Math.round(+e.target.value)||TYPY[S.ksztalt].kat[2]}));
 $('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
-$('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(b)setHouse({typ:b.dataset.typ})});
+$('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(!b)return;const p=b.dataset.typ==='parter',v=S.v;
+  // parterowy zwykle nie ma stropu, dom z piętrem lub poddaszem musi go mieć
+  if(p&&S.typ!=='parter')v.strop='brak';else if(!p&&S.typ==='parter'&&v.strop==='brak')v.strop=STAWKI.warianty.strop.domyslnie;
+  setHouse({typ:b.dataset.typ});if(S.mode==='quick')renderStages()});
 $('swElew').innerHTML=Object.entries(ELEW_N).map(([k,n])=>`<button type="button" data-e="${k}" aria-label="${n}" title="${n}" style="background:${k==='surowy'?'repeating-linear-gradient(0deg,#ebe6dc 0 8px,#9a958c 8px 10px)':ELEW_C[k]}"></button>`).join('');
 $('swElew').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){S.elew=b.dataset.e;update()}});
 
@@ -964,7 +970,9 @@ const st=$('stages');
 st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';renderStages();update()});
 st.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.on){S.st[t.dataset.on].on=t.checked;renderStages();update();return}
-  if(t.dataset.v){S.v[t.dataset.v]=t.value;renderStages();update();return}
+  if(t.dataset.v){S.v[t.dataset.v]=t.value;
+    if(t.dataset.v==='strop'&&S.mode==='det'){const q=estimate();S.q.strop=q.strop;S.q.schody=q.schody}
+    renderStages();update();return}
   if(t.dataset.qk){S.qk[t.dataset.qk]=t.type==='checkbox'?t.checked:t.type==='number'?Math.max(0,+t.value||0):t.value;update()}
 });
 st.addEventListener('input',e=>{const t=e.target;
