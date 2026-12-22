@@ -214,6 +214,11 @@ td input{max-width:120px}
  .mtools{margin-bottom:14px}#model .vizNote{margin-bottom:14px}}
 @media(max-width:960px) and (max-height:560px){#model .stage3d{position:relative;top:0;height:80vh}}
 
+.zal{margin-top:14px;border:1px solid #34373c;border-radius:var(--r);background:var(--dark);color:#d6d3cd;padding:0 22px;color-scheme:dark}
+.zal summary{cursor:pointer;padding:16px 0;font-weight:700;color:#fff}.zal[open]{padding-bottom:14px}
+.zal .f>span{font-weight:600}.zal small{font-weight:400;color:#a9abae}.zal .unit input{max-width:120px;background:#1f2124;border-color:#3a3d42;color:#fff}
+.zal p,.zal li{font-size:14.5px;line-height:1.55}.zal p{margin:12px 0}.zal ul{margin:0;padding-left:20px;display:grid;gap:8px}
+
 /* result */
 aside{position:sticky;top:84px}
 .res{background:var(--dark);color:#efece6;border-radius:var(--r);padding:20px 24px;box-shadow:0 40px 70px -45px #000b}
@@ -445,7 +450,7 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model 3D zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
   <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Policz koszt budowy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
   <ul class="stats rv" style="--i:5">
-   <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na budowę domu jednorodzinnego</span></li>
+   <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na dom do 300 m² powierzchni użytkowej</span></li>
    <li><b><span data-count="3">3</span></b><span>etapy: surowy, zamknięty, deweloperski</span></li>
    <li><b><span data-count="1">1</span></b><span>osoba do kontaktu przez całą budowę</span></li>
   </ul>
@@ -457,7 +462,7 @@ header.band>.wrap{position:relative;z-index:1}
 <main id="tresc" tabindex="-1" style="outline:0">
 <section class="band has" id="kalkulator"><div class="amb" aria-hidden="true"><div><img src="tlo-kalkulator.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kalkulator.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="head">
-  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
+  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, z podatkiem VAT. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
   <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
    <button id="mQuick" aria-pressed="true">Szybka wycena</button>
    <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
@@ -481,6 +486,16 @@ header.band>.wrap{position:relative;z-index:1}
    </div>
    <div id="stages"></div>
    <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
+   <details class="zal" id="zal"><summary>Co zakłada ta wycena</summary>
+    <label class="f"><span>Powierzchnia użytkowa do VAT <small id="puSkad"></small></span><div class="unit"><input type="number" id="pu" min="30" max="2000" inputmode="numeric"><em>m²</em></div></label>
+    <p id="zVat"></p>
+    <ul>
+     <li>Stawki opierają się na cenach materiałów i robocizny w województwie śląskim. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</li>
+     <li>Ściany nośne mają 24 cm, kondygnacja 2,8 m wysokości. Ilości liczymy z powierzchni, typu domu i kąta dachu, a w szczegółowej wycenie możesz je poprawić.</li>
+     <li>Działka jest równa, grunt nośny i suchy, a dom nie ma piwnicy. Skarpa, skała lub wysoka woda podnoszą koszt fundamentów i robót ziemnych.</li>
+     <li>Drenaż doliczamy tylko po zaznaczeniu go w fundamentach, bo nie każda działka go wymaga.</li>
+     <li>Cena nie obejmuje okien i drzwi, bramy, instalacji, tynków, elewacji, przyłączy ani projektu.</li>
+    </ul></details>
   </div>
   <aside>
    <div class="house" id="model">
@@ -499,6 +514,7 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
     <div class="big" id="sum" role="status">…</div>
     <div class="m2" id="m2"></div>
+    <div class="m2" id="stan"></div>
     <div class="bars" id="bars"></div>
     <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
@@ -648,10 +664,12 @@ const WEB3FORMS_KEY = '';
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const STAWKI = {
-  vat: 0.08,            // 8% – budownictwo mieszkaniowe do 300 m²
+  data: '22 grudnia 2026', // dzień ostatniej aktualizacji stawek, widoczny dla klienta. Zmień po każdej zmianie cen
+  vat: 0.08,            // budownictwo mieszkaniowe: dom do 300 m² powierzchni użytkowej
+  vatPelny: 0.23,       // część domu ponad limit (proporcjonalnie do powierzchni)
+  vatLimit: 300,
   zaokraglij: 1000,     // wynik zaokrąglany do pełnych 1000 zł
-  mnoznik: 1.15,        // wszystkie stawki poniżej są mnożone przez tę liczbę (1 = bez zmian)
-  organizacja: 0.12,    // roboty ziemne, transport, rusztowania, dźwig: część sumy etapów (0 = wyłączone)
+  mnoznik: 1.15,        // doliczany raz do wszystkich stawek poniżej, także do organizacji budowy (1 = bez zmian)
   etapy: [
     { id:'fund', nazwa:'Fundamenty', pozycje:[
       { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,35],   mat:[45,55] },
@@ -687,7 +705,16 @@ const STAWKI = {
       { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[40,60],   mat:[50,65] },
       { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[35,55],   mat:[45,80] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[60,90],   mat:[70,110] },
+      { id:'pokrG',     nazwa:'Hydroizolacja płaskiego dachu garażu', jm:'m²', rob:[45,65], mat:[55,75] },
       { id:'ocDach',    nazwa:'Ocieplenie płaskiego dachu garażu', jm:'m²', rob:[45,65], mat:[110,155] },
+    ]},
+    // Koszty całej budowy, nie jednego etapu. Pełna cena jest w "rob", bo nie zależą od wyboru "z materiałem"
+    { id:'org', nazwa:'Organizacja budowy', wspolny:true, pozycje:[
+      { id:'koparka',   nazwa:'Koparka: wykopy, zasypki, wywóz ziemi', jm:'m² zab.', rob:[55,95], mat:[0,0] },
+      { id:'pompa',     nazwa:'Pompa do betonu',                 jm:'razy', rob:[1200,1800], mat:[0,0] },
+      { id:'transp',    nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[400,650], mat:[0,0] },
+      { id:'ruszt',     nazwa:'Rusztowania',                     jm:'m²',  rob:[20,35],   mat:[0,0] },
+      { id:'zaplecze',  nazwa:'Zaplecze: prąd, woda, toaleta, odpady', jm:'etap', rob:[1500,2500], mat:[0,0] },
     ]},
   ],
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
@@ -720,7 +747,7 @@ const ELEW_C={bialy:'#eeeae3',szary:'#a7abae',piaskowy:'#d9c7a6',grafit:'#45494d
 const fmt=n=>new Intl.NumberFormat('pl-PL').format(n);
 const zl=n=>fmt(n)+' zł';
 const varOf={murZew:'sciany',strop:'strop',pokr:'pokrycie'};
-const stageVar={fund:[],mury:['sciany','strop'],dach:['pokrycie']};
+const stageVar={fund:[],mury:['sciany','strop'],dach:['pokrycie'],org:[]};
 
 // Pytania trybu szybkiego dla każdego etapu
 const QUICK={
@@ -742,12 +769,18 @@ const QUICK={
     {k:'rynny',t:'yn',l:'Orynnowanie'},
     {k:'obr',t:'yn',l:'Obróbki komina i okapów'},
   ],
+  org:[
+    {k:'koparka',t:'yn',l:'Koparka i roboty ziemne'},
+    {k:'transp',t:'yn',l:'Transport, rozładunek i pompa do betonu'},
+    {k:'ruszt',t:'yn',l:'Rusztowania'},
+    {k:'zaplecze',t:'yn',l:'Zaplecze budowy'},
+  ],
 };
 
 const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:false,
-  st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true}},
+  st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true},org:{on:true,mat:false}},
   v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna'},
-  qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:true,kominy:2,schody:true,dzialowe:true,desk:true,okna:4,podb:true,rynny:true,obr:true},
+  qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:false,kominy:1,schody:true,dzialowe:true,desk:true,okna:4,podb:true,rynny:true,obr:true,koparka:true,transp:true,ruszt:true,zaplecze:true},
   q:{}};
 let S;
 try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
@@ -756,7 +789,7 @@ for(const k of ['st','v','qk'])S[k]=Object.assign({},DEF[k],S[k]);
 if(!(+S.kat))S.kat=DEF.kat;if(!S.elew)S.elew=DEF.elew;if(!(S.ksztalt in {klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1}))S.ksztalt='klasyczny';S.garaz=!!S.garaz;
 // zapis z wcześniejszej wizyty: opcje, których już nie ma, wracają do domyślnych; parterowy zaczyna bez stropu
 for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=STAWKI.warianty[k].domyslnie;
-if(S.wer!==2){S.wer=2;S.mode='quick';if(S.typ==='parter')S.v.strop='brak'}
+if(S.wer!==3){if(S.wer!==2&&S.typ==='parter')S.v.strop='brak';S.wer=3;S.mode='quick';S.qk.drenaz=false;if(+S.qk.kominy===2)S.qk.kominy=1;if(S.typ!=='poddasze')S.qk.okna=0}
 const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
 
 // ===== Typy domów: bryła i dach. Własne, ogólne typy (nie kopie projektów katalogowych) =====
@@ -831,34 +864,44 @@ function estimate(){
     podciag:r(Math.sqrt(g.Ah)*0.8), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
     strop:S.v.strop==='brak'?0:r(g.Ah*0.95), stropG:r(g.flatA*0.95),
     schody:t!=='parter'&&S.v.strop!=='brak'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
-    wiezba:r(g.roofA), desk:Q.desk?r(g.roofA):0, membr:r(g.roofA), pokr:r(g.roofA+g.flatA),
+    wiezba:r(g.roofA), desk:Q.desk?r(g.roofA):0, membr:r(g.roofA), pokr:r(g.roofA), pokrG:r(g.flatA),
     ocDach:r(g.flatA), podb:Q.podb?r(g.soffit):0,
     rynny:Q.rynny?r(g.gutters):0, oknaD:flat?0:+Q.okna||0, obrKom:Q.obr?(+Q.kominy||0):0,
-    obrOkap:Q.obr?r(g.eaves+g.rakes+g.coping):0, kalen:r(g.ridge+g.hips), kosze:r(g.valleys),
+    obrOkap:Q.obr?r(g.eaves+g.rakes+g.coping):0, kalen:r(g.ridge+g.hips), kosze:r(g.valleys), ...organizacja(g),
   };
 }
+// Organizacja budowy zależy od tego, które etapy są w wycenie i czy materiał jest nasz
+function organizacja(g){
+  const Q=S.qk,e=k=>S.st[k].on,m=k=>e(k)&&S.st[k].mat,up=x=>Math.ceil(x),A=g.A,pelne=g.typ==='parter'?1:2;
+  return {
+    koparka:Q.koparka&&e('fund')?Math.round(A):0,
+    pompa:Q.transp?(m('fund')?(Q.fundTyp==='trad'?2:1):0)+(m('mury')?pelne:0):0,
+    transp:Q.transp?(m('fund')?up(A/30):0)+(m('mury')?up(A/(g.typ==='parter'?20:12)):0)+(m('dach')?up(A/30):0):0,
+    ruszt:Q.ruszt&&(e('mury')||e('dach'))?Math.round(g.walls):0,
+    zaplecze:Q.zaplecze?['fund','mury','dach'].filter(e).length:0,
+  };
+}
+// Powierzchnia użytkowa do limitu VAT: szacunek z zabudowy (z garażem), chyba że ktoś wpisze ją z projektu
+function powUzytkowa(){const g=houseGeom(S);return S.pu||Math.round(g.Ah*{parter:.8,poddasze:1.4,pietro:1.6}[g.typ]+g.Ag*.9)}
+function stawkaVat(){const u=Math.min(1,STAWKI.vatLimit/powUzytkowa());return STAWKI.vat*u+STAWKI.vatPelny*(1-u)}
 
 function rates(p){
   const o=p.wariant?STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]]:p,m=x=>Math.round(x*STAWKI.mnoznik);
   return {rob:o.rob.map(m),mat:o.mat.map(m)};
 }
 
-const ORG_N='Roboty ziemne, transport i organizacja budowy';
 function calc(){
-  const out=[],z=STAWKI.zaokraglij,k=1+STAWKI.vat;let lo=0,hi=0,na=0,nb=0;
+  const out=[],z=STAWKI.zaokraglij,k=1+stawkaVat();let lo=0,hi=0;
   for(const e of STAWKI.etapy){
     const s=S.st[e.id];let a=0,b=0;
     if(s.on)for(const p of e.pozycje){
       const q=+S.q[p.id]||0;if(!q)continue;const R=rates(p);
       a+=q*(R.rob[0]+(s.mat?R.mat[0]:0));b+=q*(R.rob[1]+(s.mat?R.mat[1]:0));
     }
-    na+=a;nb+=b;
     a=Math.floor(a*k/z)*z;b=Math.ceil(b*k/z)*z;
     out.push({e,s,a,b});lo+=a;hi+=b;
   }
-  // roboty ziemne, transport i organizacja budowy: procent od sumy etapów
-  const org={a:Math.floor(na*STAWKI.organizacja*k/z)*z,b:Math.ceil(nb*STAWKI.organizacja*k/z)*z};lo+=org.a;hi+=org.b;
-  return {out,lo,hi,org};
+  return {out,lo,hi};
 }
 
 function yn(id,v,l){return `<label class="tg"><input type="checkbox" data-qk="${id}" ${v?'checked':''}>${l}</label>`}
@@ -882,7 +925,7 @@ function renderStages(){
     }</tbody></table></div><p class="note">Wpisz 0 albo zostaw puste, żeby pominąć pozycję.</p>`:'';
     return `<section class="card ${s.on?'':'offc'}" id="c-${e.id}">
       <div class="ch"><label class="on"><input type="checkbox" data-on="${e.id}" ${s.on?'checked':''}><h3>${e.nazwa}</h3></label>
-       <div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div></div>
+       ${e.wspolny?'':`<div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div>`}</div>
       <div class="body">${vars||quick?`<div class="grid">${vars}${quick}</div>`:''}${rows}</div></section>`;
   }).join('');
   if(back){const el=box.querySelector(back);if(el)el.focus({preventScroll:true})}
@@ -891,14 +934,13 @@ function renderStages(){
 function update(){
   fitType();
   if(S.mode==='quick')S.q=estimate();
-  const {out,lo,hi,org}=calc();
+  const {out,lo,hi}=calc();
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
   $('sum').textContent=txt;$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
   const Az=houseGeom(S).A; // razem z garażem, bo garaż jest w cenie
   $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² zabudowy`:'';
   const mx=Math.max(1,...out.map(o=>o.b));
-  $('bars').innerHTML=out.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('')
-    +(org.b?`<div class="bar"><div class="t"><span>${ORG_N}</span><b style="white-space:nowrap">${fmt(Math.round(org.a/1000))}–${fmt(Math.round(org.b/1000))} tys.</b></div><div class="tr"><i style="width:${org.b/mx*100}%"></i></div></div>`:'');
+  $('bars').innerHTML=out.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.e.wspolny?'':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('');
   const on=id=>S.st[id].on;
   // model 3D i suwaki w nagłówku
   const set=(el,v)=>{if(document.activeElement!==el)el.value=v};
@@ -919,21 +961,32 @@ function update(){
   if(S.mode==='det')for(const e of STAWKI.etapy){const s=S.st[e.id];for(const p of e.pozycje){const c=document.querySelector(`[data-row="${p.id}"]`);if(!c)continue;
     const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
     c.textContent=q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}}
-  fillMsg(out,lo,hi,org);
+  fillMsg(out,lo,hi);
+  zalozenia();
   save();
 }
 
 let msgTouched=false;
-function summary(out,lo,hi,org){
+const proc=x=>(Math.round(x*1000)/10).toLocaleString('pl-PL')+'%';
+const opisVat=()=>powUzytkowa()>STAWKI.vatLimit?`VAT średnio ${proc(stawkaVat())} (8% do ${STAWKI.vatLimit} m², 23% powyżej)`:'VAT 8%';
+// Widoczne założenia wyceny
+function zalozenia(){
+  const pu=powUzytkowa(),duzy=pu>STAWKI.vatLimit;
+  $('stan').textContent=`Z podatkiem: ${opisVat()}. Stawki z ${STAWKI.data}.`;
+  if(document.activeElement!==$('pu'))$('pu').value=pu;
+  $('puSkad').textContent=S.pu?'wpisana ręcznie':'szacunek z powierzchni zabudowy, z garażem';
+  $('zVat').textContent=duzy?`Dom ma ponad ${STAWKI.vatLimit} m² powierzchni użytkowej, więc 8% VAT obejmuje ${proc(STAWKI.vatLimit/pu)} ceny, a reszta ma 23%. Średnio wychodzi ${proc(stawkaVat())}.`
+    :`Dom do ${STAWKI.vatLimit} m² powierzchni użytkowej ma 8% VAT. W większym domu nadwyżka ma 23%, liczone proporcjonalnie do powierzchni.`;
+}
+function summary(out,lo,hi){
   const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ],T=TYPY[S.ksztalt];
   const L=[`Typ: ${T.nazwa}${S.garaz?', z garażem dwustanowiskowym':''}.`,`Dom ${typ}, ok. ${S.A} m² zabudowy${T.dach==='flat'?'':', kąt dachu '+S.kat+'°'}.`];
-  for(const o of out)if(o.s.on)L.push(`${o.e.nazwa} (${o.s.mat?'z materiałem':'tylko robocizna'}): ${zl(o.a)} – ${zl(o.b)}`);
+  for(const o of out)if(o.s.on)if(o.b)L.push(`${o.e.nazwa}${o.e.wspolny?'':o.s.mat?' (z materiałem)':' (tylko robocizna)'}: ${zl(o.a)} – ${zl(o.b)}`);
   L.push(`Ściany: ${STAWKI.warianty.sciany.opcje[S.v.sciany].nazwa}; strop: ${STAWKI.warianty.strop.opcje[S.v.strop].nazwa}; pokrycie: ${STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].nazwa}.`);
-  if(org&&org.b)L.push(`${ORG_N}: ${zl(org.a)} – ${zl(org.b)}`);
-  L.push(`Razem orientacyjnie: ${zl(lo)} – ${zl(hi)} brutto.`);
+  L.push(`Razem orientacyjnie: ${zl(lo)} – ${zl(hi)} brutto, ${opisVat()}. Stawki z dnia: ${STAWKI.data}.`);
   return L.join('\n');
 }
-function fillMsg(out,lo,hi,org){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi,org)}
+function fillMsg(out,lo,hi){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi)}
 $('fMsg').addEventListener('input',()=>{msgTouched=true});
 
 function setMode(m){S.mode=m;$('mQuick').setAttribute('aria-pressed',m==='quick');$('mDet').setAttribute('aria-pressed',m==='det');
@@ -943,33 +996,36 @@ $('mQuick').onclick=()=>setMode('quick');
 $('mDet').onclick=()=>setMode('det');
 
 // Typ domu: pilnuje, żeby kondygnacje, kąt i pokrycie pasowały do bryły
+// parterowy zwykle nie ma stropu, dom z piętrem lub poddaszem musi go mieć; okna dachowe doświetlają poddasze
+function kondygnacje(z,na){if(z===na)return;const v=S.v,Q=S.qk;
+  if(na==='parter')v.strop='brak';else if(z==='parter'&&v.strop==='brak')v.strop=STAWKI.warianty.strop.domyslnie;
+  if(na==='poddasze'){if(!+Q.okna)Q.okna=DEF.qk.okna}else if(z==='poddasze')Q.okna=0}
 function fitType(){const T=TYPY[S.ksztalt]||TYPY.klasyczny;
-  if(!T.kond.includes(S.typ))S.typ='pietro';
+  if(!T.kond.includes(S.typ)){kondygnacje(S.typ,'pietro');S.typ='pietro'}
   S.kat=Math.max(T.kat[0],Math.min(T.kat[1],+S.kat||T.kat[2]));
   if(!T.pokr.includes(S.v.pokrycie))S.v.pokrycie=T.pokr[0];}
-function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.ksztalt=k;S.kat=T.kat[2];
+function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.ksztalt=k;S.kat=T.kat[2];S.pu=0;fitType();
   if(!T.pokr.includes(S.v.pokrycie)||k==='stodola'||k==='jednospadowy')S.v.pokrycie=T.pokr[0];
   if(S.mode==='det')S.q=estimate();renderStages();update()}
 $('typy').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setTyp(b.dataset.k)});
 $('hGar').addEventListener('change',e=>setHouse({garaz:e.target.checked}));
 // Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
-function setHouse(p){Object.assign(S,p);if(S.mode==='det'){S.q=estimate();renderStages()}update()}
+function setHouse(p){Object.assign(S,p);if('A' in p||'typ' in p||'garaz' in p)S.pu=0;if(S.mode==='det'){S.q=estimate();renderStages()}update()}
 $('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
 $('hA').addEventListener('change',e=>{const A=Math.max(30,Math.min(600,Math.round(+e.target.value)||DEF.A));e.target.value=A;setHouse({A})});
 $('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
+$('pu').addEventListener('input',e=>{S.pu=Math.max(0,Math.min(2000,Math.round(+e.target.value)||0));update()});
 $('hK').addEventListener('change',e=>setHouse({kat:Math.round(+e.target.value)||TYPY[S.ksztalt].kat[2]}));
 $('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
-$('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(!b)return;const p=b.dataset.typ==='parter',v=S.v;
-  // parterowy zwykle nie ma stropu, dom z piętrem lub poddaszem musi go mieć
-  if(p&&S.typ!=='parter')v.strop='brak';else if(!p&&S.typ==='parter'&&v.strop==='brak')v.strop=STAWKI.warianty.strop.domyslnie;
+$('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(!b)return;kondygnacje(S.typ,b.dataset.typ);
   setHouse({typ:b.dataset.typ});if(S.mode==='quick')renderStages()});
 $('swElew').innerHTML=Object.entries(ELEW_N).map(([k,n])=>`<button type="button" data-e="${k}" aria-label="${n}" title="${n}" style="background:${k==='surowy'?'repeating-linear-gradient(0deg,#ebe6dc 0 8px,#9a958c 8px 10px)':ELEW_C[k]}"></button>`).join('');
 $('swElew').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){S.elew=b.dataset.e;update()}});
 
 const st=$('stages');
-st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';renderStages();update()});
+st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';if(S.mode==='det')Object.assign(S.q,organizacja(houseGeom(S)));renderStages();update()});
 st.addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.on){S.st[t.dataset.on].on=t.checked;renderStages();update();return}
+  if(t.dataset.on){S.st[t.dataset.on].on=t.checked;if(S.mode==='det')Object.assign(S.q,organizacja(houseGeom(S)));renderStages();update();return}
   if(t.dataset.v){S.v[t.dataset.v]=t.value;
     if(t.dataset.v==='strop'&&S.mode==='det'){const q=estimate();S.q.strop=q.strop;S.q.schody=q.schody}
     renderStages();update();return}
@@ -1297,7 +1353,7 @@ function etap(m,typ){
         :'if(vWP.y+.12*sin(vWP.x*1.7+vWP.z*1.3)+.05*sin(vWP.x*5.+vWP.z*4.)>uTy)discard;'));
   };m.customProgramCacheKey=()=>'etap-'+typ;return m}
 M.blok=etap(std(0xffffff,{roughness:.92}),'cegla');M.krokiew=etap(std(0xc79a64,{roughness:.85}),'krokiew');
-M.fascR=etap(M.fascia.clone(),'dach');etap(M.roof,'dach');etap(M.soffit,'dach');etap(M.wall,'tynk');
+M.papa=withT(std(0xffffff,{roughness:.9}),TX.papa('#45484c'),1.5);M.fascR=etap(M.fascia.clone(),'dach');etap(M.roof,'dach');etap(M.soffit,'dach');etap(M.wall,'tynk');
 const cien=typ=>etap(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),typ),CIEN={cegla:cien('cegla'),krokiew:cien('krokiew'),dach:cien('dach'),tynk:cien('tynk')};
 const ghost=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,depthWrite:false});
 
@@ -1492,7 +1548,7 @@ function buildRoof(u,g,allBlocks,winBudget){
           rod(g,M.gutter,new V3(x2,gy-.25,z2),new V3(x2,-u.H-FT+.05,z2),.05,8)}}}
   }
   // dach płaski: membrana za attyką
-  if(u.blocks[0].dach==='flat'){flatPoly(offsetPoly(u.foot,-WT+.01),.25,M.roof,g);}
+  if(u.blocks[0].dach==='flat'){flatPoly(offsetPoly(u.foot,-WT+.01),.25,M.papa,g);}
 }
 
 // --- otwory w ścianach ---
