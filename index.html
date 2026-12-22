@@ -356,12 +356,32 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
 .contact [aria-invalid=true]{border-color:#ff9b8a}
 .copy{display:block;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;border:1px solid #6d7075;background:transparent;color:#efece6;font:600 14.5px Manrope,sans-serif;cursor:pointer}
 
+@media(max-width:600px){.ilo .stack tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding-block:12px}.ilo .stack td{padding:0}.ilo .stack td::before{content:none}
+.ilo .stack td:nth-child(1){grid-column:1/-1;font-weight:600}.ilo .stack td:nth-child(2){grid-row:2/span 2}.ilo .stack td:nth-child(3),.ilo .stack td:nth-child(4){text-align:right}.ilo .stack td:nth-child(3){color:var(--mut);font-size:13px}.ilo .stack td:nth-child(3)::after{content:" za jm."}.ilo td input{max-width:110px}}
+@media(max-width:420px){.head .seg{display:flex}.head .seg button{flex:1 1 auto;padding:0 10px;font-size:14px;white-space:nowrap}}
+
 /* wideo i galeria */
 .bgv{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bgv video,.bgv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 header .bgv .bgm{position:absolute;inset:0;opacity:.6}
 header .bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181aeb 0%,#17181ab3 40%,#17181a80 70%,#17181acc 100%),linear-gradient(#17181a00 55%,#17181a 100%)}
 header.band>.wrap{position:relative;z-index:1}
+/* ruchome tło sekcji: komputer = krótki film, telefon = zdjęcie z powolnym najazdem */
+.has{position:relative}.has>.wrap{position:relative;z-index:1}
+.amb{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
+.amb>div{position:sticky;top:0;height:100vh;height:100lvh;max-height:100%;overflow:hidden}
+.amb img,.amb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.amb>div::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--ov) var(--ovp),transparent)}
+.amb{--ov:var(--bg);--ovp:82%}.dk>.amb{--ov:#17181a;--ovp:72%}#uslugi>.amb{--ov:var(--panel)}
+.amb img,.amb video{filter:brightness(.72)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .band:not(.dk)>.amb :is(img,video){filter:none}}
+:root[data-theme=light] .band:not(.dk)>.amb :is(img,video){filter:none}
+.has:not(.dk){--mut:light-dark(#4b4c4e,#b4b6b9)}.has.dk .mut,.has.dk .eb,.has .proc p{color:#bcbec1}
+@media(max-width:760px){.amb img{animation:amb 28s ease-in-out infinite alternate}}
+@keyframes amb{from{transform:scale(1.02)}to{transform:scale(1.22) translate(-3%,2%)}}
+.spin{display:flex;align-items:center;gap:14px;font-size:13.5px;font-weight:600;color:#bdbbb6}.spin[hidden]{display:none}
+.spin.off3d{display:none}
+.spin input{flex:1;max-width:260px}.spin b{color:#fff;min-width:6.5em}
 .reels{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:8px}
 .reel{position:relative;margin:0;overflow:hidden;border-radius:var(--r);background:#0d0e10;aspect-ratio:16/9}
 .reel:first-child{grid-row:span 2;aspect-ratio:auto;min-height:100%}
@@ -479,6 +499,7 @@ header.band>.wrap{position:relative;z-index:1}
    </g>
   </svg>
   </div>
+  <label class="spin" id="spin" hidden><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut"></b></label>
   <div class="cfg">
    <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button><button type="button" data-k="plaski" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M8 10H56V13H8Z"/><path d="M8 10H56V36H8ZM8 22H40M40 22V36M14 36V26H34V36"/></svg>Płaski</button></div></div>
    <label class="f"><span>Powierzchnia zabudowy <b id="aOut"></b></span><input type="range" id="rA" min="50" max="300" step="5"></label>
@@ -495,12 +516,12 @@ header.band>.wrap{position:relative;z-index:1}
 <div class="mq" aria-hidden="true"><div><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span></div></div>
 
 <main id="tresc" tabindex="-1" style="outline:0">
-<section class="band" id="kalkulator"><div class="wrap">
+<section class="band has" id="kalkulator"><div class="amb" aria-hidden="true"><div><img src="tlo-kalkulator.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kalkulator.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="head">
   <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
   <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
-   <button id="mQuick" aria-pressed="true">Szybko, z grubsza</button>
-   <button id="mDet" aria-pressed="false">Szczegółowo, z projektu</button>
+   <button id="mQuick" aria-pressed="true">Szybka wycena</button>
+   <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
   </div>
  </div>
  <div class="calc">
@@ -535,7 +556,7 @@ header.band>.wrap{position:relative;z-index:1}
  </div>
 </div></section>
 
-<section class="band" id="uslugi" style="background:var(--panel)"><div class="wrap">
+<section class="band has" id="uslugi" style="background:var(--panel)"><div class="amb" aria-hidden="true"><div><img src="tlo-uslugi.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-uslugi.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="shead">
   <div><p class="eb rv"><b>02</b> Usługi</p><h2 data-split>Budujemy domy od fundamentów <em>po stan deweloperski</em></h2></div>
   <p class="mut rv" style="--i:2">Możesz zlecić nam cały dom albo tylko wybrany etap. Pracujemy na naszym materiale lub na Twoim, wtedy płacisz tylko za robociznę.</p>
@@ -560,7 +581,7 @@ header.band>.wrap{position:relative;z-index:1}
 
 <section class="band" id="realizacje"><div class="wrap">
  <div class="shead">
-  <div><p class="eb rv"><b>03</b> Realizacje</p><h2 data-split>Prosto z naszych <em>budów</em></h2></div>
+  <div><p class="eb rv"><b>03</b> Realizacje</p><h2 data-split>Prosto z naszych <em>realizacji</em></h2></div>
   <p class="mut rv" style="--i:2">Wszystko nagrywaliśmy sami, na naszych budowach w Beskidach: od wykopu i betonu z pompy, przez mury i więźbę, po dach, kostkę i ogród.</p>
  </div>
  <div class="reels rv">
@@ -598,7 +619,7 @@ header.band>.wrap{position:relative;z-index:1}
 </div></section>
 <dialog class="lb" id="lb" aria-label="Zdjęcie z realizacji"><div><img alt=""></div><button type="button" class="cl" aria-label="Zamknij">×</button><button type="button" class="pv" aria-label="Poprzednie">‹</button><button type="button" class="nx" aria-label="Następne">›</button></dialog>
 
-<section class="band dk" id="proces"><div class="wrap">
+<section class="band dk has" id="proces"><div class="amb" aria-hidden="true"><div><img src="tlo-proces.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-proces.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="shead">
   <div><p class="eb rv"><b>04</b> Jak pracujemy</p><h2 data-split>Od telefonu <em>do odbioru</em></h2></div>
   <p class="mut rv" style="--i:2">Najpierw rozmowa i wycena, potem umowa z terminami. W trakcie budowy wiesz, co się dzieje i kto za to odpowiada.</p>
@@ -611,7 +632,7 @@ header.band>.wrap{position:relative;z-index:1}
  </ol>
 </div></section>
 
-<section class="band" id="o-nas"><div class="wrap about">
+<section class="band has" id="o-nas"><div class="amb" aria-hidden="true"><div><img src="tlo-o-nas.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-o-nas.mp4" tabindex="-1"></video></div></div><div class="wrap about">
  <div>
   <p class="eb rv"><b>05</b> O nas</p>
   <h2 data-split>Lokalna ekipa <em>z Jeleśni</em></h2>
@@ -641,7 +662,7 @@ header.band>.wrap{position:relative;z-index:1}
  </ul>
 </div></section>
 
-<section class="band dk" id="kontakt"><div class="wrap contact">
+<section class="band dk has" id="kontakt"><div class="amb" aria-hidden="true"><div><img src="tlo-kontakt.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kontakt.mp4" tabindex="-1"></video></div></div><div class="wrap contact">
  <div>
   <p class="eb rv"><b>06</b> Kontakt</p>
   <h2 data-split>Porozmawiajmy o <em>Twojej budowie</em></h2>
@@ -909,7 +930,7 @@ function renderStages(){
     const quick=det?'':QUICK[e.id].map(f=>f.t==='yn'?yn(f.k,S.qk[f.k],f.l)
       :f.t==='num'?`<label class="f"><span>${f.l}</span><div class="unit"><input type="number" min="0" max="30" inputmode="numeric" data-qk="${f.k}" value="${S.qk[f.k]}"><em>${f.u}</em></div></label>`
       :`<label class="f"><span>${f.l}</span><select data-qk="${f.k}">${Object.entries(f.o).map(([ok,ol])=>`<option value="${ok}" ${S.qk[f.k]===ok?'selected':''}>${ol}</option>`).join('')}</select></label>`).join('');
-    const rows=det?`<div style="overflow-x:auto;margin-top:16px"><table class="stack"><thead><tr><th>Pozycja</th><th>Ilość</th><th>Stawka za jm.</th><th style="text-align:right">Kwota netto</th></tr></thead><tbody>${
+    const rows=det?`<div class="ilo" style="overflow-x:auto;margin-top:16px"><table class="stack"><thead><tr><th>Pozycja</th><th>Ilość</th><th>Stawka za jm.</th><th style="text-align:right">Kwota netto</th></tr></thead><tbody>${
       e.pozycje.map(p=>{const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
         return `<tr><td>${p.nazwa}${p.wariant?`<div class="small mut">${STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]].nazwa}</div>`:''}</td>
         <td><div class="unit"><input type="number" min="0" step="any" inputmode="decimal" data-q="${p.id}" value="${q||''}" placeholder="0" aria-label="${p.nazwa}, ilość w ${p.jm}"><em>${p.jm}</em></div></td>
@@ -1148,10 +1169,17 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(32,4/3,.5,2500);
 cam.position.set(21,6.2,25);
 const ctl=new OrbitControls(cam,R.domElement);
-Object.assign(ctl,{enableDamping:true,enablePan:false,enableZoom:false,minPolarAngle:.45,maxPolarAngle:1.47,autoRotate:!still,autoRotateSpeed:mob?.45:.6});
+Object.assign(ctl,{enableDamping:true,enablePan:false,enableZoom:false,minPolarAngle:.45,maxPolarAngle:1.47,autoRotate:false});
 let resumeT=0;
+// Prędkość obrotu z suwaka: 0 = stoi, 100 = pełny obrót w ok. minutę. Domyślnie bardzo wolno (ok. 4 minuty).
+const rSpin=document.getElementById('rSpin');let spin=still?0:20;
+try{const v=localStorage.getItem('obrot3d');if(v!==null&&v>=0&&v<=100)spin=+v}catch(e){}
+function setSpin(v){spin=v;rSpin.value=v;ctl.autoRotateSpeed=v/80;ctl.autoRotate=v>0;
+  const t=v?v<=30?'wolno':v<=65?'średnio':'szybko':'zatrzymany';document.getElementById('spinOut').textContent=t;rSpin.setAttribute('aria-valuetext',t)}
+setSpin(spin);document.getElementById('spin').hidden=false;
+rSpin.addEventListener('input',()=>{clearTimeout(resumeT);setSpin(+rSpin.value);spinEnd=now()+25;try{localStorage.setItem('obrot3d',spin)}catch(e){}wake()});
 ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(resumeT);hint.hidden=true});
-ctl.addEventListener('end',()=>{if(!still)resumeT=setTimeout(()=>{ctl.autoRotate=true;spinEnd=now()+25;wake()},7000)});
+ctl.addEventListener('end',()=>{if(spin)resumeT=setTimeout(()=>{ctl.autoRotate=spin>0;spinEnd=now()+25;wake()},7000)});
 
 // Na telefonie przeciąganie palcem przewija stronę, dopóki ktoś nie włączy obracania
 const hint=document.getElementById('hint'),tBtn=document.getElementById('touchRot');
@@ -1508,7 +1536,8 @@ function openingsFor(u,e,toLocal){
     if(front&&L>5){const w=Math.min(4.9,L-1.2),s0=(L-w)/2;O.push({s0,s1:s0+w,y0:.03,y1:2.3,kind:'gdoor'})}
     else if(!back&&L>3){const s0=L/2-.45;if(free(s0,s0+.9,1.3,2.2))O.push({s0,s1:s0+.9,y0:1.3,y1:2.2,kind:'win'})}
     return O}
-  const n=L<2.2?0:Math.max(1,Math.floor(L/3.3)),slot=i=>(i+.5)*L/n;
+  // front i ogród: okno co ok. 4,4 m, ściany boczne: zwykle jedno okno na kondygnację
+  const n=L<2.2?0:Math.max(1,Math.round(L/(front||back?4.4:7))),slot=i=>(i+.5)*L/n;
   for(let f=0;f<fl;f++){const y=f*FLOOR;
     for(let i=0;i<n;i++){const c=slot(i);let [w,h,sill]=front?st.win:back?st.back:st.side,kind='win';
       if(f>0&&MOD)[w,h,sill]=back?st.up:[w,Math.min(h,2.1),.3];
@@ -1524,8 +1553,7 @@ function openingsFor(u,e,toLocal){
     for(let k=0;k<=8;k++){const s=s1-(s1-s0)*k/8;pts.push([s,Math.min(top(s)-m,u.H+room*.78)])}
     if(G.typ!=='poddasze')O.length=0;O.push({poly:pts,kind:'glass',mull:5})}
   else if(room>2.1&&!(u.blocks[0].dach==='flat')){
-    const h=Math.min(1.2,room-1.2),y0=u.H+.55;if(h>.6){const w=room>3.4?1.2:.9;if(free(c-w/2,c+w/2,y0,y0+h))O.push({s0:c-w/2,s1:c+w/2,y0,y1:y0+h,kind:'win'});
-      if(room>3.6&&G.K!=='jednospadowy'){for(const s of[c-2.2,c+2.2])if(free(s-.45,s+.45,y0,y0+h*.85))O.push({s0:s-.45,s1:s+.45,y0,y1:y0+h*.85,kind:'win'})}}}
+    const h=Math.min(1.2,room-1.2),y0=u.H+.55;if(h>.6){const w=room>3.4?1.2:.9;if(free(c-w/2,c+w/2,y0,y0+h))O.push({s0:c-w/2,s1:c+w/2,y0,y1:y0+h,kind:'win'});}}
   return O}
 
 function frameRing(g,pts,mat,fw,z,fd){const n=pts.length;let cx=0,cy=0;pts.forEach(p=>{cx+=p[0]/n;cy+=p[1]/n});
@@ -1731,7 +1759,7 @@ function loop(){
     if(Math.abs(len-g.dist)>.02){off.setLength(len+(g.dist-len)*k);cam.position.copy(ctl.target).add(off);busy=true}
   }
   if(mob&&ctl.autoRotate&&t>spinEnd)ctl.autoRotate=false;
-  if(ctl.update())busy=true;
+  if(ctl.update(dt))busy=true;   // dt: ta sama prędkość na ekranach 60 i 144 Hz
   render();
   if(busy||ctl.autoRotate)wake();
 }
@@ -1772,7 +1800,7 @@ function sync(st){if(!st)return;const t=st.ksztalt in K?st.ksztalt:'klasyczny';
   else if(!!st.garaz!==gar){gar=!!st.garaz;show(pick(st))}
   else if(st.elew!==elew&&!gar){const e=K[typ].findIndex(k=>k[2]===st.elew);if(e>=0)show(e)}
   elew=st.elew}
-function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
+function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;$('spin').classList.toggle('off3d',v);t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
 t3.onclick=()=>mode(false);tv.onclick=()=>mode(true);
 addEventListener('dom:zmiana',e=>sync(e.detail));sync(window.domStan);
 })();
