@@ -506,6 +506,7 @@ header.band>.wrap{position:relative;z-index:1}
      <li>Grubość ścian zależy od wybranego pustaka, kondygnacja ma 2,8 m wysokości. Ilości liczymy z powierzchni, typu domu i kąta dachu, a w szczegółowej wycenie możesz je poprawić.</li>
      <li>Działka jest równa, grunt nośny i suchy, a dom nie ma piwnicy. Skarpa, skała lub wysoka woda podnoszą koszt fundamentów i robót ziemnych.</li>
      <li>Drenaż doliczamy tylko po zaznaczeniu go w fundamentach, bo nie każda działka go wymaga.</li>
+     <li>Ściany działowe doliczamy po zaznaczeniu ich w etapie Mury i stropy, bo stan surowy zwykle ich nie wymaga.</li>
      <li>Okna, drzwi, brama i elewacja wchodzą do ceny dopiero po zaznaczeniu tych etapów. Liczbę okien bierzemy z modelu, a w projekcie może być inna.</li>
      <li>Cena nie obejmuje instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu.</li>
     </ul></details>
@@ -853,7 +854,7 @@ const QUICK={
 const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:0,
   st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true},org:{on:true,mat:false},okna:{on:false,mat:true},elew:{on:false,mat:true}},
   v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna',okna:'pcvkolor',taras:'balkon',drzwi:'stal',brama:'antracyt',elewacja:'tynk',dodatek:'brak'},
-  qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:false,kominy:1,schody:true,dzialowe:true,desk:true,okna:4,podb:true,rynny:true,obr:true,koparka:true,transp:true,ruszt:true,zaplecze:true,okR:'std'},
+  qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:false,kominy:1,schody:true,dzialowe:false,desk:true,okna:4,podb:true,rynny:true,obr:true,koparka:true,transp:true,ruszt:true,zaplecze:true,okR:'std'},
   q:{}};
 // ---- Link do wyceny: ustawienia kalkulatora zapisane w adresie (?w=1&...). Wczytujemy tylko wartości, które znamy
 const ETAPY=['fund','mury','dach','org','okna','elew'],PYT=ETAPY.flatMap(e=>QUICK[e]),KSZTALTY={klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1};
