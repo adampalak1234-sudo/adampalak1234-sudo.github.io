@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="DOMHART"><meta property="og:image" content="https://adampalak1234-sudo.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pl_PL">
 <meta name="theme-color" content="#17181a">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu, rysunek techniczny domu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle. Przy modelu 3D można przełączyć na realistyczne wizualizacje każdego typu domu (dzień, zachód słońca, warianty elewacji, z garażem).">
+<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle. Przy modelu 3D można przełączyć na realistyczne wizualizacje każdego typu domu (dzień, zachód słońca, warianty elewacji, z garażem).">
 <link rel="canonical" href="https://adampalak1234-sudo.github.io/"><meta property="og:url" content="https://adampalak1234-sudo.github.io/"><meta property="og:image:alt" content="DOMHART, usługi budowlane od A do Z">
 <link rel="preload" as="font" type="font/woff2" href="manrope.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="manrope-pl.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -262,15 +262,10 @@ aside{position:sticky;top:84px}
  .proc li::before{left:-35px;top:4px}
 }
 
-/* o nas + rysunek techniczny */
+/* o nas */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
 .about p{margin:18px 0 0;max-width:34em}
 .about p.big{font-size:clamp(20px,1.8vw,24px);line-height:1.45;color:var(--ink);letter-spacing:-.01em}
-.bp{margin-top:36px;color:var(--mut)}
-.bp svg{width:100%;height:auto;display:block}
-.bp path,.bp line,.bp rect,.bp polyline{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.bp .a{stroke:var(--accInk)}
-.bp text{fill:currentColor;font:500 11px Manrope;letter-spacing:.08em;stroke:none}
 .facts{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .facts li:last-child{border-bottom:0;padding-bottom:0}
 .facts li{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
@@ -317,15 +312,10 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
 .js [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .js [data-split] .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*55ms + 80ms)}
 .js [data-split].in .w>span{transform:none}
-.js .bp .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease);transition-delay:calc(var(--i,0)*120ms)}
-.js .bp.in .dr{stroke-dashoffset:0}
-.js .bp text{opacity:0;transition:opacity 1s 1.6s}
-.js .bp.in text{opacity:1}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
  .js .rv,.js [data-split] .w>span{opacity:1!important;transform:none!important}
- .js .bp .dr{stroke-dashoffset:0}.js .bp text{opacity:1}
 }
 
 @media(max-width:960px){.about{grid-template-columns:minmax(0,1fr)}}
@@ -638,21 +628,6 @@ header.band>.wrap{position:relative;z-index:1}
   <h2 data-split>Lokalna ekipa <em>z Jeleśni</em></h2>
   <p class="big rv">Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
   <p class="mut rv">Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
-  <div class="bp" id="bp" aria-hidden="true"><svg viewBox="0 0 520 250">
-   <line class="dr" pathLength="1" x1="10" y1="214" x2="510" y2="214" style="--i:0"/>
-   <rect class="dr" pathLength="1" x="90" y="200" width="340" height="14" style="--i:1"/>
-   <rect class="dr" pathLength="1" x="100" y="110" width="320" height="90" style="--i:2"/>
-   <polyline class="dr a" pathLength="1" points="80,112 260,22 440,112" style="--i:3"/>
-   <rect class="dr" pathLength="1" x="130" y="140" width="44" height="40" style="--i:4"/>
-   <rect class="dr" pathLength="1" x="238" y="136" width="40" height="64" style="--i:5"/>
-   <rect class="dr" pathLength="1" x="340" y="140" width="44" height="40" style="--i:6"/>
-   <rect class="dr" pathLength="1" x="330" y="36" width="20" height="44" style="--i:4"/>
-   <path class="dr" pathLength="1" d="M100 232H420M100 226v12M420 226v12" style="--i:7"/>
-   <path class="dr" pathLength="1" d="M462 110V214M456 110h12M456 214h12" style="--i:8"/>
-   <text x="260" y="248" text-anchor="middle">12,00 m</text>
-   <text x="476" y="166">3,00</text>
-   <text x="268" y="74" text-anchor="middle" class="t">40°</text>
-  </svg></div>
  </div>
  <ul class="facts">
   <li class="rv"><i>i.</i><b>Jeden wykonawca</b><span>Od fundamentów po stan deweloperski, bez szukania kolejnych ekip.</span></li>
@@ -1100,7 +1075,7 @@ if(motion)for(const h of document.querySelectorAll('[data-split]')){
 const count=el=>{const to=+el.dataset.count;if(!motion||to<2){el.textContent=to;return}
   const t0=performance.now(),d=1200;const f=t=>{const x=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
 // wejścia
-const els=document.querySelectorAll('.rv,[data-split],.bp');
+const els=document.querySelectorAll('.rv,[data-split]');
 if(!motion||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-count]').forEach(count)}
 else{
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.12});
