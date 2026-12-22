@@ -1377,12 +1377,14 @@ const {EffectComposer,RenderPass,GTAOPass,UnrealBloomPass,ShaderPass,OutputPass}
 const box3d=document.getElementById('stage3d'),host=document.getElementById('v3d');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({antialias:mob,powerPreference:mob?'low-power':'high-performance'})}catch(e){brak3d(e)}
-R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:2));
+R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 R.shadowMap.enabled=true;R.shadowMap.type=mob?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.AgXToneMapping;R.toneMappingExposure=1;
 host.appendChild(R.domElement);
 host.hidden=false;box3d.classList.add('on3d');
 
+// Odblask słońca w szybie potrafi przekroczyć zakres bufora, a blask rozlewa wtedy czerń na cały obraz. Przycinamy każdy piksel.
+THREE.ShaderChunk.opaque_fragment='if(any(isnan(outgoingLight)))outgoingLight=vec3(0.);outgoingLight=clamp(outgoingLight,0.,24.);\n'+THREE.ShaderChunk.opaque_fragment;
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(32,4/3,.5,2500);
 cam.position.set(21,6.2,25);
@@ -1459,13 +1461,13 @@ function pierscien(par,r,n,y0,wys,dol,gora){const p=[],c=[],ix=[],A=new THREE.Co
   for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,x=Math.cos(a)*r,z=Math.sin(a)*r,h=wys(Math.cos(a),Math.sin(a),i%n);p.push(x,y0,z,x,h,z);c.push(A.r,A.g,A.b,B.r,B.g,B.b);if(i<n){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);
   const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,fog:false}));m.userData.noAO=true;par.add(m);return m}
-{ // otoczenie do odbić w szybach i miękkiego światła z nieba
+const srodowisko=()=>{ // otoczenie do odbić w szybach i miękkiego światła z nieba
   const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene(),s2=new Sky();s2.material=sky.material;s2.scale.setScalar(50);es.add(s2);
   const gr=new THREE.Mesh(new THREE.CircleGeometry(40,24),new THREE.MeshBasicMaterial({color:0x8d9a78}));gr.rotation.x=-Math.PI/2;gr.position.y=-3;es.add(gr);
   pierscien(es,22,90,-3.2,(x,z)=>1.2+3*fbm(x*2+4,z*2,3),0x8fa0a6,0x74898f);
   pierscien(es,18,220,-3.2,(x,z,i)=>-1.2+2*fbm(x*4+9,z*4,3)+(i%2?.55*hash(i,3):0),0x2c3a28,0x25362a);
   scene.environment=pm.fromScene(es,.012,.1,200).texture;scene.environmentIntensity=.42;pm.dispose();
-}
+};srodowisko();
 // ---------- Tekstury rysowane w kodzie (bez plików do pobrania) ----------
 const TS=mob?256:512,TC={};
 function mkT(key,meters,draw){
@@ -2142,6 +2144,9 @@ if(!mob){
   aoPass.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:4,rings:2,samples:12});
   const ov0=aoPass.overrideVisibility.bind(aoPass);aoPass.overrideVisibility=function(){ov0();scene.traverse(o=>{if(o.userData.noAO&&o.visible){this._visibilityCache.set(o,true);o.visible=false}})};
   composer.addPass(aoPass);
+  // bezpiecznik przed blaskiem: zepsuty piksel zastępujemy sąsiadem
+  composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'uniform sampler2D tDiffuse;varying vec2 vUv;bool zly(vec4 c){return any(isnan(c))||any(isinf(c));}void main(){vec4 c=texture2D(tDiffuse,vUv);if(zly(c)){c=texelFetch(tDiffuse,max(ivec2(gl_FragCoord.xy)-ivec2(2),ivec2(0)),0);if(zly(c))c=vec4(.5,.5,.5,1.);}gl_FragColor=clamp(c,0.,24.);}'}));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.12,.5,.92));
   composer.addPass(new OutputPass());
   composer.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -2151,9 +2156,15 @@ sky.userData.noAO=true;sky.renderOrder=60;   // niebo i łąka na końcu: karta 
 const render=()=>composer?composer.render():R.render(scene,cam);
 
 // Pętla: rysuje tylko, gdy widok jest na ekranie; na telefonie obrót sam staje po chwili (bateria)
-let fN=0,fS=0,oszcz=0;
+let fN=0,fS=0,oszcz=0,ciag=false;
+function taniej(){oszcz++;
+  if(oszcz===1)R.setPixelRatio(1);
+  else if(oszcz===2){trawa.count=trawa.count>>1;if(aoPass)aoPass.enabled=false}
+  else{composer=null;trawa.visible=false}
+  const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);if(composer){composer.setPixelRatio(R.getPixelRatio());composer.setSize(w,h)}}
 let gotowy=false,visible=true,raf=0,last=0,spinEnd=now()+25;
-function wake(){if(!raf&&visible&&!document.hidden){last=now();raf=requestAnimationFrame(loop)}}
+let zgub=false;
+function wake(){if(!raf&&!zgub&&visible&&!document.hidden){last=now();raf=requestAnimationFrame(loop)}}
 function loop(){
   raf=0;const t=now(),t0dt=t-last,dt=Math.min(.05,t0dt);last=t;
   let busy=false;
@@ -2181,8 +2192,9 @@ function loop(){
     const z={};for(const k in P){z[k]=P[k].p;P[k].p=k==='fund'?1:.5}etapy();
     if(composer)R.setRenderTarget(composer.readBuffer);R.compile(scene,cam);R.setRenderTarget(null);
     for(const k in P)P[k].p=z[k];etapy()}
-  // urządzenie nie nadąża: najpierw mniejsza rozdzielczość i rzadsza trawa, potem bez efektów dodatkowych
-  if(gotowy&&!still&&!bud&&ctl.autoRotate&&t0dt<.6){fN++;fS+=t0dt;if(fN>=40){if(fS/fN>.045&&oszcz<2){oszcz++;if(oszcz===1){R.setPixelRatio(1);if(composer)composer.setPixelRatio(1);trawa.count=trawa.count>>1}else{composer=null;trawa.visible=false}const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);if(composer)composer.setSize(w,h)}fN=fS=0}}
+  // urządzenie nie nadąża (też przy przeciąganiu i zoomie): schodzimy stopniami z rozdzielczości, trawy i efektów
+  if(gotowy&&!still&&!bud&&ciag&&t0dt<.6){fN++;fS+=t0dt;if(fN>=24){if(fS/fN>.038&&oszcz<3)taniej();fN=fS=0}}else if(!ciag)fN=fS=0;
+  ciag=busy||ctl.autoRotate;
   odslon();render();
   if(!gotowy&&cur&&G){gotowy=true;box3d.classList.add('ready')}
   if(busy||ctl.autoRotate)wake();
@@ -2190,6 +2202,10 @@ function loop(){
 ctl.addEventListener('change',wake);
 const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   if(composer){const pr=R.getPixelRatio();composer.setPixelRatio(pr);composer.setSize(w,h)}wake()});ro.observe(host);
+// karta graficzna zgubiła obraz (sterownik, inny program, uśpienie): odtwarzamy scenę, a jak się nie uda, pokazujemy wizualizację
+let zgubT=0;
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();zgub=true;cancelAnimationFrame(raf);raf=0;box3d.classList.remove('ready');clearTimeout(zgubT);zgubT=setTimeout(()=>{if(zgub)document.getElementById('tabViz').click()},6000)});
+cv.addEventListener('webglcontextrestored',()=>{zgub=false;clearTimeout(zgubT);if(oszcz<2)taniej();srodowisko();M.glass.envMap=scene.environment;M.glass.needsUpdate=true;cienie();dirty=true;box3d.classList.add('ready');wake()});
 let seen=false;const io=new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible&&!seen){seen=true;if(st)buildAll()}if(visible)wake()},{threshold:.2});io.observe(host);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 
