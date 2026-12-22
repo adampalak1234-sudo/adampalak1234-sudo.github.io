@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="DOMHART"><meta property="og:image" content="https://adampalak1234-sudo.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="pl_PL">
 <meta name="theme-color" content="#17181a">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. Na górze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle. Przy modelu 3D można przełączyć na realistyczne wizualizacje każdego typu domu (dzień, zachód słońca, warianty elewacji, z garażem).">
+<meta name="claude:search" content="Strona firmy budowlanej DOMHART (usługi budowlane od A do Z) z Żywca i okolic, z logo z domem i złotym dachem. z kalkulatorem orientacyjnej wyceny budowy domu w stanie surowym: fundamenty, mury i stropy, dach. Użytkownik wybiera tryb szybki lub szczegółowy, materiał lub samą robociznę i od razu widzi widełki kosztów, a potem wysyła zapytanie przez formularz. W kalkulatorze interaktywny model 3D domu na działce: fundamenty, mury i dach budują się po kolei, a powierzchnia, rodzaj domu, kąt dachu, pokrycie i elewacja zmieniają bryłę i cenę na żywo. Pod spodem usługi z dużymi numerami etapów, oś „jak pracujemy” wypełniająca się przy przewijaniu i formularz kontaktu. Grafit i jasny kamień, złoty akcent jak w logo, nagłówki wjeżdżające słowo po słowie. Ma też sekcję Realizacje z krótkimi filmami z budów (beton, dach, ogród) i galerią zdjęć z podglądem na pełnym ekranie, a w nagłówku film z drona w tle. Przy modelu 3D można przełączyć na realistyczne wizualizacje każdego typu domu (dzień, zachód słońca, warianty elewacji, z garażem).">
 <link rel="canonical" href="https://adampalak1234-sudo.github.io/"><meta property="og:url" content="https://adampalak1234-sudo.github.io/"><meta property="og:image:alt" content="DOMHART, usługi budowlane od A do Z">
 <link rel="preload" as="font" type="font/woff2" href="manrope.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="manrope-pl.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -36,7 +36,7 @@
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.04;margin:0;letter-spacing:-.025em;font-weight:600}
-h1{font-size:clamp(38px,5.4vw,72px);font-weight:500}
+h1{font-size:clamp(38px,6vw,84px);font-weight:500}
 h2{font-size:clamp(32px,4.4vw,60px);font-weight:500}
 h3{font-size:22px;letter-spacing:-.015em}
 em.s,h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
@@ -102,7 +102,8 @@ header.band::before{content:"";position:absolute;inset:0;pointer-events:none;bac
  linear-gradient(#ffffff08 1px,transparent 1px) 0 0/100% 88px,
  linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/88px 100%;
  -webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
-.hero{position:relative;display:grid;gap:clamp(28px,4vw,64px);align-items:center;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.hero{position:relative;max-width:1280px}.hero>div{max-width:860px}
+header.band{min-height:min(86vh,860px);display:flex;align-items:center}header.band>.wrap{width:100%}
 .hero p.lead{font-size:18px;max-width:32em;color:#c9c7c2;margin:24px 0 0}
 .where{display:flex;align-items:center;gap:14px;margin-bottom:26px;color:#a9abae;font:600 12.5px/1 Manrope;letter-spacing:.2em;text-transform:uppercase}
 .where::before{content:"";width:42px;height:1px;background:var(--accHi)}
@@ -118,12 +119,10 @@ header.band::before{content:"";position:absolute;inset:0;pointer-events:none;bac
 .live strong{font:500 clamp(30px,3.4vw,44px)/1 Manrope;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
 .stage3d{position:relative;aspect-ratio:4/3;container-type:inline-size;border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#4a5660 0%,#2e353b 55%,#1f2327 100%);box-shadow:0 40px 80px -40px #000c}
 #hs{height:100%}.stage3d.on3d #hs{display:none}
-@container(max-width:620px){.stage3d .dims{top:64px}}
-@container(max-width:350px){.stage3d .dims{font-size:11.5px;padding-inline:10px}}
 .v3d{width:100%;aspect-ratio:4/3;cursor:grab}
 .v3d:active{cursor:grabbing}
 .v3d canvas{display:block;width:100%!important;height:100%!important}
-.dims{position:absolute;left:12px;top:12px;margin:0;font:600 13.5px Manrope;color:#eceef0;background:#17181acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;pointer-events:none}
+.dims{margin:0;font-size:13.5px;font-weight:600;color:var(--mut)}
 .dims:empty,.hint:empty{display:none}
 .vbtn{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .vbtn button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff40;background:#17181ad9;color:#fff;font:600 14.5px Manrope;cursor:pointer;transition:border-color .3s,background .3s}
@@ -152,7 +151,6 @@ input[type=range]{accent-color:var(--accHi);min-height:36px;padding:0;border:0;b
 .typy svg path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .typy svg .r{fill:currentColor;opacity:.35}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-#garChip[aria-pressed=false]{text-decoration:none}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 input[type=range]:disabled{opacity:.4}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4e5156;background:transparent;color:#c4c2bd;font:600 14.5px Manrope;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
@@ -170,7 +168,7 @@ input[type=range]:disabled{opacity:.4}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);gap:28px;align-items:start}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .head p{max-width:34em}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
@@ -200,19 +198,34 @@ td input{max-width:120px}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
 .house-par{border-left:3px solid var(--acc)}
 
+/* model domu w kalkulatorze */
+#model{margin-bottom:14px;gap:8px}
+#model .stage3d{aspect-ratio:auto;height:clamp(230px,calc(100vh - 535px),370px);box-shadow:none}
+#model .v3d,#model .viz{aspect-ratio:auto;height:100%}
+.mtools{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap}.mtools[hidden]{display:none}
+.mtools .spin{color:var(--mut);flex:1 1 260px}.mtools .spin b{color:var(--ink)}.mtools .dims{flex:1 1 auto}
+#houseCard{color-scheme:dark;background:var(--dark)}
+#houseCard .cfg .f>span{align-items:center;font-weight:600}
+#houseCard .unit{gap:6px}#houseCard .unit input{width:84px;min-height:40px;text-align:right;color:#fff}
+#stages+.warn{color-scheme:dark}
+@media(max-width:960px){#model{display:contents}
+ #model .stage3d{position:sticky;top:64px;z-index:5;height:clamp(200px,36vh,360px);margin-bottom:10px;box-shadow:0 12px 24px -12px #000a}
+ .mtools{margin-bottom:14px}#model .vizNote{margin-bottom:14px}}
+@media(max-width:960px) and (max-height:560px){#model .stage3d{position:relative;top:0;height:80vh}}
+
 /* result */
 aside{position:sticky;top:84px}
-.res{background:var(--dark);color:#efece6;border-radius:var(--r);padding:28px;box-shadow:0 40px 70px -45px #000b}
-.res .big{font:500 clamp(36px,4vw,48px)/1 Manrope;letter-spacing:-.04em;color:#fff;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.res{background:var(--dark);color:#efece6;border-radius:var(--r);padding:20px 24px;box-shadow:0 40px 70px -45px #000b}
+.res .big{font:500 clamp(28px,2.7vw,38px)/1.05 Manrope;letter-spacing:-.04em;color:#fff;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .res .mut{color:#a9abae}
 .res .m2{color:#a9abae;font-size:15px}
-.bars{display:grid;gap:14px;margin:24px 0}
+.bars{display:grid;gap:10px;margin:14px 0}
 .bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
 .bar .tr{height:4px;background:#33363a;border-radius:2px;overflow:hidden;margin-top:8px}
 .bar .tr i{display:block;height:100%;background:var(--accHi);border-radius:2px;transition:width .6s var(--ease)}
 .bar .tag{font-size:12.5px;color:#a9abae}
 .warn{background:#24211e;border-left:2px solid var(--accHi);padding:12px 14px;border-radius:2px;font-size:13.5px;color:#d9d3ca}
-.res .cta{width:100%;margin-top:18px}
+.res .cta{width:100%;margin-top:4px}
 .mbar{display:none}
 
 /* usługi: lista etapów z dużymi numerami */
@@ -328,7 +341,7 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
  .mq{padding:16px 0}
 }
 @media(max-width:960px){
- .hero,.calc,.contact{grid-template-columns:minmax(0,1fr)}
+ .calc,.contact{grid-template-columns:minmax(0,1fr)}
  aside{position:static}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff14}
  .mbar strong{font:600 21px Manrope;letter-spacing:-.03em;white-space:nowrap}
@@ -348,6 +361,7 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
 
 @media(max-width:600px){.ilo .stack tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding-block:12px}.ilo .stack td{padding:0}.ilo .stack td::before{content:none}
 .ilo .stack td:nth-child(1){grid-column:1/-1;font-weight:600}.ilo .stack td:nth-child(2){grid-row:2/span 2}.ilo .stack td:nth-child(3),.ilo .stack td:nth-child(4){text-align:right}.ilo .stack td:nth-child(3){color:var(--mut);font-size:13px}.ilo .stack td:nth-child(3)::after{content:" za jm."}.ilo td input{max-width:110px}}
+@media(max-width:460px){#houseCard .seg{flex-wrap:nowrap}#houseCard .seg button{padding:0 6px;font-size:13.5px;white-space:nowrap}}
 @media(max-width:420px){.head .seg{display:flex}.head .seg button{flex:1 1 auto;padding:0 10px;font-size:14px;white-space:nowrap}}
 
 /* wideo i galeria */
@@ -370,7 +384,6 @@ header.band>.wrap{position:relative;z-index:1}
 @media(max-width:760px){.amb img{animation:amb 28s ease-in-out infinite alternate}}
 @keyframes amb{from{transform:scale(1.02)}to{transform:scale(1.22) translate(-3%,2%)}}
 .spin{display:flex;align-items:center;gap:14px;font-size:13.5px;font-weight:600;color:#bdbbb6}.spin[hidden]{display:none}
-.spin.off3d{display:none}
 .spin input{flex:1;max-width:260px}.spin b{color:#fff;min-width:6.5em}
 .reels{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:8px}
 .reel{position:relative;margin:0;overflow:hidden;border-radius:var(--r);background:#0d0e10;aspect-ratio:16/9}
@@ -404,13 +417,13 @@ header.band>.wrap{position:relative;z-index:1}
 .viz{margin:0;position:relative;aspect-ratio:4/3;background:#2a3036}
 .viz img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
 .viz img.ld{opacity:.35}
-.viz figcaption{position:absolute;left:12px;top:12px;max-width:calc(100% - 250px);margin:0;font:600 13.5px Manrope;color:#eceef0;background:#17181acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px}
+.viz figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .vizNav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
 .vizNav button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #ffffff40;background:#17181ad9;color:#fff;font:600 13px Manrope;cursor:pointer;transition:border-color .3s,background .3s}
 .vizNav button[aria-pressed=true]{border-color:var(--accHi);background:#17181a;box-shadow:inset 0 0 0 1px var(--accHi)}
-.vizNote{position:absolute;left:12px;top:50px;margin:0;max-width:min(330px,55%);font-size:12px;line-height:1.35;color:#e6e8ea;background:#17181ab3;padding:5px 10px;border-radius:10px}
+.vizNote{margin:0;font-size:13.5px;line-height:1.4;color:var(--mut)}
 .stage3d.vizOn .v3d,.stage3d.vizOn #hs,.stage3d.vizOn .dims,.stage3d.vizOn .hint,.stage3d.vizOn .vbtn{display:none!important}
-@media(max-width:600px){.vtab button{padding:0 10px;font-size:12.5px}.viz figcaption{display:none}.vizNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.vizNav button{flex:none}.vizNote{display:none}}
+@media(max-width:600px){.vtab button{padding:0 10px;font-size:12.5px}.vizNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.vizNav button{flex:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -428,7 +441,7 @@ header.band>.wrap{position:relative;z-index:1}
  <div>
   <span class="where rv fade">Budowa domów · Żywiec i okolice</span>
   <h1 data-split>Sprawdź, ile może kosztować stan surowy <em>Twojego domu</em></h1>
-  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model domu zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
+  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model 3D zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
   <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Policz koszt budowy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
   <ul class="stats rv" style="--i:5">
    <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na budowę domu jednorodzinnego</span></li>
@@ -436,12 +449,44 @@ header.band>.wrap{position:relative;z-index:1}
    <li><b><span data-count="1">1</span></b><span>osoba do kontaktu przez całą budowę</span></li>
   </ul>
  </div>
- <div class="house rv zoom" style="--i:2">
+</div></header>
+
+<div class="mq" aria-hidden="true"><div><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span></div></div>
+
+<main id="tresc" tabindex="-1" style="outline:0">
+<section class="band has" id="kalkulator"><div class="amb" aria-hidden="true"><div><img src="tlo-kalkulator.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kalkulator.mp4" tabindex="-1"></video></div></div><div class="wrap">
+ <div class="head">
+  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
+  <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
+   <button id="mQuick" aria-pressed="true">Szybka wycena</button>
+   <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
+  </div>
+ </div>
+ <div class="calc">
+  <div>
+   <div id="domSlot">
+   <div class="card house-par dk" id="houseCard">
+    <div class="ch"><h3>Twój dom</h3></div>
+    <div class="cfg">
+     <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button><button type="button" data-k="plaski" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M8 10H56V13H8Z"/><path d="M8 10H56V36H8ZM8 22H40M40 22V36M14 36V26H34V36"/></svg>Płaski</button></div></div>
+     <div class="f"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
+     <div class="f"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
+     <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
+     <div class="f wide"><span>Elewacja, tylko podgląd <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
+    </div>
+    <label class="tg" style="margin-top:12px"><input type="checkbox" id="hGar">Garaż dwustanowiskowy dobudowany (ok. 42 m²)</label>
+    <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
+   </div>
+   </div>
+   <div id="stages"></div>
+   <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
+  </div>
+  <aside>
+   <div class="house" id="model">
   <div class="stage3d" id="stage3d">
   <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
   <div class="vtab" role="group" aria-label="Widok domu"><button type="button" id="tab3d" aria-pressed="true">Model 3D</button><button type="button" id="tabViz" aria-pressed="false">Wizualizacja</button></div>
-  <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><p class="vizNote">Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
-  <p class="dims" id="dims"></p>
+  <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
   <p class="hint" id="hint"></p>
   <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
   <svg id="hs" viewBox="0 0 520 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Rysunek domu: podświetlone etapy wchodzą do wyceny">
@@ -489,57 +534,14 @@ header.band>.wrap{position:relative;z-index:1}
    </g>
   </svg>
   </div>
-  <label class="spin" id="spin" hidden><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut"></b></label>
-  <div class="cfg">
-   <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button><button type="button" data-k="plaski" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M8 10H56V13H8Z"/><path d="M8 10H56V36H8ZM8 22H40M40 22V36M14 36V26H34V36"/></svg>Płaski</button></div></div>
-   <label class="f"><span>Powierzchnia zabudowy <b id="aOut"></b></span><input type="range" id="rA" min="50" max="300" step="5"></label>
-   <label class="f"><span>Kąt dachu <b id="kOut"></b></span><input type="range" id="rK" min="15" max="50" step="1"></label>
-   <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
-   <label class="f"><span>Pokrycie dachu</span><select id="hPokr"></select></label>
-   <div class="f"><span>Elewacja, tylko podgląd <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
-   <div class="f wide"><span>Etapy w wycenie i garaż</span><div class="chips" id="chips" role="group" aria-label="Etapy w wycenie"><button type="button" data-st="fund">Fundamenty</button><button type="button" data-st="mury">Mury i stropy</button><button type="button" data-st="dach">Dach</button><button type="button" id="garChip" aria-pressed="false">+ Garaż 2-stanowiskowy</button></div></div>
+  <div class="mtools" id="mtools"><p class="dims" id="dims"></p><label class="spin" id="spin" hidden><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut"></b></label></div>
+  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p>
   </div>
-  <div class="live"><span class="mut">Orientacyjnie, brutto z VAT 8%</span><strong id="heroSum">…</strong></div>
- </div>
-</div></header>
-
-<div class="mq" aria-hidden="true"><div><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span><span>Stan surowy otwarty</span><span>Stan surowy zamknięty</span><span>Stan deweloperski</span><span>Adaptacje poddaszy</span><span>Łazienki pod klucz</span><span>Kostka brukowa</span></div></div>
-
-<main id="tresc" tabindex="-1" style="outline:0">
-<section class="band has" id="kalkulator"><div class="amb" aria-hidden="true"><div><img src="tlo-kalkulator.webp" width="960" height="540" loading="lazy" decoding="async" alt=""><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kalkulator.mp4" tabindex="-1"></video></div></div><div class="wrap">
- <div class="head">
-  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, brutto z VAT 8%. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
-  <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
-   <button id="mQuick" aria-pressed="true">Szybka wycena</button>
-   <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
-  </div>
- </div>
- <div class="calc">
-  <div>
-   <div class="card house-par" id="houseCard">
-    <div class="ch"><h3>Twój dom</h3></div>
-    <div class="grid">
-     <label class="f"><span>Powierzchnia zabudowy</span><div class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1"><em>m²</em></div></label>
-     <label class="f"><span>Typ domu</span><select id="hKsz"><option value="klasyczny">Klasyczny, dach dwuspadowy</option><option value="kopertowy">Dach kopertowy (czterospadowy)</option><option value="stodola">Nowoczesna stodoła</option><option value="L">Dom w kształcie L</option><option value="jednospadowy">Nowoczesny, dach jednospadowy</option><option value="plaski">Nowoczesny, dach płaski</option></select></label>
-     <label class="f"><span>Kondygnacje</span><select id="hTyp">
-      <option value="parter">Parterowy</option>
-      <option value="poddasze">Z poddaszem użytkowym</option>
-      <option value="pietro">Piętrowy</option>
-     </select></label>
-     <label class="f"><span>Kąt dachu</span><div class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1"><em>°</em></div></label>
-    </div>
-    <label class="tg" style="margin-top:12px"><input type="checkbox" id="hGar">Garaż dwustanowiskowy dobudowany (ok. 42 m²)</label>
-    <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
-   </div>
-   <div id="stages"></div>
-  </div>
-  <aside id="wynik">
-   <div class="res rv zoom">
+   <div class="res" id="wynik">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
     <div class="big" id="sum" role="status">…</div>
     <div class="m2" id="m2"></div>
     <div class="bars" id="bars"></div>
-    <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
     <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
   </aside>
@@ -690,60 +692,62 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 const STAWKI = {
   vat: 0.08,            // 8% – budownictwo mieszkaniowe do 300 m²
   zaokraglij: 1000,     // wynik zaokrąglany do pełnych 1000 zł
+  mnoznik: 1.15,        // wszystkie stawki poniżej są mnożone przez tę liczbę (1 = bez zmian)
+  organizacja: 0.12,    // roboty ziemne, transport, rusztowania, dźwig: część sumy etapów (0 = wyłączone)
   etapy: [
     { id:'fund', nazwa:'Fundamenty', pozycje:[
-      { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,35],   mat:[45,60] },
-      { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,150], mat:[190,250] },
-      { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,120],  mat:[110,150] },
+      { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,35],   mat:[45,55] },
+      { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,150], mat:[180,230] },
+      { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,120],  mat:[140,170] },
       { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,210], mat:[380,480] },
       { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,90],   mat:[50,80] },
-      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę',        jm:'m²',  rob:[30,40],   mat:[50,65] },
-      { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[45,65],   mat:[80,120] },
-      { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[70,100],  mat:[60,90] },
+      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę',        jm:'m²',  rob:[30,40],   mat:[55,65] },
+      { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[85,120],   mat:[85,110] },
+      { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[120,180],  mat:[65,90] },
     ]},
     { id:'mury', nazwa:'Mury i stropy', pozycje:[
       { id:'murZew',    nazwa:'Mury zewnętrzne',                 jm:'m²',  wariant:'sciany' },
-      { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,80],   mat:[60,90] },
-      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2500,4000],mat:[4500,8000] },
-      { id:'slupy',     nazwa:'Słupy żelbetowe',                 jm:'mb',  rob:[120,180], mat:[90,130] },
+      { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,80],   mat:[65,85] },
+      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2500,4000],mat:[5300,7200] },
+      { id:'slupy',     nazwa:'Słupy żelbetowe',                 jm:'mb',  rob:[120,180], mat:[85,110] },
       { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[180,260], mat:[150,220] },
       { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[90,130],  mat:[80,120] },
       { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
-      { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4000,6500],mat:[3500,5500] },
+      { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4500,7500],mat:[4500,6100] },
       { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[150,220], mat:[150,220] },
     ]},
     { id:'dach', nazwa:'Dach', pozycje:[
-      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[70,100],  mat:[110,150] },
-      { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[25,35],   mat:[55,75] },
-      { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[20,30],   mat:[30,45] },
+      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[70,110],  mat:[105,140] },
+      { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[35,50],   mat:[45,60] },
+      { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[25,40],   mat:[30,40] },
       { id:'pokr',      nazwa:'Pokrycie',                        jm:'m²',  wariant:'pokrycie' },
-      { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[80,120],  mat:[80,130] },
-      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[40,60],   mat:[60,100] },
-      { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[500,800], mat:[2200,3500] },
+      { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[80,120],  mat:[80,110] },
+      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[45,70],   mat:[80,110] },
+      { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[700,950], mat:[2000,2800] },
       { id:'obrKom',    nazwa:'Obróbka komina',                  jm:'szt.',rob:[600,1000],mat:[400,800] },
-      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[25,40],   mat:[30,50] },
+      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[40,60],   mat:[50,65] },
       { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[35,55],   mat:[45,80] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[60,90],   mat:[70,110] },
-      { id:'ocDach',    nazwa:'Ocieplenie dachu płaskiego ze spadkami', jm:'m²', rob:[45,65], mat:[110,160] },
+      { id:'ocDach',    nazwa:'Ocieplenie dachu płaskiego ze spadkami', jm:'m²', rob:[45,65], mat:[110,155] },
     ]},
   ],
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
   warianty: {
     sciany:   { nazwa:'Materiał ścian', domyslnie:'thermalica', opcje:{
-      thermalica:   { nazwa:'Beton komórkowy (np. Thermalica)', rob:[90,120], mat:[150,190], kolor:'#ebe6dc' },
-      ceramika:     { nazwa:'Pustak ceramiczny',               rob:[95,130], mat:[170,220], kolor:'#c56a42' },
-      silikat:      { nazwa:'Silikat',                         rob:[90,125], mat:[120,160], kolor:'#f3f1ec' },
+      thermalica:   { nazwa:'Beton komórkowy (np. Thermalica)', rob:[90,120], mat:[105,125], kolor:'#ebe6dc' },
+      ceramika:     { nazwa:'Pustak ceramiczny',               rob:[130,165], mat:[115,150], kolor:'#c56a42' },
+      silikat:      { nazwa:'Silikat',                         rob:[100,140], mat:[125,155], kolor:'#f3f1ec' },
     }},
     strop:    { nazwa:'Rodzaj stropu', domyslnie:'monolit', opcje:{
-      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[150,200], mat:[230,300] },
-      teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[110,150], mat:[190,250] },
+      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[150,200], mat:[250,320] },
+      teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[110,150], mat:[170,215] },
     }},
     pokrycie: { nazwa:'Pokrycie dachu', domyslnie:'ceramiczna', opcje:{
-      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[70,100], mat:[120,180], kolor:'#b84a2c' },
-      betonowa:     { nazwa:'Dachówka betonowa',               rob:[60,85],  mat:[70,100],  kolor:'#6b6f74' },
-      blachodach:   { nazwa:'Blachodachówka',                  rob:[45,65],  mat:[65,90],   kolor:'#8a2d2d' },
-      rabek:        { nazwa:'Blacha na rąbek',                 rob:[70,100], mat:[110,150], kolor:'#4a5560' },
-      papa:         { nazwa:'Papa termozgrzewalna / membrana', rob:[45,65],  mat:[60,90],   kolor:'#45484c' },
+      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[95,130], mat:[90,120], kolor:'#b84a2c' },
+      betonowa:     { nazwa:'Dachówka betonowa',               rob:[85,120],  mat:[60,85],  kolor:'#6b6f74' },
+      blachodach:   { nazwa:'Blachodachówka',                  rob:[75,110],  mat:[60,85],   kolor:'#8a2d2d' },
+      rabek:        { nazwa:'Blacha na rąbek',                 rob:[80,120], mat:[80,105], kolor:'#4a5560' },
+      papa:         { nazwa:'Papa termozgrzewalna / membrana', rob:[45,65],  mat:[55,75],   kolor:'#45484c' },
     }},
   },
 };
@@ -873,23 +877,26 @@ function estimate(){
 }
 
 function rates(p){
-  if(p.wariant){const o=STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]];return o}
-  return p;
+  const o=p.wariant?STAWKI.warianty[p.wariant].opcje[S.v[p.wariant]]:p,m=x=>Math.round(x*STAWKI.mnoznik);
+  return {rob:o.rob.map(m),mat:o.mat.map(m)};
 }
 
+const ORG_N='Roboty ziemne, transport i organizacja budowy';
 function calc(){
-  const out=[];let lo=0,hi=0;
+  const out=[],z=STAWKI.zaokraglij,k=1+STAWKI.vat;let lo=0,hi=0,na=0,nb=0;
   for(const e of STAWKI.etapy){
     const s=S.st[e.id];let a=0,b=0;
     if(s.on)for(const p of e.pozycje){
       const q=+S.q[p.id]||0;if(!q)continue;const R=rates(p);
       a+=q*(R.rob[0]+(s.mat?R.mat[0]:0));b+=q*(R.rob[1]+(s.mat?R.mat[1]:0));
     }
-    const k=1+STAWKI.vat,z=STAWKI.zaokraglij;
+    na+=a;nb+=b;
     a=Math.floor(a*k/z)*z;b=Math.ceil(b*k/z)*z;
     out.push({e,s,a,b});lo+=a;hi+=b;
   }
-  return {out,lo,hi};
+  // roboty ziemne, transport i organizacja budowy: procent od sumy etapów
+  const org={a:Math.floor(na*STAWKI.organizacja*k/z)*z,b:Math.ceil(nb*STAWKI.organizacja*k/z)*z};lo+=org.a;hi+=org.b;
+  return {out,lo,hi,org};
 }
 
 function yn(id,v,l){return `<label class="tg"><input type="checkbox" data-qk="${id}" ${v?'checked':''}>${l}</label>`}
@@ -922,13 +929,14 @@ function renderStages(){
 function update(){
   fitType();
   if(S.mode==='quick')S.q=estimate();
-  const {out,lo,hi}=calc();
+  const {out,lo,hi,org}=calc();
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
-  $('sum').textContent=txt;$('heroSum').textContent=txt;$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
+  $('sum').textContent=txt;$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
   const Az=houseGeom(S).A; // razem z garażem, bo garaż jest w cenie
   $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² zabudowy`:'';
   const mx=Math.max(1,...out.map(o=>o.b));
-  $('bars').innerHTML=out.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('');
+  $('bars').innerHTML=out.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('')
+    +(org.b?`<div class="bar"><div class="t"><span>${ORG_N}</span><b style="white-space:nowrap">${fmt(Math.round(org.a/1000))}–${fmt(Math.round(org.b/1000))} tys.</b></div><div class="tr"><i style="width:${org.b/mx*100}%"></i></div></div>`:'');
   // rysunek
   const on=id=>S.st[id].on;
   $('L-fund').classList.toggle('off',!on('fund'));
@@ -942,15 +950,12 @@ function update(){
   const set=(el,v)=>{if(document.activeElement!==el)el.value=v};
   const T=TYPY[S.ksztalt],fixed=T.kat[0]===T.kat[1];
   for(const el of[$('rK'),$('hK')]){el.min=T.kat[0];el.max=T.kat[1];el.disabled=fixed}
-  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);set($('hTyp'),S.typ);set($('hPokr'),S.v.pokrycie);set($('hKsz'),S.ksztalt);$('hGar').checked=S.garaz;
-  for(const o of $('hTyp').options)o.disabled=!T.kond.includes(o.value);
-  for(const o of $('hPokr').options)o.disabled=!T.pokr.includes(o.value);
+  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);$('hGar').checked=S.garaz;
   for(const b of document.querySelectorAll('#typy button'))b.setAttribute('aria-pressed',b.dataset.k===S.ksztalt);
-  $('garChip').setAttribute('aria-pressed',S.garaz);$('tOut').textContent=T.nazwa;
-  $('aOut').textContent=fmt(S.A)+' m²';$('kOut').textContent=fixed?'płaski':S.kat+'°';$('eOut').textContent=ELEW_N[S.elew]||'';
+  $('tOut').textContent=T.nazwa;
+  $('eOut').textContent=ELEW_N[S.elew]||'';
   for(const b of document.querySelectorAll('#segTyp button')){b.setAttribute('aria-pressed',b.dataset.typ===S.typ);b.disabled=!T.kond.includes(b.dataset.typ)}
   for(const b of document.querySelectorAll('#swElew button'))b.setAttribute('aria-pressed',b.dataset.e===S.elew);
-  for(const b of document.querySelectorAll('#chips [data-st]'))b.setAttribute('aria-pressed',S.st[b.dataset.st].on);
   const W=STAWKI.warianty;
   window.domStan={A:S.A,typ:S.typ,kat:S.kat,elew:S.elew,ksztalt:S.ksztalt,garaz:S.garaz,on:{fund:on('fund'),mury:on('mury'),dach:on('dach')},
     murKolor:W.sciany.opcje[S.v.sciany].kolor,pokr:S.v.pokrycie,dachKolor:W.pokrycie.opcje[S.v.pokrycie].kolor,
@@ -960,20 +965,21 @@ function update(){
   if(S.mode==='det')for(const e of STAWKI.etapy){const s=S.st[e.id];for(const p of e.pozycje){const c=document.querySelector(`[data-row="${p.id}"]`);if(!c)continue;
     const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
     c.textContent=q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}}
-  fillMsg(out,lo,hi);
+  fillMsg(out,lo,hi,org);
   save();
 }
 
 let msgTouched=false;
-function summary(out,lo,hi){
+function summary(out,lo,hi,org){
   const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ],T=TYPY[S.ksztalt];
   const L=[`Typ: ${T.nazwa}${S.garaz?', z garażem dwustanowiskowym':''}.`,`Dom ${typ}, ok. ${S.A} m² zabudowy${T.dach==='flat'?'':', kąt dachu '+S.kat+'°'}.`];
   for(const o of out)if(o.s.on)L.push(`${o.e.nazwa} (${o.s.mat?'z materiałem':'tylko robocizna'}): ${zl(o.a)} – ${zl(o.b)}`);
   L.push(`Ściany: ${STAWKI.warianty.sciany.opcje[S.v.sciany].nazwa}; strop: ${STAWKI.warianty.strop.opcje[S.v.strop].nazwa}; pokrycie: ${STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].nazwa}.`);
+  if(org&&org.b)L.push(`${ORG_N}: ${zl(org.a)} – ${zl(org.b)}`);
   L.push(`Razem orientacyjnie: ${zl(lo)} – ${zl(hi)} brutto.`);
   return L.join('\n');
 }
-function fillMsg(out,lo,hi){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi)}
+function fillMsg(out,lo,hi,org){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi,org)}
 $('fMsg').addEventListener('input',()=>{msgTouched=true});
 
 function setMode(m){S.mode=m;$('mQuick').setAttribute('aria-pressed',m==='quick');$('mDet').setAttribute('aria-pressed',m==='det');
@@ -992,23 +998,17 @@ function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.kszta
   if(!T.pokr.includes(S.v.pokrycie)||k==='stodola'||k==='jednospadowy')S.v.pokrycie=T.pokr[0];
   if(S.mode==='det')S.q=estimate();renderStages();update()}
 $('typy').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setTyp(b.dataset.k)});
-$('hKsz').addEventListener('change',e=>setTyp(e.target.value));
-$('garChip').addEventListener('click',()=>{setHouse({garaz:!S.garaz})});
 $('hGar').addEventListener('change',e=>setHouse({garaz:e.target.checked}));
 // Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
 function setHouse(p){Object.assign(S,p);if(S.mode==='det'){S.q=estimate();renderStages()}update()}
 $('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
 $('hA').addEventListener('change',e=>{const A=Math.max(30,Math.min(600,Math.round(+e.target.value)||DEF.A));e.target.value=A;setHouse({A})});
 $('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
-$('hTyp').addEventListener('change',e=>setHouse({typ:e.target.value}));
 $('hK').addEventListener('change',e=>setHouse({kat:Math.round(+e.target.value)||TYPY[S.ksztalt].kat[2]}));
 $('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
 $('segTyp').addEventListener('click',e=>{const b=e.target.closest('[data-typ]');if(b)setHouse({typ:b.dataset.typ})});
-$('hPokr').innerHTML=Object.entries(STAWKI.warianty.pokrycie.opcje).map(([k,o])=>`<option value="${k}">${o.nazwa}</option>`).join('');
-$('hPokr').addEventListener('change',e=>{S.v.pokrycie=e.target.value;renderStages();update()});
 $('swElew').innerHTML=Object.entries(ELEW_N).map(([k,n])=>`<button type="button" data-e="${k}" aria-label="${n}" title="${n}" style="background:${k==='surowy'?'repeating-linear-gradient(0deg,#ebe6dc 0 8px,#9a958c 8px 10px)':ELEW_C[k]}"></button>`).join('');
 $('swElew').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b){S.elew=b.dataset.e;update()}});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=S.st[b.dataset.st];s.on=!s.on;renderStages();update()});
 
 const st=$('stages');
 st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';renderStages();update()});
@@ -1101,6 +1101,11 @@ addEventListener('resize',onScroll);onScroll();
 </script>
 
 <script>
+/* Model domu: na komputerze w prawej kolumnie nad ceną, na telefonie nad ustawieniami domu (przyklejony, żeby było widać zmiany) */
+(()=>{const m=document.getElementById('model'),slot=document.getElementById('domSlot'),as=document.querySelector('#kalkulator aside'),q=matchMedia('(max-width:960px)');
+const put=()=>q.matches?slot.prepend(m):as.prepend(m);put();q.addEventListener('change',put)})();
+</script>
+<script>
 /* wideo: na telefonie i przy oszczędzaniu danych tylko plakat; na komputerze ładuje się, gdy jest widoczne */
 (()=>{const vs=[...document.querySelectorAll('video.lzv')];if(!vs.length)return;
 const ok=matchMedia('(min-width:761px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData);
@@ -1122,6 +1127,7 @@ let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive
 <script type="module">
 // Najpierw tekst i zdjęcia, dopiero potem biblioteka 3D. Efekty obrazu pobiera tylko komputer.
 await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
+await new Promise(r=>{const e=document.getElementById('stage3d');if(!('IntersectionObserver'in window))return r();const o=new IntersectionObserver(x=>{if(x.some(i=>i.isIntersecting)){o.disconnect();r()}},{rootMargin:'300px 0px'});o.observe(e)});
 await new Promise(r=>'requestIdleCallback'in window?requestIdleCallback(r,{timeout:1200}):setTimeout(r,200));
 const coarse=matchMedia('(pointer:coarse)').matches;
 const mob=coarse||innerWidth<700||(navigator.hardwareConcurrency||8)<=4;
@@ -1162,7 +1168,7 @@ if(coarse){
   ctl.enabled=false;R.domElement.style.touchAction='pan-y';tBtn.hidden=false;hint.textContent='Włącz obracanie, żeby obejrzeć dom z każdej strony';
   tBtn.onclick=()=>{ctl.enabled=!ctl.enabled;R.domElement.style.touchAction=ctl.enabled?'none':'pan-y';
     tBtn.textContent=ctl.enabled?'Gotowe':'Obracaj palcem';tBtn.setAttribute('aria-pressed',ctl.enabled)};
-}else hint.textContent='Przeciągnij myszą, żeby obrócić dom';
+}else hint.textContent='Przeciągnij, żeby obrócić';
 
 // ---------- Niebo, słońce, odbicia ----------
 const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(90-34),THREE.MathUtils.degToRad(32));
@@ -1741,7 +1747,7 @@ function loop(){
 ctl.addEventListener('change',wake);
 const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   if(composer){const pr=R.getPixelRatio();composer.setPixelRatio(pr);composer.setSize(w,h)}wake()});ro.observe(host);
-const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)wake()});io.observe(host);
+let seen=false;const io=new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible&&!seen){seen=true;if(st)buildAll()}if(visible)wake()},{threshold:.2});io.observe(host);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 
 receive(window.domStan);
@@ -1775,7 +1781,7 @@ function sync(st){if(!st)return;const t=st.ksztalt in K?st.ksztalt:'klasyczny';
   else if(!!st.garaz!==gar){gar=!!st.garaz;show(pick(st))}
   else if(st.elew!==elew&&!gar){const e=K[typ].findIndex(k=>k[2]===st.elew);if(e>=0)show(e)}
   elew=st.elew}
-function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;$('spin').classList.toggle('off3d',v);t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
+function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;$('mtools').hidden=v;$('vizNote').hidden=!v;t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
 t3.onclick=()=>mode(false);tv.onclick=()=>mode(true);
 addEventListener('dom:zmiana',e=>sync(e.detail));sync(window.domStan);
 })();
