@@ -332,7 +332,7 @@ aside{position:sticky;top:84px}
 .contact h2{font-size:clamp(38px,5.4vw,76px)}
 .contact form{display:grid;gap:16px;background:var(--dark2);padding:clamp(20px,3vw,36px);border-radius:var(--r);border:1px solid var(--darkLine)}
 .contact .f>span,.contact .f>label{color:#bdbbb6}.contact .f>label{font-size:13.5px;font-weight:600}.contact .f small{display:block;margin-top:8px;font-size:13.5px;line-height:1.5;color:#a9abae}.contact .f small a,.rodo a{color:#efece6}
-.contact input,.contact textarea{background:#17181a;border-color:#3a3d42;color:#efece6}
+.contact input,.contact textarea,.contact select{background:#17181a;border-color:#3a3d42;color:#efece6}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .rodo{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#bdbbb6}
 .err{color:#ff9b8a;font-size:14px;min-height:1em}
@@ -422,6 +422,14 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .osR .osT{grid-column:2/-1;margin:0;color:#d6d3cd;max-width:40em}
 @media(max-width:860px){.osR{grid-template-columns:minmax(0,1fr);gap:14px}.osR .osT{grid-column:auto}}
 
+/* różnica względem ustawienia wyjściowego */
+.roz{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:10px;padding:4px 6px 4px 14px;border-radius:12px;background:#ffffff0d;font-size:14.5px;color:#d6d3cd;animation:zmiana .5s var(--ease)}.roz[hidden]{display:none}.roz b{color:#fff;font-weight:700;white-space:nowrap}
+.roz button{min-height:40px;padding:0 10px;border:0;background:none;color:var(--accHi);font:600 14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.roz button:hover{color:#fff}
+/* wizja lokalna w formularzu */
+.wizW{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 14px;border:1px solid #3a3d42;border-radius:var(--r);background:#17181a;color:#efece6;font-weight:600;cursor:pointer;transition:border-color .3s}.wizW:hover,.wizW:has(:checked){border-color:var(--accHi)}.wizW input{min-height:0}
+.wiz{border:0;margin:0;padding:0;display:grid;gap:10px}.wiz[hidden]{display:none}.wiz small{font-size:13.5px;line-height:1.5;color:#a9abae}.wiz input,.wiz select{color-scheme:dark;background:#17181a;border-color:#3a3d42;color:#efece6}
+.wizR{margin-top:clamp(40px,5vw,64px)}
+
 /* pływające podsumowanie ceny na komputerze */
 .plyw{display:none}
 @media(min-width:961px){.plyw{position:fixed;right:24px;bottom:24px;z-index:25;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 24px;border-radius:999px;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffff24;color:#efece6;box-shadow:0 24px 50px -24px #000c;transform:translateY(120px);opacity:0;visibility:hidden;transition:transform .6s var(--ease),opacity .4s,visibility 0s .6s}
@@ -507,7 +515,6 @@ header.band>.wrap{position:relative;z-index:1}
 .gal span{position:absolute;left:10px;bottom:10px;right:10px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 8px #000c;opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
 .gal button:hover span,.gal button:focus-visible span{opacity:1;transform:none}
 @media(hover:none){.gal span{opacity:1;transform:none}}
-.gal.cut button:nth-child(n+13){display:none}
 .galMore{display:flex;justify-content:center;margin-top:18px}
 .lb{border:0;padding:0;background:#0b0c0df2;max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh;color:#fff}
 .lb::backdrop{background:#000c}
@@ -517,6 +524,7 @@ header.band>.wrap{position:relative;z-index:1}
 .lb button{position:fixed;top:50%;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#17181acc;color:#fff;font-size:24px;cursor:pointer;transform:translateY(-50%)}
 .lb .pv{left:14px}.lb .nx{right:14px}.lb .cl{top:18px;right:18px;transform:none}
 .lb button:hover{background:var(--acc)}
+/* koniec galerii */
 .vtab{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:#17181ad9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #ffffff26}
 .vtab button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#e6e4df;font:600 13.5px Manrope;cursor:pointer;transition:background .3s,color .3s}
 .vtab button[aria-pressed=true]{background:var(--acc);color:#fff}
@@ -633,6 +641,7 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="big" id="sum" role="status">…</div>
     <div class="m2" id="m2"></div>
     <div class="m2" id="stan"></div>
+    <div class="roz" id="roz" hidden><span id="rozT" role="status"></span><button type="button" id="rozC">Cofnij zmiany</button></div>
     <div class="bars" id="bars"></div>
     <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="dwa"><button type="button" class="copy lnk" id="cpPdf"><span role="status">Pobierz wycenę (PDF)</span></button>
@@ -680,7 +689,7 @@ header.band>.wrap{position:relative;z-index:1}
   <figure class="reel"><img src="dach.webp" srcset="dach-m.webp 800w, dach.webp 1280w" sizes="(max-width:760px) 90vw, 55vw" width="1280" height="720" loading="lazy" decoding="async" alt="Kadr z budowy: więźba i dach"><video class="lzv" muted loop playsinline preload="none" data-src="dach.mp4" aria-hidden="true" tabindex="-1"></video></figure>
   <figure class="reel"><img src="ogrod.webp" srcset="ogrod-m.webp 800w, ogrod.webp 1280w" sizes="(max-width:760px) 90vw, 55vw" width="1280" height="720" loading="lazy" decoding="async" alt="Kadr z budowy: kostka brukowa i ogród"><video class="lzv" muted loop playsinline preload="none" data-src="ogrod.mp4" aria-hidden="true" tabindex="-1"></video></figure>
  </div>
- <div class="gal cut" id="gal">
+ <div class="gal" id="gal">
   <button type="button" class="rv" style="--i:1" data-full="01-pejzaz-dron.webp"><img src="01-pejzaz-dron-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Budowa w Beskidach, widok z drona"></button>
   <button type="button" class="rv" style="--i:2" data-full="03-pompa-z-gory.webp"><img src="03-pompa-z-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Lanie betonu z pompy, widok z góry"></button>
   <button type="button" class="rv" style="--i:3" data-full="04-wozidlo-beton.webp"><img src="04-wozidlo-beton-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Beton z wozidła prosto do wykopu"></button>
@@ -693,20 +702,8 @@ header.band>.wrap{position:relative;z-index:1}
   <button type="button" class="rv" style="--i:2" data-full="22-zbrojenie-stropu.webp"><img src="22-zbrojenie-stropu-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Zbrojenie stropu nad doliną"></button>
   <button type="button" class="rv" style="--i:3" data-full="09-szczyt-niebo.webp"><img src="09-szczyt-niebo-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Szczyt i krokwie"></button>
   <button type="button" class="rv" style="--i:0" data-full="08-wiezba-szczyt.webp"><img src="08-wiezba-szczyt-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Więźba dachowa"></button>
-  <button type="button" class="rv" style="--i:1" data-full="10-wiezba.webp"><img src="10-wiezba-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Więźba na murach"></button>
-  <button type="button" class="rv" style="--i:2" data-full="14-dom-stan-surowy.webp"><img src="14-dom-stan-surowy-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Stan surowy z dachem"></button>
-  <button type="button" class="rv" style="--i:3" data-full="21-dach-blacha.webp"><img src="21-dach-blacha-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dach z blachodachówki"></button>
-  <button type="button" class="rv" style="--i:0" data-full="11-dachowka.webp"><img src="11-dachowka-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Pokrycie z dachówki i okna dachowe"></button>
-  <button type="button" class="rv" style="--i:1" data-full="12-dach-z-drona.webp"><img src="12-dach-z-drona-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Gotowy dach z drona"></button>
-  <button type="button" class="rv" style="--i:2" data-full="13-jesien-beskidy.webp"><img src="13-jesien-beskidy-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jesienna budowa w Beskidach"></button>
-  <button type="button" class="rv" style="--i:3" data-full="17-altana-noc.webp"><img src="17-altana-noc-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Altana z piecem wieczorem"></button>
-  <button type="button" class="rv" style="--i:0" data-full="16-ogrod.webp"><img src="16-ogrod-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka, obrzeża i ogród"></button>
-  <button type="button" class="rv" style="--i:1" data-full="18-kostka-kolo.webp"><img src="18-kostka-kolo-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka brukowa ułożona w koło"></button>
-  <button type="button" class="rv" style="--i:2" data-full="19-kuchnia-letnia.webp"><img src="19-kuchnia-letnia-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kuchnia letnia z cegły"></button>
-  <button type="button" class="rv" style="--i:3" data-full="20-lazienka.webp"><img src="20-lazienka-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wykończona łazienka"></button>
-  <button type="button" class="rv" style="--i:0" data-full="23-okno-luk.webp"><img src="23-okno-luk-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wnętrze z oknem w łuku"></button>
  </div>
- <div class="galMore"><button type="button" class="cta ghost" id="galMore">Pokaż wszystkie zdjęcia (24)</button></div>
+ <div class="galMore"><a class="cta ghost" href="realizacje.html">Zobacz wszystkie zdjęcia i filmy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 <dialog class="lb" id="lb" aria-label="Zdjęcie z realizacji"><div><img alt=""></div><button type="button" class="cl" aria-label="Zamknij">×</button><button type="button" class="pv" aria-label="Poprzednie">‹</button><button type="button" class="nx" aria-label="Następne">›</button></dialog>
 
@@ -728,6 +725,7 @@ header.band>.wrap{position:relative;z-index:1}
   <div class="osR rv"><div><b>Stan surowy zamknięty</b><small>to samo oraz okna, drzwi i brama</small></div><div class="osB" style="--a:60%;--b:100%" aria-hidden="true"></div><div class="osL"><strong><span data-count="3">3</span>–<span data-count="5">5</span></strong>miesięcy</div></div>
   <div class="osR rv"><div><b>Stan deweloperski</b><small>instalacje, tynki, wylewki i elewacja</small></div><p class="osT">Zależy od instalacji i czasu schnięcia tynków oraz wylewek. Termin wpisujemy do umowy.</p></div>
  </div>
+ <div class="heroRow rv wizR"><a class="cta" href="#kontakt" data-wizja>Umów bezpłatną wizję lokalną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
 <section class="band has" id="o-nas"><div class="amb" aria-hidden="true"><div><img src="tlo-o-nas.webp" width="960" height="540" loading="lazy" decoding="async" alt="Budowa domu na zboczu w Beskidach, widok z drona"><video class="lzv" muted loop playsinline preload="none" data-src="tlo-o-nas.mp4" tabindex="-1"></video></div></div><div class="wrap about">
@@ -786,8 +784,13 @@ header.band>.wrap{position:relative;z-index:1}
    <label class="f"><span>E-mail (opcjonalnie)</span><input id="fMail" name="email" aria-describedby="fErr" type="email" autocomplete="email"></label>
    <label class="f"><span>Miejscowość budowy</span><input id="fCity" name="miejscowosc" autocomplete="address-level2" placeholder="np. Żywiec"></label>
   </div>
-  <div class="f"><label for="fProj">Link do projektu (opcjonalnie)</label><input id="fProj" name="projekt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. z Dysku Google albo strony z projektami" aria-describedby="fProjI">
+  <div class="f"><label for="fProj">Link do projektu (opcjonalnie)</label><input id="fProj" name="projekt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. z Dysku Google albo strony z projektami" aria-describedby="fProjI">
    <small id="fProjI">Udostępnij plik każdemu, kto ma link. Możesz też wysłać projekt e-mailem na <a href="mailto:kontakt@domhart.pl?subject=Projekt%20domu">kontakt@domhart.pl</a> albo link SMS-em na <a href="sms:+48504055546">504 055 546</a>.</small></div>
+  <label class="wizW"><input type="checkbox" id="fWiz" name="wizja" aria-controls="wizPola"><span>Chcę umówić bezpłatną wizję lokalną</span></label>
+  <fieldset class="wiz" id="wizPola" hidden><legend class="hp">Termin wizji lokalnej</legend>
+   <div class="two"><label class="f"><span>Preferowany dzień (opcjonalnie)</span><input type="date" id="fDzien" name="dzien" aria-describedby="wizI"></label>
+   <label class="f"><span>Pora</span><select id="fPora" name="pora"><option>Dowolna</option><option>Rano</option><option>W południe</option><option>Po południu</option></select></label></div>
+   <small id="wizI">To propozycja terminu. Oddzwonimy i potwierdzimy dzień oraz godzinę.</small></fieldset>
   <label class="f"><span>Wiadomość i Twoja wycena</span><textarea id="fMsg" name="wiadomosc" rows="7"></textarea></label>
   <label class="rodo"><input type="checkbox" id="fRodo" aria-required="true" aria-describedby="fErr"><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania oferty i kontaktu w tej sprawie, zgodnie z RODO. Zgodę mogę w każdej chwili wycofać.</span></label>
   <div class="err" id="fErr" aria-live="polite"></div>
@@ -800,7 +803,7 @@ header.band>.wrap{position:relative;z-index:1}
 <footer class="band"><div class="wrap">
  <p class="big rv"><a href="#kontakt" style="text-decoration:none;color:inherit">Zbudujmy <em>Twój dom.</em></a></p>
  <div class="flogo"><img src="logo-jasne.png" width="640" height="306" alt="DOMHART – usługi budowlane od A do Z" loading="lazy"><a class="fb" href="https://www.facebook.com/profile.php?id=61584384914007" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>DOMHART na Facebooku</a></div>
- <div class="line usl"><a class="ul" href="budowa-domow-zywiec.html">Budowa domów</a><a class="ul" href="adaptacja-poddasza-zywiec.html">Adaptacje poddaszy</a><a class="ul" href="remont-lazienki-zywiec.html">Remonty łazienek</a><a class="ul" href="kostka-brukowa-zywiec.html">Kostka brukowa</a><a class="ul" href="#pytania">Pytania i odpowiedzi</a></div>
+ <div class="line usl"><a class="ul" href="budowa-domow-zywiec.html">Budowa domów</a><a class="ul" href="adaptacja-poddasza-zywiec.html">Adaptacje poddaszy</a><a class="ul" href="remont-lazienki-zywiec.html">Remonty łazienek</a><a class="ul" href="kostka-brukowa-zywiec.html">Kostka brukowa</a><a class="ul" href="realizacje.html">Realizacje</a><a class="ul" href="#pytania">Pytania i odpowiedzi</a></div>
  <div class="line"><span>© <span id="yr">2026</span> DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div>
 </div></footer>
 
@@ -1299,10 +1302,24 @@ function update(){
   if(S.mode==='det')for(const e of STAWKI.etapy){const s=S.st[e.id];for(const p of e.pozycje){const c=document.querySelector(`[data-row="${p.id}"]`);if(!c)continue;
     const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
     c.textContent=q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}}
+  roznica(lo,hi);
   fillMsg(out,lo,hi);
   zalozenia();
   save();
 }
+
+// Różnica względem ustawienia, z którym otwarto kalkulator (albo wczytano link)
+let baza=null;
+const ustaw=()=>{const {mode,...x}=S;return JSON.stringify([x.A,x.typ,x.kat,x.ksztalt,x.garaz,x.st,x.v,x.qk,x.pu,x.elew,mode==='det'?x.q:0])};
+function zapamietaj(){const {lo,hi}=calc();baza={s:structuredClone(S),k:ustaw(),lo,hi}}
+function roznica(lo,hi){const b=$('roz');if(!baza)return;const a=lo-baza.lo,c=hi-baza.hi,t=x=>fmt(Math.round(Math.abs(x)/1000)),inne=ustaw()!==baza.k;
+  b.hidden=!inne||!lo||!baza.lo;$('mCena').firstElementChild.textContent='Twoja wycena';if(b.hidden)return;
+  const od=t(Math.min(Math.abs(a),Math.abs(c))),do_=t(Math.max(Math.abs(a),Math.abs(c))),zak=od===do_?od:od+'–'+do_;
+  const bez=!a&&!c,znak=a>=0&&c>=0?'drożej':a<=0&&c<=0?'taniej':'';
+  $('rozT').innerHTML=bez?'Cena bez zmian':znak?`O <b>${zak} tys. zł</b> ${znak} niż na początku`:`Od <b>${a<0?'−':'+'}${t(a)}</b> do <b>${c<0?'−':'+'}${t(c)} tys. zł</b> wobec początku`;
+  if(!bez&&znak)$('mCena').firstElementChild.textContent=`${zak} tys. zł ${znak}`}
+$('rozC').onclick=()=>{if(!baza)return;S=structuredClone(baza.s);setMode(S.mode);$('sum').parentNode.querySelector('.cta').focus({preventScroll:true})};
+
 
 // Pod wyborem stolarki i elewacji: co i ile policzyliśmy
 function opisy(){const a=$('nt-okna'),b=$('nt-elew');if(!a)return;const w=wyk(),l=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:1}),poza=k=>S.st[k].on?'':' Zaznacz etap, żeby doliczyć go do ceny.';
@@ -1421,17 +1438,26 @@ st.addEventListener('input',e=>{const t=e.target;
   else if(t.dataset.qk&&t.type==='number'){S.qk[t.dataset.qk]=Math.max(0,+t.value||0);update()}
 });
 
+// Wizja lokalna: dodatkowe pola pokazują się po zaznaczeniu albo po kliknięciu przycisku
+const wizja=on=>{$('fWiz').checked=on;$('wizPola').hidden=!on;if(on){const d=new Date(Date.now()+864e5);$('fDzien').min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}};
+$('fWiz').addEventListener('change',()=>wizja($('fWiz').checked));
+for(const a of document.querySelectorAll('[data-wizja]'))a.addEventListener('click',()=>wizja(true));
+if(new URLSearchParams(location.search).get('wizja')==='1')wizja(true);
 $('form').addEventListener('submit',e=>{e.preventDefault();
   const n=$('fName').value.trim(),tel=$('fTel').value.trim(),m=$('fMail').value.trim(),err=[];
   const bad=(id,v,t)=>{$(id).setAttribute('aria-invalid',v);if(v)err.push([id,t])};
   bad('fName',!n,'imię');
   bad('fTel',tel.replace(/\D/g,'').length<9,'poprawny telefon');
   bad('fMail',!!m&&!/^\S+@\S+\.\S+$/.test(m),'poprawny e-mail (albo zostaw to pole puste)');
+  const wiz=$('fWiz').checked,dzien=$('fDzien').value;
+  bad('fCity',wiz&&!$('fCity').value.trim(),'miejscowość budowy');
+  bad('fDzien',wiz&&!$('fDzien').validity.valid,'dzień od jutra (albo zostaw to pole puste)');
   bad('fRodo',!$('fRodo').checked,'zgodę RODO');
   if(err.length){$('fErr').textContent='Uzupełnij: '+err.map(x=>x[1]).join(', ')+'.';$('fOk').hidden=true;$(err[0][0]).focus();return}
   $('fErr').textContent='';
   const city=$('fCity').value.trim(),msg=$('fMsg').value,proj=$('fProj').value.trim(),lnk=doLinku();
-  const body=`${n}, tel. ${tel}${m?', '+m:''}${city?', budowa: '+city:''}${proj?'\nProjekt: '+proj:''}\n\n${msg}`,full=usluga?body:body+'\n\nWycena w kalkulatorze: '+lnk;
+  const wizT=wiz?(dzien?new Date(dzien+'T12:00').toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'dowolny dzień')+', pora: '+$('fPora').value.toLowerCase():'';
+  const body=`${n}, tel. ${tel}${m?', '+m:''}${city?', budowa: '+city:''}${proj?'\nProjekt: '+proj:''}${wizT?'\nWizja lokalna: '+wizT:''}\n\n${msg}`,full=usluga?body:body+'\n\nWycena w kalkulatorze: '+lnk;
   const ok=$('fOk'),btn=$('fBtn'),btnHtml=btn.innerHTML;
   const done=t=>{ok.hidden=false;ok.className='ok';ok.textContent=t};
   if(!WEB3FORMS_KEY){ // brak klucza: otwórz program pocztowy
@@ -1442,11 +1468,11 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
     cp.onclick=()=>navigator.clipboard.writeText(full).then(()=>{cp.textContent='Skopiowano'},()=>{cp.textContent='Nie udało się skopiować'});ok.append(cp);return}
   btn.disabled=true;btn.textContent='Wysyłanie…';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Zapytanie ze strony: '+n+(city?' ('+city+')':''),from_name:'Strona DOMHART',
-      name:n,...(m?{email:m,replyto:m}:{}),telefon:tel,miejscowosc:city,...(proj?{projekt:proj}:{}),message:msg,...(usluga?{}:{wycena_w_kalkulatorze:lnk}),botcheck:$('form').botcheck.checked})})
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:(wiz?'Wizja lokalna: ':'Zapytanie ze strony: ')+n+(city?' ('+city+')':''),from_name:'Strona DOMHART',
+      name:n,...(m?{email:m,replyto:m}:{}),telefon:tel,miejscowosc:city,...(proj?{projekt:proj}:{}),...(wiz?{wizja_lokalna:wizT}:{}),message:msg,...(usluga?{}:{wycena_w_kalkulatorze:lnk}),botcheck:$('form').botcheck.checked})})
   .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
-    done('Dziękujemy! Zapytanie zostało wysłane. Oddzwonimy najszybciej, jak to możliwe, zwykle tego samego lub następnego dnia roboczego.');
-    $('form').querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>{if(x.id!=='fMsg')x.value=''});$('fRodo').checked=false})
+    done((wiz?'Dziękujemy! Prośba o wizję lokalną została wysłana. ':'Dziękujemy! Zapytanie zostało wysłane. ')+'Oddzwonimy najszybciej, jak to możliwe, zwykle tego samego lub następnego dnia roboczego.');
+    $('form').querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>{if(x.id!=='fMsg')x.value=''});$('fRodo').checked=false;wizja(false)})
   .catch(()=>{$('fErr').textContent='Nie udało się wysłać. Zadzwoń: 504 055 546 lub napisz na kontakt@domhart.pl.'})
   .finally(()=>{btn.disabled=false;btn.innerHTML=btnHtml});
 });
@@ -1469,7 +1495,7 @@ function kAnim(z,na,t,po){const a=kP.animate([{height:z+'px',opacity:na>z?.2:1},
   kP.style.overflow='clip';a.onfinish=a.oncancel=()=>{kP.style.overflow='';a.onfinish=a.oncancel=null;po&&po()}}
 function otworz(anim){if(!kP.hidden)return;anim=anim&&!spokojnie.matches&&!!kP.animate;
   const h=kS.offsetHeight;kS.hidden=true;kP.hidden=false;uzyty=true;try{localStorage.setItem('kalk-uzyty','1')}catch(e){}
-  if(usluga==='budowa domu')zWycena();kStan();
+  if(!baza){zapamietaj();update()}if(usluga==='budowa domu')zWycena();kStan();
   if(anim)kAnim(h,Math.min(kP.offsetHeight,Math.max(innerHeight,h)+200),650)}
 let zamyka=false;
 function zwin(){if(kP.hidden||zamyka)return;
@@ -1545,8 +1571,7 @@ const ok=matchMedia('(min-width:761px)').matches&&!matchMedia('(prefers-reduced-
 if(!ok||!('IntersectionObserver'in window))return;
 const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.preload='auto'}const p=v.play();if(p)p.catch(()=>{})}else if(v.src)v.pause()}},{rootMargin:'200px 0px'});
 vs.forEach(v=>io.observe(v))})();
-/* galeria: pokaż wszystkie + podgląd na pełnym ekranie */
-(()=>{const m=document.getElementById('galMore');if(m)m.onclick=()=>{const g=document.getElementById('gal'),n=g.children[12];g.classList.remove('cut');m.parentNode.remove();if(n)n.focus({preventScroll:true})}})();
+/* galeria: podgląd na pełnym ekranie */
 (()=>{const g=document.getElementById('gal'),lb=document.getElementById('lb');if(!g||!lb||!lb.showModal)return;
 const bs=[...g.querySelectorAll('button')],im=lb.querySelector('img');let i=0;
 const show=n=>{i=(n+bs.length)%bs.length;const b=bs[i],t=b.querySelector('img');im.src=b.dataset.full;im.alt=t.alt};
