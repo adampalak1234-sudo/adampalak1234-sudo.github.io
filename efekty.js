@@ -22,6 +22,13 @@ if(pasek){let pole=false;const wid=new Set(),st=()=>{const s=pole||wid.size>0;pa
     for(const e of D.querySelectorAll('#form,.konc,footer'))o.observe(e)}
   const pisze=e=>e.matches&&e.matches('input:not([type=range]):not([type=checkbox]),textarea');
   D.addEventListener('focusin',e=>{pole=!!pisze(e.target);st()});D.addEventListener('focusout',()=>{pole=false;st()})}
+// ---- rozwijane menu na telefonie i tablecie
+const mb=D.getElementById('menuB'),nv=D.getElementById('nav');
+if(mb&&nv){mb.hidden=false;nv.classList.add('mob');
+  const ust=o=>{nv.classList.toggle('otw',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Zamknij menu':'Menu')};
+  mb.addEventListener('click',()=>ust(!nv.classList.contains('otw')));
+  D.addEventListener('click',e=>{if(e.target.closest('#menuL a')||!e.target.closest('#nav'))ust(false)});
+  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('otw')){ust(false);mb.focus()}})}
 if(!mysz||!ruch)return;
 // ---- komputer: przycisk lekko podąża za myszą, a światło idzie za kursorem
 const MAG='.cta,.zwin,.navTel,.row .go,.fb,.motyw,.wstecz,.plyw .pz';let akt=null;
