@@ -15,6 +15,7 @@
 <link rel="preload" as="font" type="font/woff2" href="manrope.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="manrope-pl.woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","@id":"https://domhart.pl/#firma","name":"DOMHART","slogan":"Usługi budowlane od A do Z","url":"https://domhart.pl/","logo":"https://domhart.pl/logo-ciemne.png","image":"https://domhart.pl/og.jpg","description":"Budowa domów jednorodzinnych od fundamentów po stan deweloperski, adaptacje poddaszy, łazienki i kostka brukowa. Żywiec, Jeleśnia i okolice.","telephone":"+48504055546","email":"kontakt@domhart.pl","address":{"@type":"PostalAddress","addressLocality":"Jeleśnia","addressRegion":"śląskie","addressCountry":"PL"},"areaServed":[{"@type":"Place","name":"Żywiec"},{"@type":"Place","name":"Jeleśnia"},{"@type":"Place","name":"Milówka"},{"@type":"Place","name":"Węgierska Górka"},{"@type":"Place","name":"Łodygowice"},{"@type":"Place","name":"Radziechowy-Wieprz"},{"@type":"Place","name":"Gilowice"},{"@type":"Place","name":"Świnna"}],"sameAs":["https://www.facebook.com/profile.php?id=61584384914007"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Usługi","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Stan surowy otwarty","url":"https://domhart.pl/budowa-domow-zywiec.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Stan surowy zamknięty","url":"https://domhart.pl/budowa-domow-zywiec.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Stan deweloperski","url":"https://domhart.pl/budowa-domow-zywiec.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Adaptacje poddaszy","url":"https://domhart.pl/adaptacja-poddasza-zywiec.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Łazienki","url":"https://domhart.pl/remont-lazienki-zywiec.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Kostka brukowa","url":"https://domhart.pl/kostka-brukowa-zywiec.html"}}]}}</script>
+<script>try{const m=localStorage.getItem('motyw');if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>
 /* fonty z własnych plików (licencja OFL), bez łączenia z Google */
@@ -200,6 +201,19 @@ td input{max-width:120px}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
 .house-par{border-left:3px solid var(--acc)}
 
+/* kalkulator zwinięty pod przyciskiem */
+.kStart{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--dark);color:#efece6;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -45px #000b}
+.kStart[hidden],.kPanel[hidden]{display:none}.kPanel{outline:0}
+.kTx{padding:clamp(26px,4vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kTx h3{font-size:clamp(28px,3vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:500}.kTx h3 em{font:italic 400 1.06em "Instrument Serif",serif;color:var(--accHi);letter-spacing:-.01em}
+.kTx ul{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:10px;color:#c9c7c2}.kTx li{display:flex;gap:12px}.kTx li::before{content:"";flex:none;width:18px;height:1px;background:var(--accHi);margin-top:.78em}
+.kOst{margin:-8px 0 22px;color:#a9abae}.kOst b{color:#fff;white-space:nowrap}
+.kFo{overflow:hidden;min-height:420px;position:relative;cursor:pointer}.kFo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.kStart:hover .kFo img{transform:scale(1.03)}
+.kBar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.kDol{display:flex;justify-content:center;margin-top:26px}
+.zwin{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:600 14.5px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .3s}.zwin:hover{border-color:var(--acc)}.zwin svg{width:16px;height:16px;flex:none}
+@media(max-width:860px){.kStart{grid-template-columns:minmax(0,1fr)}.kFo{order:-1;min-height:0;aspect-ratio:3/2}.kTx .cta{width:100%}}
+@media(max-width:480px){.kBar{gap:8px}.kBar .seg{padding:3px;gap:2px}.kBar .seg button{padding:4px 10px;font-size:13px;line-height:1.2}.kBar .zwin{padding:0 13px;font-size:13.5px}}
+
 /* model domu w kalkulatorze */
 #model{margin-bottom:14px;gap:8px}
 #model .stage3d{aspect-ratio:auto;height:clamp(230px,calc(100vh - 555px),370px);box-shadow:none}
@@ -235,7 +249,7 @@ aside{position:sticky;top:84px}
 .bar .tag{font-size:12.5px;color:#a9abae}
 .warn{background:#24211e;border-left:2px solid var(--accHi);padding:12px 14px;border-radius:2px;font-size:13.5px;color:#d9d3ca}
 .res .cta{width:100%;margin-top:4px}
-.res .lnk{width:100%;margin-top:10px}.res .lnk:hover{border-color:#efece6}#lnkBox{margin-top:12px}#lnkBox[hidden]{display:none}#lnkBox>span{color:#bdbbb6}#lnkUrl{background:#17181a;border-color:#3a3d42;color:#efece6}
+.dwa{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.res .lnk{width:100%;margin-top:10px;padding:0 10px;font-size:14px;transition:border-color .3s,background .3s}.res .lnk:disabled{opacity:.6}.res .lnk:hover{border-color:#efece6}#lnkBox{margin-top:12px}#lnkBox[hidden]{display:none}#lnkBox>span{color:#bdbbb6}#lnkUrl{background:#17181a;border-color:#3a3d42;color:#efece6}
 @media(min-width:961px) and (max-height:1000px){#model .stage3d{height:clamp(190px,calc(100vh - 600px),370px)}.res{padding:14px 22px 16px}.res .big{margin:3px 0 2px}.bars{gap:6px;margin:10px 0}.bar .tr{height:3px;margin-top:4px}.res .cta{--h:48px}.res .lnk{margin-top:8px}}
 @media(min-width:961px) and (max-height:820px){.bar .tr{display:none}.bars{gap:2px}}
 @media(min-width:961px) and (max-height:1000px){.bars.duzo .tr{display:none}.bars.duzo{gap:3px}}
@@ -243,7 +257,6 @@ aside{position:sticky;top:84px}
 .zakr>span{font-size:13.5px;font-weight:600;color:var(--mut)}.zakr .seg{display:flex}.zakr .seg button{flex:1 1 0;padding:6px 8px;line-height:1.25}
 @media(max-width:600px){.zakr .seg{border-radius:26px}.zakr .seg button{font-size:13px;border-radius:22px}}
 .card.opcja .ch{opacity:.75}
-.mbar{display:none}
 
 /* usługi: lista etapów z dużymi numerami */
 .rows{border-top:1px solid var(--line)}
@@ -341,9 +354,80 @@ footer .flogo{display:flex;align-items:center;justify-content:space-between;gap:
 footer .usl{justify-content:flex-start;margin-bottom:18px;font-size:15px;font-weight:600}footer .usl a{padding:8px 0}
 footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #26282b;padding-top:22px}
 .clist .ico,.navTel .ico{flex:none}
-.mbar .call{text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:999px;padding:10px 16px}
-.mbar .r{display:flex;gap:14px;align-items:center}
 .hp{position:absolute;left:-9999px}
+
+/* efekty wspólne */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.zmMotyw::view-transition-old(root),.zmMotyw::view-transition-new(root){animation:none;mix-blend-mode:normal}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+::selection{background:#d49a4c;color:#17181a}
+.cta,.zwin,.navTel,.row .go,.fb,.motyw,.wstecz{transition-property:translate,scale,transform,box-shadow,background,border-color,color;transition-duration:.5s;transition-timing-function:cubic-bezier(.2,.75,.15,1)}
+.cta:active,.zwin:active,.navTel:active,.fb:active,.motyw:active{scale:.97}
+.cta::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),#ffd9a366,transparent 70%)}
+.cta:hover::after{opacity:1}.dk .cta:hover::after,.res .cta:hover::after{background:radial-gradient(90px circle at var(--mx,50%) var(--my,50%),#d49a4c59,transparent 70%)}
+.cta:not(.ghost){box-shadow:inset 0 1px 0 #ffffff38,0 10px 24px -14px #a0651f99}
+.motyw{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:#efece6;cursor:pointer}.motyw:hover{border-color:var(--accHi);color:var(--accHi)}
+.motyw svg{grid-area:1/1;width:19px;height:19px;transition:opacity .4s,transform .6s cubic-bezier(.2,.75,.15,1)}.motyw .ks{opacity:1}.motyw .sl{opacity:0;transform:rotate(-90deg) scale(.5)}.motyw.c .ks{opacity:0;transform:rotate(90deg) scale(.5)}.motyw.c .sl{opacity:1;transform:none}
+@supports not (color:light-dark(red,red)){.motyw{display:none}}
+.kur{position:fixed;left:-17px;top:-17px;width:34px;height:34px;z-index:70;pointer-events:none;opacity:0;transition:opacity .3s}.kur.jest{opacity:1}
+.kur::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #d49a4c;background:#d49a4c00;transform:scale(.36);transition:transform .45s cubic-bezier(.2,.75,.15,1),background .3s}.kur.nad::before{transform:scale(1.25);background:#d49a4c1f}
+.podgl{position:fixed;left:0;top:-110px;width:176px;height:220px;z-index:15;pointer-events:none;border-radius:var(--r);overflow:hidden;clip-path:inset(50% 50% 50% 50% round 4px);transition:clip-path .55s cubic-bezier(.2,.75,.15,1)}.podgl.on{clip-path:inset(0 round 4px)}
+.podgl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .4s,transform .9s cubic-bezier(.2,.75,.15,1)}.podgl img.on{opacity:1;transform:none}
+.row{transition:padding .5s cubic-bezier(.2,.75,.15,1)}@media(hover:hover){.row:hover{padding-left:10px}}
+.mbar{display:none}
+@media(max-width:960px){
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-top:1px solid #ffffff14;transition:transform .45s cubic-bezier(.2,.75,.15,1)}
+ .mbar.schowany{transform:translateY(110%)}body{padding-bottom:70px}
+ .mbar .mb{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:999px;font:700 16px/1 Manrope,sans-serif;text-decoration:none;color:#fff;background:var(--acc)}
+ .mbar .wa{background:transparent;box-shadow:inset 0 0 0 1px #ffffff40}.mbar .mb svg{width:20px;height:20px;flex:none}.mbar .mb:active{scale:.97}
+ .mbar .mC{flex:1 1 auto;text-decoration:none;color:#fff;line-height:1.2}.mbar .mC[hidden]{display:none}.mbar .mC span{display:block;font-size:13px;color:#b5b9be}.mbar .mC strong{font:600 19px/1.25 Manrope,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+ .mbar .mC:not([hidden])~.mb{flex:none;width:48px}.mbar .mC:not([hidden])~.mb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:600px){.navTel{display:none}}
+/* koniec efektów wspólnych */
+
+/* zdjęcia na całą szerokość między sekcjami: rozchylają się i powoli najeżdżają podczas przewijania */
+.pas{height:clamp(300px,78vh,820px);overflow:clip;background:var(--panel);position:relative}
+.pas.po{background:linear-gradient(var(--bg) 50%,var(--panel) 50%)}.pas.pu{background:linear-gradient(var(--panel) 50%,var(--bg) 50%)}
+.pas div{position:absolute;inset:0;overflow:hidden}.pas img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:amb 30s ease-in-out infinite alternate}
+@media(max-width:760px){.pas{height:62vw;min-height:240px}}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .pas div{animation:pasO linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+ .pas img{animation:pasI linear both;animation-timeline:--pas;animation-range:cover}.pas{view-timeline:--pas}
+ header .bgm{animation:hero linear both;animation-timeline:scroll();animation-range:0 90vh}
+}}
+@keyframes pasO{from{clip-path:inset(9% 7% round 10px)}to{clip-path:inset(0 round 0)}}
+@keyframes pasI{from{transform:scale(1.22) translateY(-5%)}to{transform:scale(1.04) translateY(3%)}}
+@keyframes hero{to{transform:translateY(12vh) scale(1.06)}}
+
+/* usługi dodatkowe jako karty ze zdjęciem, klikalna cała karta */
+.svc{gap:clamp(18px,2.4vw,32px);border-top:0}.svc>div,.svc div+div{position:relative;padding:0 0 18px;border-left:0}
+.svc .zd{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);background:var(--soft);margin-bottom:22px}.svc .zd img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.svc>div:hover .zd img{transform:scale(1.06)}.svc h3{font-size:24px}.svc .wiec::after{content:"";position:absolute;inset:0}
+.svc>div::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accHi);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}.svc>div:hover::after{transform:none}
+.pitch div::before,.kTx::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#d49a4c2e,transparent 70%)}.pitch div:last-child::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),#ffd9a33d,transparent 70%)}.pitch div:hover::before,.kTx:hover::before{opacity:1}.kTx{position:relative}.kTx>*{position:relative}
+.js .gal .rv{transform:none;opacity:1}.js .gal .rv:not(.in){background:none}
+.js .gal .rv img{clip-path:inset(100% 0 0 0);scale:1.12;transition:clip-path 1.1s var(--ease),scale 1.5s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--i,0)*80ms),calc(var(--i,0)*80ms),0s}.js .gal .rv.in img{clip-path:inset(0);scale:1}
+
+/* oś czasu budowy */
+.os{margin-top:clamp(64px,8vw,120px)}.os h3{font-size:clamp(28px,3vw,42px);font-weight:500;margin-bottom:8px}.os h3 em{font:italic 400 1.06em "Instrument Serif",Georgia,serif;color:var(--accHi);letter-spacing:-.01em}
+.osR{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) 190px;gap:10px clamp(20px,4vw,56px);align-items:center;padding:26px 0;border-bottom:1px solid var(--darkLine)}
+.osR b{display:block;font-weight:600;font-size:18px}.osR small{color:#bcbec1;font-size:14.5px;line-height:1.45;display:block;margin-top:4px}
+.osB{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#ffffff24 1px,transparent 1px) 0 0/20% 100%,#ffffff12;overflow:hidden}
+.osB::before,.osB::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--b);border-radius:inherit;transform-origin:0 50%;transition:transform 1.8s var(--ease) .25s}
+.osB::before{background:repeating-linear-gradient(115deg,#d49a4c80 0 3px,#d49a4c2e 3px 8px)}.osB::after{width:var(--a);background:var(--accHi)}
+.js .osR:not(.in) .osB::before,.js .osR:not(.in) .osB::after{transform:scaleX(0)}
+.osL{white-space:nowrap;color:#bcbec1;font-size:15px}.osL strong{font:500 clamp(34px,3.4vw,48px)/1 Manrope;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;margin-right:8px}
+.osR .osT{grid-column:2/-1;margin:0;color:#d6d3cd;max-width:40em}
+@media(max-width:860px){.osR{grid-template-columns:minmax(0,1fr);gap:14px}.osR .osT{grid-column:auto}}
+
+/* pływające podsumowanie ceny na komputerze */
+.plyw{display:none}
+@media(min-width:961px){.plyw{position:fixed;right:24px;bottom:24px;z-index:25;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 24px;border-radius:999px;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffff24;color:#efece6;box-shadow:0 24px 50px -24px #000c;transform:translateY(120px);opacity:0;visibility:hidden;transition:transform .6s var(--ease),opacity .4s,visibility 0s .6s}
+.plyw.jest{transform:none;opacity:1;visibility:visible;transition-delay:0s}.plyw a:first-child{text-decoration:none;line-height:1.2}.plyw span{display:block;font-size:12.5px;color:#a9abae}.plyw strong{font:600 20px/1.2 Manrope;letter-spacing:-.03em;white-space:nowrap}.plyw .cta{--h:46px;padding:0 22px;font-size:15px;width:auto}
+.plyw .px{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#a9abae;font:400 22px/1 Manrope;cursor:pointer}.plyw .px:hover{color:#fff;background:#ffffff14}}
+.zmiana{animation:zmiana .7s var(--ease)}@keyframes zmiana{0%{opacity:.35;transform:translateY(6px)}100%{opacity:1;transform:none}}
 
 /* animacje wejścia przy przewijaniu (tylko gdy działa JS i użytkownik nie wyłączył ruchu) */
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
@@ -372,17 +456,10 @@ footer .line{display:flex;gap:16px 28px;justify-content:space-between;flex-wrap:
 @media(max-width:960px){
  .calc,.contact{grid-template-columns:minmax(0,1fr)}
  aside{position:static}
- .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff14}
- .mbar strong{font:600 21px Manrope;letter-spacing:-.03em;white-space:nowrap}
- .mbar a{color:var(--accHi);font-weight:700;padding:10px 0}
- .mbar a.call{color:#fff}
- body{padding-bottom:70px}
  nav .links a.hide{display:none}
 }
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}td input{max-width:none}}
 
-@media(max-width:340px){.mbar .r a:not(.call){display:none}}
-@media(max-width:420px){.mbar strong{font-size:18px}.mbar .r{gap:12px}.mbar .call{padding:10px 13px}}
 .shead .eb,.about .eb{margin:0 0 22px;max-width:none}
 .skip{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#17181a;padding:12px 18px;border-radius:999px;font-weight:700}.skip:focus{top:12px}
 .contact [aria-invalid=true]{border-color:#ff9b8a}
@@ -462,18 +539,19 @@ header.band>.wrap{position:relative;z-index:1}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav id="nav" aria-label="Główne menu"><div class="wrap">
  <a class="logo" href="#top" aria-label="DOMHART – usługi budowlane od A do Z, na górę strony"><img src="logo-poziome-jasne.webp" width="701" height="96" alt="DOMHART"></a>
- <div class="links"><a class="hide" href="#kalkulator">Kalkulator</a><a href="#uslugi">Usługi</a><a class="hide" href="#realizacje">Realizacje</a><a class="hide" href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div>
+ <div class="links"><a class="hide" href="#kalkulator">Kalkulator</a><a href="#uslugi">Usługi</a><a class="hide" href="#realizacje">Realizacje</a><a class="hide" href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></div>
+ <button type="button" class="motyw" id="motyw" aria-label="Zmień motyw"><svg class="ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="sl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>
  <a class="navTel" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>504 055 546</span></a>
 </div></nav>
 
 <header class="band dk" id="top"><div class="bgv" aria-hidden="true"><div class="bgm"><picture><source media="(max-width:600px)" srcset="hero-m.webp"><img src="hero.webp" width="1280" height="720" alt="Budowa domu na zboczu w Beskidach, widok z drona" fetchpriority="high"></picture><video class="lzv" muted loop playsinline preload="none" data-src="hero.mp4"></video></div></div><div class="wrap hero">
  <div>
-  <span class="where rv fade">Budowa domów · Żywiec i okolice</span>
+  <span class="where rv fade">Budowa domów · Żywiec i okolice</span>
   <h1 data-split>Sprawdź, ile może kosztować stan surowy <em>Twojego domu</em></h1>
-  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model 3D zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
+  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model 3D zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
   <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Policz koszt budowy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
   <ul class="stats rv" style="--i:5">
-   <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na dom do 300 m² powierzchni użytkowej</span></li>
+   <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na dom do 300 m² powierzchni użytkowej</span></li>
    <li><b><span data-count="3">3</span></b><span>etapy: surowy, zamknięty, deweloperski</span></li>
    <li><b><span data-count="1">1</span></b><span>osoba do kontaktu przez całą budowę</span></li>
   </ul>
@@ -485,11 +563,24 @@ header.band>.wrap{position:relative;z-index:1}
 <main id="tresc" tabindex="-1" style="outline:0">
 <section class="band has" id="kalkulator"><div class="amb" aria-hidden="true"><div><img src="tlo-kalkulator.webp" width="960" height="540" loading="lazy" decoding="async" alt="Gotowy dach z ciemnej dachówki, widok z drona"><video class="lzv" muted loop playsinline preload="none" data-src="tlo-kalkulator.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="head">
-  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, z podatkiem VAT. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
-  <div class="seg rv" role="group" aria-label="Tryb kalkulatora">
+  <div><p class="eb rv"><b>01</b> Kalkulator</p><h2 data-split>Kalkulator <em>stanu surowego</em></h2><p class="mut rv" style="margin:16px 0 0">Ceny orientacyjne, z podatkiem VAT. Dokładną wycenę przygotujemy po obejrzeniu projektu.</p></div>
+ </div>
+ <div class="kStart rv" id="kalkStart">
+  <div class="kTx">
+   <h3>Ustaw swój dom <em>i zobacz cenę</em></h3>
+   <ul><li>model 3D zmienia się razem z ustawieniami</li><li>osobna cena fundamentów, murów i dachu</li><li>z materiałem albo sama robocizna</li></ul>
+   <p class="kOst" id="kOst" hidden>Twoja ostatnia wycena: <b id="kSum"></b></p>
+   <button type="button" class="cta" id="kOtw" aria-expanded="false" aria-controls="kalkPanel">Otwórz kalkulator<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="kFo"><img src="dom-plakat-m.webp" srcset="dom-plakat-m.webp 800w, dom-plakat.webp 1600w" sizes="(max-width:860px) 92vw, 760px" width="1600" height="1070" loading="lazy" decoding="async" alt="Model 3D domu z poddaszem, szarą dachówką i białą elewacją"></div>
+ </div>
+ <div class="kPanel" id="kalkPanel" tabindex="-1" role="region" aria-label="Kalkulator" hidden>
+ <div class="kBar">
+  <div class="seg" role="group" aria-label="Tryb kalkulatora">
    <button id="mQuick" aria-pressed="true">Szybka wycena</button>
    <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
   </div>
+  <button type="button" class="zwin" data-zwin aria-expanded="true" aria-controls="kalkPanel">Zwiń<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
  </div>
  <div class="calc">
   <div>
@@ -500,33 +591,33 @@ header.band>.wrap{position:relative;z-index:1}
      <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
      <div class="f"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
      <div class="f"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
-     <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
+     <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
      <div class="f wide"><span>Garaż</span><div class="seg" id="segGar" role="group" aria-label="Garaż"><button type="button" data-gar="0">Bez garażu</button><button type="button" data-gar="1">1 auto</button><button type="button" data-gar="2">2 auta</button></div></div>
      <div class="f wide"><span>Elewacja <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
     </div>
-        <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
+        <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
    </div>
    </div>
-   <div class="zakr"><span id="zakL">Zakres wyceny</span><div class="seg" id="zakres" role="group" aria-labelledby="zakL"><button type="button" data-z="0">Stan surowy otwarty</button><button type="button" data-z="1">Z oknami i drzwiami</button><button type="button" data-z="2">Z oknami i elewacją</button></div></div>
+   <div class="zakr"><span id="zakL">Zakres wyceny</span><div class="seg" id="zakres" role="group" aria-labelledby="zakL"><button type="button" data-z="0">Stan surowy otwarty</button><button type="button" data-z="1">Z oknami i drzwiami</button><button type="button" data-z="2">Z oknami i elewacją</button></div></div>
    <div id="stages"></div>
-   <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
+   <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
    <details class="zal" id="zal"><summary>Co zakłada ta wycena</summary>
     <label class="f"><span>Powierzchnia użytkowa do VAT <small id="puSkad"></small></span><div class="unit"><input type="number" id="pu" min="30" max="2000" inputmode="numeric"><em>m²</em></div></label>
     <p id="zVat"></p>
     <ul>
-     <li>Stawki opierają się na cenach materiałów i robocizny w województwie śląskim. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</li>
-     <li>Grubość ścian zależy od wybranego pustaka, kondygnacja ma 2,8 m wysokości. Ilości liczymy z powierzchni, typu domu i kąta dachu, a w szczegółowej wycenie możesz je poprawić.</li>
-     <li>Działka jest równa, grunt nośny i suchy, a dom nie ma piwnicy. Skarpa, skała lub wysoka woda podnoszą koszt fundamentów i robót ziemnych.</li>
-     <li>Drenaż doliczamy tylko po zaznaczeniu go w fundamentach, bo nie każda działka go wymaga.</li>
-     <li>Ściany działowe doliczamy po zaznaczeniu ich w etapie Mury i stropy, bo stan surowy zwykle ich nie wymaga.</li>
-     <li>Okna, drzwi, brama i elewacja wchodzą do ceny dopiero po zaznaczeniu tych etapów. Liczbę okien bierzemy z modelu, a w projekcie może być inna.</li>
+     <li>Stawki opierają się na cenach materiałów i robocizny w województwie śląskim. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</li>
+     <li>Grubość ścian zależy od wybranego pustaka, kondygnacja ma 2,8 m wysokości. Ilości liczymy z powierzchni, typu domu i kąta dachu, a w szczegółowej wycenie możesz je poprawić.</li>
+     <li>Działka jest równa, grunt nośny i suchy, a dom nie ma piwnicy. Skarpa, skała lub wysoka woda podnoszą koszt fundamentów i robót ziemnych.</li>
+     <li>Drenaż doliczamy tylko po zaznaczeniu go w fundamentach, bo nie każda działka go wymaga.</li>
+     <li>Ściany działowe doliczamy po zaznaczeniu ich w etapie Mury i stropy, bo stan surowy zwykle ich nie wymaga.</li>
+     <li>Okna, drzwi, brama i elewacja wchodzą do ceny dopiero po zaznaczeniu tych etapów. Liczbę okien bierzemy z modelu, a w projekcie może być inna.</li>
      <li>Cena nie obejmuje instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu.</li>
     </ul></details>
   </div>
   <aside>
    <div class="house" id="model">
   <div class="stage3d" id="stage3d">
-  <img class="poster" id="poster" src="plac.webp" width="960" height="720" alt="Pusta działka przygotowana pod budowę domu" decoding="async">
+  <img class="poster" id="poster" src="plac.webp" loading="lazy" width="960" height="720" alt="Pusta działka przygotowana pod budowę domu" decoding="async">
   <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
   <div class="vtab" role="group" aria-label="Widok domu"><button type="button" id="tab3d" aria-pressed="true">Model 3D</button><button type="button" id="tabViz" aria-pressed="false">Wizualizacja</button></div>
   <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
@@ -535,7 +626,7 @@ header.band>.wrap{position:relative;z-index:1}
   <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
   </div>
   <div class="mtools" id="mtools"><p class="dims" id="dims">&nbsp;</p><label class="spin" id="spin"><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut">wolno</b></label><label class="spin" id="tempo"><span>Tempo budowy</span><input type="range" id="rTempo" min="0" max="100" step="10"><b id="tempoOut">normalnie</b></label></div>
-  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p>
+  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p>
   </div>
    <div class="res" id="wynik">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
@@ -543,11 +634,14 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="m2" id="m2"></div>
     <div class="m2" id="stan"></div>
     <div class="bars" id="bars"></div>
-    <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <button type="button" class="copy lnk" id="cpLink"><span role="status">Skopiuj link do tej wyceny</span></button>
+    <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="dwa"><button type="button" class="copy lnk" id="cpPdf"><span role="status">Pobierz wycenę (PDF)</span></button>
+    <button type="button" class="copy lnk" id="cpLink"><span role="status">Skopiuj link</span></button></div>
     <label class="f" id="lnkBox" hidden><span>Skopiuj ten adres ręcznie</span><input id="lnkUrl" readonly></label>
    </div>
   </aside>
+ </div>
+ <div class="kDol"><button type="button" class="zwin" data-zwin aria-expanded="true" aria-controls="kalkPanel">Zwiń kalkulator<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
  </div>
 </div></section>
 
@@ -557,27 +651,29 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Możesz zlecić nam cały dom albo tylko wybrany etap. Pracujemy na naszym materiale lub na Twoim, wtedy płacisz tylko za robociznę.</p>
  </div>
  <div class="rows">
-  <article class="row rv"><span class="no">01</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#sso">Stan surowy otwarty</a></h3><p>Dom stoi i ma dach.</p></div><ul><li>fundamenty lub płyta fundamentowa</li><li>mury, wieńce, stropy i schody</li><li>kominy i więźba dachowa</li><li>pokrycie dachu z obróbkami i rynnami</li></ul><a class="go" href="budowa-domow-zywiec.html#sso" aria-label="Zobacz szczegóły: stan surowy otwarty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-  <article class="row rv"><span class="no">02</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#ssz">Stan surowy zamknięty</a></h3><p>Dom jest zamknięty i bezpieczny na zimę.</p></div><ul><li>okna i drzwi zewnętrzne</li><li>brama garażowa</li><li>okna dachowe</li></ul><a class="go" href="budowa-domow-zywiec.html#ssz" aria-label="Zobacz szczegóły: stan surowy zamknięty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-  <article class="row rv"><span class="no">03</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#deweloperski">Stan deweloperski</a></h3><p>Dom gotowy do wykończenia wnętrz.</p></div><ul><li>instalacje i tynki</li><li>wylewki i ocieplenie</li><li>elewacja</li></ul><a class="go" href="budowa-domow-zywiec.html#deweloperski" aria-label="Zobacz szczegóły: stan deweloperski"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  <article class="row rv" data-foto="14-dom-stan-surowy-m.webp"><span class="no">01</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#sso">Stan surowy otwarty</a></h3><p>Dom stoi i ma dach.</p></div><ul><li>fundamenty lub płyta fundamentowa</li><li>mury, wieńce, stropy i schody</li><li>kominy i więźba dachowa</li><li>pokrycie dachu z obróbkami i rynnami</li></ul><a class="go" href="budowa-domow-zywiec.html#sso" aria-label="Zobacz szczegóły: stan surowy otwarty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  <article class="row rv" data-foto="11-dachowka-m.webp"><span class="no">02</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#ssz">Stan surowy zamknięty</a></h3><p>Dom jest zamknięty i bezpieczny na zimę.</p></div><ul><li>okna i drzwi zewnętrzne</li><li>brama garażowa</li><li>okna dachowe</li></ul><a class="go" href="budowa-domow-zywiec.html#ssz" aria-label="Zobacz szczegóły: stan surowy zamknięty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  <article class="row rv" data-foto="23-okno-luk-m.webp"><span class="no">03</span><div><h3><a class="ul" href="budowa-domow-zywiec.html#deweloperski">Stan deweloperski</a></h3><p>Dom gotowy do wykończenia wnętrz.</p></div><ul><li>instalacje i tynki</li><li>wylewki i ocieplenie</li><li>elewacja</li></ul><a class="go" href="budowa-domow-zywiec.html#deweloperski" aria-label="Zobacz szczegóły: stan deweloperski"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
  </div>
  <div class="pitch">
-  <div class="rv"><h3>Z materiałem</h3><p>Zajmiemy się wszystkim: materiałem, dostawami i ekipą. Ty doglądasz postępów.</p></div>
-  <div class="rv" style="--i:1"><h3>Sama robocizna</h3><p>Masz własny materiał? W porządku. Wykonamy samą robociznę, a kalkulator policzy ją osobno.</p></div>
+  <div class="rv"><h3>Z materiałem</h3><p>Zajmiemy się wszystkim: materiałem, dostawami i ekipą. Ty doglądasz postępów.</p></div>
+  <div class="rv" style="--i:1"><h3>Sama robocizna</h3><p>Masz własny materiał? W porządku. Wykonamy samą robociznę, a kalkulator policzy ją osobno.</p></div>
  </div>
  <h3 class="sub rv">Robimy też</h3>
  <div class="svc">
-  <div class="rv"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 34 20 8l16 26M10 34V24h20v10M16 18h8M20 14v4"/></svg><h3>Adaptacje poddaszy</h3><p class="mut">Zamieniamy nieużytkowe poddasze w pokoje: ocieplenie, ścianki, okna dachowe.</p><a class="wiec" href="adaptacja-poddasza-zywiec.html">Więcej o adaptacji poddasza</a></div>
-  <div class="rv" style="--i:1"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 20h30v5a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8zM9 20V9a3 3 0 0 1 6 0M12 33l-1 3M28 33l1 3"/></svg><h3>Łazienki</h3><p class="mut">Remonty i wykończenia łazienek pod klucz, od skucia po biały montaż.</p><a class="wiec" href="remont-lazienki-zywiec.html">Więcej o remoncie łazienki</a></div>
-  <div class="rv" style="--i:2"><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h14v8H4zM22 8h14v8H22zM4 20h8v8H4zM16 20h20v8H16zM4 32h20v4M28 32h8v4"/></svg><h3>Kostka brukowa</h3><p class="mut">Podjazdy, tarasy, ścieżki i obrzeża wokół domu.</p><a class="wiec" href="kostka-brukowa-zywiec.html">Więcej o kostce brukowej</a></div>
+  <div class="rv"><span class="zd"><img src="12-dach-z-drona-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Dach z oknami dachowymi z lotu ptaka"></span><h3>Adaptacje poddaszy</h3><p class="mut">Zamieniamy nieużytkowe poddasze w pokoje: ocieplenie, ścianki, okna dachowe.</p><a class="wiec" href="adaptacja-poddasza-zywiec.html">Więcej o adaptacji poddasza</a></div>
+  <div class="rv" style="--i:1"><span class="zd"><img src="20-lazienka-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wykończona łazienka"></span><h3>Łazienki</h3><p class="mut">Remonty i wykończenia łazienek pod klucz, od skucia po biały montaż.</p><a class="wiec" href="remont-lazienki-zywiec.html">Więcej o remoncie łazienki</a></div>
+  <div class="rv" style="--i:2"><span class="zd"><img src="18-kostka-kolo-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka brukowa ułożona w koło"></span><h3>Kostka brukowa</h3><p class="mut">Podjazdy, tarasy, ścieżki i obrzeża wokół domu.</p><a class="wiec" href="kostka-brukowa-zywiec.html">Więcej o kostce brukowej</a></div>
  </div>
- <div class="heroRow rv"><a class="cta" href="#kontakt">Zapytaj o termin i wycenę<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <div class="heroRow rv"><a class="cta" href="#kontakt">Zapytaj o termin i wycenę<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
+
+<div class="pas pu"><div><img src="02-szczyt-gory-m.webp" srcset="02-szczyt-gory-m.webp 720w, 02-szczyt-gory.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Szczyt domu w budowie z widokiem na Beskidy"></div></div>
 
 <section class="band" id="realizacje"><div class="wrap">
  <div class="shead">
-  <div><p class="eb rv"><b>03</b> Realizacje</p><h2 data-split>Prosto z naszych <em>realizacji</em></h2></div>
-  <p class="mut rv" style="--i:2">Wszystko nagrywaliśmy sami, na naszych budowach w Beskidach: od wykopu i betonu z pompy, przez mury i więźbę, po dach, kostkę i ogród.</p>
+  <div><p class="eb rv"><b>03</b> Realizacje</p><h2 data-split>Prosto z naszych <em>realizacji</em></h2></div>
+  <p class="mut rv" style="--i:2">Wszystko nagrywaliśmy sami, na naszych budowach w Beskidach: od wykopu i betonu z pompy, przez mury i więźbę, po dach, kostkę i ogród.</p>
  </div>
  <div class="reels rv">
   <figure class="reel"><img src="beton.webp" srcset="beton-m.webp 800w, beton.webp 1280w" sizes="(max-width:760px) 90vw, 55vw" width="1280" height="720" loading="lazy" decoding="async" alt="Kadr z budowy: fundamenty i lanie betonu"><video class="lzv" muted loop playsinline preload="none" data-src="beton.mp4" aria-hidden="true" tabindex="-1"></video></figure>
@@ -585,30 +681,30 @@ header.band>.wrap{position:relative;z-index:1}
   <figure class="reel"><img src="ogrod.webp" srcset="ogrod-m.webp 800w, ogrod.webp 1280w" sizes="(max-width:760px) 90vw, 55vw" width="1280" height="720" loading="lazy" decoding="async" alt="Kadr z budowy: kostka brukowa i ogród"><video class="lzv" muted loop playsinline preload="none" data-src="ogrod.mp4" aria-hidden="true" tabindex="-1"></video></figure>
  </div>
  <div class="gal cut" id="gal">
-  <button type="button" data-full="01-pejzaz-dron.webp"><img src="01-pejzaz-dron-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Budowa w Beskidach, widok z drona"></button>
-  <button type="button" data-full="03-pompa-z-gory.webp"><img src="03-pompa-z-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Lanie betonu z pompy, widok z góry"></button>
-  <button type="button" data-full="04-wozidlo-beton.webp"><img src="04-wozidlo-beton-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Beton z wozidła prosto do wykopu"></button>
-  <button type="button" data-full="02-szczyt-gory.webp"><img src="02-szczyt-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Szczyt domu z widokiem na góry"></button>
-  <button type="button" data-full="06-lawy-dron.webp"><img src="06-lawy-dron-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Ławy fundamentowe z lotu ptaka"></button>
-  <button type="button" data-full="15-beton-lawa.webp"><img src="15-beton-lawa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Świeżo wylana ława"></button>
-  <button type="button" data-full="24-lawy-zbrojenie.webp"><img src="24-lawy-zbrojenie-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Zbrojenie ławy w szalunku"></button>
-  <button type="button" data-full="05-plyta-fundamentowa.webp"><img src="05-plyta-fundamentowa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Płyta fundamentowa na stoku"></button>
-  <button type="button" data-full="07-mury-parter.webp"><img src="07-mury-parter-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Mury parteru"></button>
-  <button type="button" data-full="22-zbrojenie-stropu.webp"><img src="22-zbrojenie-stropu-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Zbrojenie stropu nad doliną"></button>
-  <button type="button" data-full="09-szczyt-niebo.webp"><img src="09-szczyt-niebo-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Szczyt i krokwie"></button>
-  <button type="button" data-full="08-wiezba-szczyt.webp"><img src="08-wiezba-szczyt-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Więźba dachowa"></button>
-  <button type="button" data-full="10-wiezba.webp"><img src="10-wiezba-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Więźba na murach"></button>
-  <button type="button" data-full="14-dom-stan-surowy.webp"><img src="14-dom-stan-surowy-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Stan surowy z dachem"></button>
-  <button type="button" data-full="21-dach-blacha.webp"><img src="21-dach-blacha-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dach z blachodachówki"></button>
-  <button type="button" data-full="11-dachowka.webp"><img src="11-dachowka-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Pokrycie z dachówki i okna dachowe"></button>
-  <button type="button" data-full="12-dach-z-drona.webp"><img src="12-dach-z-drona-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Gotowy dach z drona"></button>
-  <button type="button" data-full="13-jesien-beskidy.webp"><img src="13-jesien-beskidy-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jesienna budowa w Beskidach"></button>
-  <button type="button" data-full="17-altana-noc.webp"><img src="17-altana-noc-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Altana z piecem wieczorem"></button>
-  <button type="button" data-full="16-ogrod.webp"><img src="16-ogrod-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka, obrzeża i ogród"></button>
-  <button type="button" data-full="18-kostka-kolo.webp"><img src="18-kostka-kolo-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka brukowa ułożona w koło"></button>
-  <button type="button" data-full="19-kuchnia-letnia.webp"><img src="19-kuchnia-letnia-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kuchnia letnia z cegły"></button>
-  <button type="button" data-full="20-lazienka.webp"><img src="20-lazienka-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wykończona łazienka"></button>
-  <button type="button" data-full="23-okno-luk.webp"><img src="23-okno-luk-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wnętrze z oknem w łuku"></button>
+  <button type="button" class="rv" style="--i:1" data-full="01-pejzaz-dron.webp"><img src="01-pejzaz-dron-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Budowa w Beskidach, widok z drona"></button>
+  <button type="button" class="rv" style="--i:2" data-full="03-pompa-z-gory.webp"><img src="03-pompa-z-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Lanie betonu z pompy, widok z góry"></button>
+  <button type="button" class="rv" style="--i:3" data-full="04-wozidlo-beton.webp"><img src="04-wozidlo-beton-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Beton z wozidła prosto do wykopu"></button>
+  <button type="button" class="rv" style="--i:0" data-full="02-szczyt-gory.webp"><img src="02-szczyt-gory-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Szczyt domu z widokiem na góry"></button>
+  <button type="button" class="rv" style="--i:1" data-full="06-lawy-dron.webp"><img src="06-lawy-dron-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Ławy fundamentowe z lotu ptaka"></button>
+  <button type="button" class="rv" style="--i:2" data-full="15-beton-lawa.webp"><img src="15-beton-lawa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Świeżo wylana ława"></button>
+  <button type="button" class="rv" style="--i:3" data-full="24-lawy-zbrojenie.webp"><img src="24-lawy-zbrojenie-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Zbrojenie ławy w szalunku"></button>
+  <button type="button" class="rv" style="--i:0" data-full="05-plyta-fundamentowa.webp"><img src="05-plyta-fundamentowa-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Płyta fundamentowa na stoku"></button>
+  <button type="button" class="rv" style="--i:1" data-full="07-mury-parter.webp"><img src="07-mury-parter-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Mury parteru"></button>
+  <button type="button" class="rv" style="--i:2" data-full="22-zbrojenie-stropu.webp"><img src="22-zbrojenie-stropu-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Zbrojenie stropu nad doliną"></button>
+  <button type="button" class="rv" style="--i:3" data-full="09-szczyt-niebo.webp"><img src="09-szczyt-niebo-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Szczyt i krokwie"></button>
+  <button type="button" class="rv" style="--i:0" data-full="08-wiezba-szczyt.webp"><img src="08-wiezba-szczyt-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Więźba dachowa"></button>
+  <button type="button" class="rv" style="--i:1" data-full="10-wiezba.webp"><img src="10-wiezba-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Więźba na murach"></button>
+  <button type="button" class="rv" style="--i:2" data-full="14-dom-stan-surowy.webp"><img src="14-dom-stan-surowy-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Stan surowy z dachem"></button>
+  <button type="button" class="rv" style="--i:3" data-full="21-dach-blacha.webp"><img src="21-dach-blacha-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Dach z blachodachówki"></button>
+  <button type="button" class="rv" style="--i:0" data-full="11-dachowka.webp"><img src="11-dachowka-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Pokrycie z dachówki i okna dachowe"></button>
+  <button type="button" class="rv" style="--i:1" data-full="12-dach-z-drona.webp"><img src="12-dach-z-drona-m.webp" width="1600" height="898" loading="lazy" decoding="async" alt="Gotowy dach z drona"></button>
+  <button type="button" class="rv" style="--i:2" data-full="13-jesien-beskidy.webp"><img src="13-jesien-beskidy-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Jesienna budowa w Beskidach"></button>
+  <button type="button" class="rv" style="--i:3" data-full="17-altana-noc.webp"><img src="17-altana-noc-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Altana z piecem wieczorem"></button>
+  <button type="button" class="rv" style="--i:0" data-full="16-ogrod.webp"><img src="16-ogrod-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka, obrzeża i ogród"></button>
+  <button type="button" class="rv" style="--i:1" data-full="18-kostka-kolo.webp"><img src="18-kostka-kolo-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kostka brukowa ułożona w koło"></button>
+  <button type="button" class="rv" style="--i:2" data-full="19-kuchnia-letnia.webp"><img src="19-kuchnia-letnia-m.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Kuchnia letnia z cegły"></button>
+  <button type="button" class="rv" style="--i:3" data-full="20-lazienka.webp"><img src="20-lazienka-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wykończona łazienka"></button>
+  <button type="button" class="rv" style="--i:0" data-full="23-okno-luk.webp"><img src="23-okno-luk-m.webp" width="900" height="1600" loading="lazy" decoding="async" alt="Wnętrze z oknem w łuku"></button>
  </div>
  <div class="galMore"><button type="button" class="cta ghost" id="galMore">Pokaż wszystkie zdjęcia (24)</button></div>
 </div></section>
@@ -617,30 +713,39 @@ header.band>.wrap{position:relative;z-index:1}
 <section class="band dk has" id="proces"><div class="amb" aria-hidden="true"><div><img src="tlo-proces.webp" width="960" height="540" loading="lazy" decoding="async" alt="Dachówka i rynny na domu w stanie surowym"><video class="lzv" muted loop playsinline preload="none" data-src="tlo-proces.mp4" tabindex="-1"></video></div></div><div class="wrap">
  <div class="shead">
   <div><p class="eb rv"><b>04</b> Jak pracujemy</p><h2 data-split>Od telefonu <em>do odbioru</em></h2></div>
-  <p class="mut rv" style="--i:2">Najpierw rozmowa i wycena, potem umowa z terminami. W trakcie budowy wiesz, co się dzieje i kto za to odpowiada.</p>
+  <p class="mut rv" style="--i:2">Najpierw rozmowa i wycena, potem umowa z terminami. W trakcie budowy wiesz, co się dzieje i kto za to odpowiada.</p>
  </div>
  <ol class="proc" id="proc">
-  <li class="rv"><span class="no">01</span><h3>Rozmowa</h3><p>Dzwonisz albo wysyłasz zapytanie z kalkulatora. Pytamy o projekt, działkę i termin.</p></li>
-  <li class="rv" style="--i:1"><span class="no">02</span><h3>Wycena</h3><p>Oglądamy projekt i teren, a potem przygotowujemy dokładną ofertę z podziałem na etapy.</p></li>
-  <li class="rv" style="--i:2"><span class="no">03</span><h3>Umowa</h3><p>Spisujemy zakres, cenę i terminy, żeby od początku było jasne, co i kiedy się wydarzy.</p></li>
-  <li class="rv" style="--i:3"><span class="no">04</span><h3>Budowa i odbiór</h3><p>Jedna osoba prowadzi Twoją budowę i jest z Tobą w kontakcie aż do odbioru.</p></li>
+  <li class="rv"><span class="no">01</span><h3>Rozmowa</h3><p>Dzwonisz albo wysyłasz zapytanie z kalkulatora. Pytamy o projekt, działkę i termin.</p></li>
+  <li class="rv" style="--i:1"><span class="no">02</span><h3>Wycena</h3><p>Oglądamy projekt i teren, a potem przygotowujemy dokładną ofertę z podziałem na etapy.</p></li>
+  <li class="rv" style="--i:2"><span class="no">03</span><h3>Umowa</h3><p>Spisujemy zakres, cenę i terminy, żeby od początku było jasne, co i kiedy się wydarzy.</p></li>
+  <li class="rv" style="--i:3"><span class="no">04</span><h3>Budowa i odbiór</h3><p>Jedna osoba prowadzi Twoją budowę i jest z Tobą w kontakcie aż do odbioru.</p></li>
  </ol>
+ <div class="os">
+  <h3 class="rv">Ile trwa <em>stan surowy</em></h3>
+  <p class="mut rv" style="margin:0 0 18px;max-width:38em">Tyle zajmuje to zwykle przy typowym domu, licząc od początku prac. Beton musi dojrzeć, a zimą budowa może stanąć.</p>
+  <div class="osR rv"><div><b>Stan surowy otwarty</b><small>fundamenty, mury, strop i dach</small></div><div class="osB" style="--a:50%;--b:80%" aria-hidden="true"></div><div class="osL"><strong><span data-count="2.5">2,5</span>–<span data-count="4">4</span></strong>miesiące</div></div>
+  <div class="osR rv"><div><b>Stan surowy zamknięty</b><small>to samo oraz okna, drzwi i brama</small></div><div class="osB" style="--a:60%;--b:100%" aria-hidden="true"></div><div class="osL"><strong><span data-count="3">3</span>–<span data-count="5">5</span></strong>miesięcy</div></div>
+  <div class="osR rv"><div><b>Stan deweloperski</b><small>instalacje, tynki, wylewki i elewacja</small></div><p class="osT">Zależy od instalacji i czasu schnięcia tynków oraz wylewek. Termin wpisujemy do umowy.</p></div>
+ </div>
 </div></section>
 
 <section class="band has" id="o-nas"><div class="amb" aria-hidden="true"><div><img src="tlo-o-nas.webp" width="960" height="540" loading="lazy" decoding="async" alt="Budowa domu na zboczu w Beskidach, widok z drona"><video class="lzv" muted loop playsinline preload="none" data-src="tlo-o-nas.mp4" tabindex="-1"></video></div></div><div class="wrap about">
  <div>
-  <p class="eb rv"><b>05</b> O nas</p>
-  <h2 data-split>Lokalna ekipa <em>z Jeleśni</em></h2>
-  <p class="big rv">Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
-  <p class="mut rv">Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
+  <p class="eb rv"><b>05</b> O nas</p>
+  <h2 data-split>Lokalna ekipa <em>z Jeleśni</em></h2>
+  <p class="big rv">Budujemy domy jednorodzinne w Żywcu i okolicach, a także robimy adaptacje poddaszy, łazienki i kostkę brukową.</p>
+  <p class="mut rv">Stawiamy na jasne zasady: najpierw rozmowa i wycena, potem umowa z terminami, a w trakcie budowy stały kontakt z jedną osobą, która odpowiada za Twój dom.</p>
  </div>
  <ul class="facts">
   <li class="rv"><i>i.</i><b>Jeden wykonawca</b><span>Od fundamentów po stan deweloperski, bez szukania kolejnych ekip.</span></li>
-  <li class="rv" style="--i:1"><i>ii.</i><b>Uczciwa wycena</b><span>Kalkulator pokazuje widełki od razu, a dokładną ofertę dostajesz po obejrzeniu projektu.</span></li>
-  <li class="rv" style="--i:2"><i>iii.</i><b>Blisko Ciebie</b><span>Żywiec, Jeleśnia, Milówka, Węgierska Górka, Łodygowice, Radziechowy-Wieprz, Gilowice, Świnna i okolice.</span></li>
+  <li class="rv" style="--i:1"><i>ii.</i><b>Uczciwa wycena</b><span>Kalkulator pokazuje widełki od razu, a dokładną ofertę dostajesz po obejrzeniu projektu.</span></li>
+  <li class="rv" style="--i:2"><i>iii.</i><b>Blisko Ciebie</b><span>Żywiec, Jeleśnia, Milówka, Węgierska Górka, Łodygowice, Radziechowy-Wieprz, Gilowice, Świnna i okolice.</span></li>
   <li class="rv" style="--i:3"><a class="cta" href="tel:+48504055546" style="grid-column:1/-1;justify-self:start">Zadzwoń: 504 055 546<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
  </ul>
 </div></section>
+
+<div class="pas po"><div><img src="17-altana-noc-m.webp" srcset="17-altana-noc-m.webp 720w, 17-altana-noc.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Oświetlona altana z drewnianą więźbą i piecem, wieczorem"></div></div>
 
 <section class="band" id="pytania" style="background:var(--panel)"><div class="wrap">
  <div class="shead">
@@ -648,14 +753,14 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">396–555 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">421–595 tys. zł</b>, a z oknami i elewacją <b data-prz="2">464–659 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
-  <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
-  <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch i pół do czterech miesięcy, a zamknięty od trzech do pięciu. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
-  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">22 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
-  <details class="rv"><summary>Czego nie ma w cenie z kalkulatora?</summary><p>Kalkulator nie obejmuje instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu. Zakłada równą działkę z nośnym gruntem i dom bez piwnicy. Pełną listę znajdziesz pod wyceną, w części „Co zakłada ta wycena”.</p></details>
-  <details class="rv"><summary>Czy mogę kupić materiał sam?</summary><p>Tak. Możesz zlecić samą robociznę, całość z materiałem albo pomieszać to między etapami. W kalkulatorze przełączysz to osobno dla fundamentów, murów i dachu.</p></details>
-  <details class="rv"><summary>Jaki VAT zapłacę za budowę?</summary><p>Za budowę domu do 300 m² powierzchni użytkowej obowiązuje 8% VAT. Przy większym domu od nadwyżki płaci się 23% i kalkulator to uwzględnia. Prace poza budynkiem, na przykład kostka brukowa na podjeździe, mają zwykle 23%.</p></details>
-  <details class="rv"><summary>Gdzie budujecie?</summary><p>W Żywcu, Jeleśni, Milówce, Węgierskiej Górce, Łodygowicach, Radziechowach-Wieprzu, Gilowicach, Świnnej i okolicach. Jeśli Twoja działka jest trochę dalej, zadzwoń i zapytaj.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">396–555 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">421–595 tys. zł</b>, a z oknami i elewacją <b data-prz="2">464–659 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
+  <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch i pół do czterech miesięcy, a zamknięty od trzech do pięciu. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
+  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">22 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
+  <details class="rv"><summary>Czego nie ma w cenie z kalkulatora?</summary><p>Kalkulator nie obejmuje instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu. Zakłada równą działkę z nośnym gruntem i dom bez piwnicy. Pełną listę znajdziesz pod wyceną, w części „Co zakłada ta wycena”.</p></details>
+  <details class="rv"><summary>Czy mogę kupić materiał sam?</summary><p>Tak. Możesz zlecić samą robociznę, całość z materiałem albo pomieszać to między etapami. W kalkulatorze przełączysz to osobno dla fundamentów, murów i dachu.</p></details>
+  <details class="rv"><summary>Jaki VAT zapłacę za budowę?</summary><p>Za budowę domu do 300 m² powierzchni użytkowej obowiązuje 8% VAT. Przy większym domu od nadwyżki płaci się 23% i kalkulator to uwzględnia. Prace poza budynkiem, na przykład kostka brukowa na podjeździe, mają zwykle 23%.</p></details>
+  <details class="rv"><summary>Gdzie budujecie?</summary><p>W Żywcu, Jeleśni, Milówce, Węgierskiej Górce, Łodygowicach, Radziechowach-Wieprzu, Gilowicach, Świnnej i okolicach. Jeśli Twoja działka jest trochę dalej, zadzwoń i zapytaj.</p></details>
  </div>
 </div></section>
 
@@ -663,12 +768,12 @@ header.band>.wrap{position:relative;z-index:1}
  <div>
   <p class="eb rv"><b>07</b> Kontakt</p>
   <h2 data-split>Porozmawiajmy o <em>Twojej budowie</em></h2>
-  <p class="lead rv" style="color:#c9c7c2;margin:22px 0 0">Zostaw numer, a oddzwonimy, przejrzymy projekt i przygotujemy dokładną ofertę. Twoja wycena z kalkulatora dołączy się sama.</p>
+  <p class="lead rv" style="color:#c9c7c2;margin:22px 0 0">Zostaw numer, a oddzwonimy, przejrzymy projekt i przygotujemy dokładną ofertę. Jeśli policzysz dom w kalkulatorze, wycena dołączy się sama.</p>
   <ul class="clist rv">
    <li><a href="tel:+48504055546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>504 055 546</a></li>
    <li><a href="mailto:kontakt@domhart.pl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kontakt@domhart.pl</a></li>
    <li><a href="https://www.facebook.com/profile.php?id=61584384914007" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>Facebook: DOMHART</a></li>
-   <li><span class="loc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jeleśnia, działamy w Żywcu i okolicach</span></li>
+   <li><span class="loc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Jeleśnia, działamy w Żywcu i okolicach</span></li>
   </ul>
  </div>
  <form id="form" class="rv zoom" style="--i:2" novalidate>
@@ -683,8 +788,8 @@ header.band>.wrap{position:relative;z-index:1}
   </div>
   <div class="f"><label for="fProj">Link do projektu (opcjonalnie)</label><input id="fProj" name="projekt" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. z Dysku Google albo strony z projektami" aria-describedby="fProjI">
    <small id="fProjI">Udostępnij plik każdemu, kto ma link. Możesz też wysłać projekt e-mailem na <a href="mailto:kontakt@domhart.pl?subject=Projekt%20domu">kontakt@domhart.pl</a> albo link SMS-em na <a href="sms:+48504055546">504 055 546</a>.</small></div>
-  <label class="f"><span>Wiadomość i Twoja wycena</span><textarea id="fMsg" name="wiadomosc" rows="7"></textarea></label>
-  <label class="rodo"><input type="checkbox" id="fRodo" aria-required="true" aria-describedby="fErr"><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania oferty i kontaktu w tej sprawie, zgodnie z RODO. Zgodę mogę w każdej chwili wycofać.</span></label>
+  <label class="f"><span>Wiadomość i Twoja wycena</span><textarea id="fMsg" name="wiadomosc" rows="7"></textarea></label>
+  <label class="rodo"><input type="checkbox" id="fRodo" aria-required="true" aria-describedby="fErr"><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania oferty i kontaktu w tej sprawie, zgodnie z RODO. Zgodę mogę w każdej chwili wycofać.</span></label>
   <div class="err" id="fErr" aria-live="polite"></div>
   <button class="cta" type="submit" id="fBtn">Wyślij zapytanie<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <div id="fOk" role="status" hidden></div>
@@ -695,12 +800,18 @@ header.band>.wrap{position:relative;z-index:1}
 <footer class="band"><div class="wrap">
  <p class="big rv"><a href="#kontakt" style="text-decoration:none;color:inherit">Zbudujmy <em>Twój dom.</em></a></p>
  <div class="flogo"><img src="logo-jasne.png" width="640" height="306" alt="DOMHART – usługi budowlane od A do Z" loading="lazy"><a class="fb" href="https://www.facebook.com/profile.php?id=61584384914007" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>DOMHART na Facebooku</a></div>
- <div class="line usl"><a class="ul" href="budowa-domow-zywiec.html">Budowa domów</a><a class="ul" href="adaptacja-poddasza-zywiec.html">Adaptacje poddaszy</a><a class="ul" href="remont-lazienki-zywiec.html">Remonty łazienek</a><a class="ul" href="kostka-brukowa-zywiec.html">Kostka brukowa</a><a class="ul" href="#pytania">Pytania i odpowiedzi</a></div>
- <div class="line"><span>© <span id="yr">2026</span> DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div>
+ <div class="line usl"><a class="ul" href="budowa-domow-zywiec.html">Budowa domów</a><a class="ul" href="adaptacja-poddasza-zywiec.html">Adaptacje poddaszy</a><a class="ul" href="remont-lazienki-zywiec.html">Remonty łazienek</a><a class="ul" href="kostka-brukowa-zywiec.html">Kostka brukowa</a><a class="ul" href="#pytania">Pytania i odpowiedzi</a></div>
+ <div class="line"><span>© <span id="yr">2026</span> DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div>
 </div></footer>
 
-<div class="mbar" role="region" aria-label="Wycena i telefon"><div><div class="small" style="color:#b5b9be">Orientacyjnie</div><strong id="mSum">…</strong></div><div class="r"><a href="#wynik">Szczegóły</a><a class="call" href="tel:+48504055546" aria-label="Zadzwoń: 504 055 546"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Zadzwoń</a></div></div>
+<div class="mbar" id="mbar" role="region" aria-label="Szybki kontakt"><a class="mC" id="mCena" href="#wynik" hidden><span>Twoja wycena</span><strong id="mSum">…</strong></a><a class="mb" href="tel:+48504055546"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span>Zadzwoń</span></a><a class="mb wa" href="https://wa.me/48504055546?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20domhart.pl." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.2Z"/><path d="M9 8.2c-.9.9-.6 2.700.9 4.300s3.500 2.300 4.500 1.500c.6-.5.6-1 .1-1.300l-1.200-.7c-.4-.2-.7 0-1 .4-.9-.3-1.700-1.100-2-2 .4-.3.6-.6.4-1l-.6-1.200c-.3-.5-.7-.4-1.100 0Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></div>
+<div class="plyw" id="plyw" role="region" aria-label="Twoja wycena"><a href="#wynik"><span>Twoja wycena</span><strong id="pSum">…</strong></a><a class="cta pz" href="#kontakt" id="pForm">Wyślij zapytanie</a><button type="button" class="px" aria-label="Ukryj podsumowanie">×</button></div>
 
+<script>
+/* Model domu: na komputerze w prawej kolumnie nad ceną, na telefonie nad ustawieniami domu (przyklejony, żeby było widać zmiany) */
+(()=>{const m=document.getElementById('model'),slot=document.getElementById('domSlot'),as=document.querySelector('#kalkulator aside'),q=matchMedia('(max-width:960px)');
+const put=()=>q.matches?slot.prepend(m):as.prepend(m);put();q.addEventListener('change',put)})();
+</script>
 <script>
 {
 /* =========================================================================
@@ -913,7 +1024,7 @@ function zLinku(){const p=new URLSearchParams(location.search);if(p.get('w')!=='
   return s}
 let S;
 try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
-S=zLinku()||S;
+const zAdresu=zLinku();S=zAdresu||S;
 if(!S||!S.st)S=structuredClone(DEF);
 for(const k of ['st','v','qk'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]);
 if(!(+S.kat))S.kat=DEF.kat;if(!(S.elew in ELEW_N))S.elew=DEF.elew;if(!(S.ksztalt in KSZTALTY))S.ksztalt='klasyczny';S.garaz=S.garaz===true?2:[1,2].includes(+S.garaz)?+S.garaz:0;
@@ -1158,7 +1269,8 @@ function update(){
   if(S.mode==='quick')S.q=estimate();
   const {out,lo,hi}=calc();
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
-  $('sum').textContent=txt;$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
+  $('sum').textContent=txt;if($('sum').dataset.b!==txt){$('sum').dataset.b=txt;for(const i of['sum','mSum','pSum']){const e=$(i);e.classList.remove('zmiana');void e.offsetWidth;e.classList.add('zmiana')}}
+  $('pSum').textContent=$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
   const Az=houseGeom(S).A; // razem z garażem, bo garaż jest w cenie
   $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² zabudowy`:'';
   const mx=Math.max(1,...out.map(o=>o.b));
@@ -1225,15 +1337,34 @@ function summary(out,lo,hi){
 function przyklady(){const o=S,w=i=>{S=structuredClone(DEF);S.v.elewacja=ELEW_MAT[S.elew]||'tynk';S.st.okna.on=i>0;S.st.elew.on=i>1;S.q=estimate();const {lo,hi}=calc();return `${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`};
   try{for(const e of document.querySelectorAll('[data-prz]'))e.textContent=e.dataset.prz==='data'?STAWKI.data:w(+e.dataset.prz)}finally{S=o}}
 let usluga=({poddasze:'adaptacja poddasza',lazienka:'remont łazienki',kostka:'kostka brukowa'})[new URLSearchParams(location.search).get('usluga')]||null;
+// kto nie otworzył kalkulatora, nie wysyła wyceny domu, której nie widział
+let uzyty=false;try{uzyty=localStorage.getItem('kalk-uzyty')==='1'}catch(e){}
+if(!usluga&&!uzyty)usluga='budowa domu';
+const szablon=()=>`Dzień dobry, interesuje mnie ${usluga}.\n\nCo trzeba zrobić: \nPrzybliżona powierzchnia: \nTermin: `;
 function fillMsg(out,lo,hi){if(!msgTouched)$('fMsg').value='Dzień dobry, proszę o wycenę budowy.\n\n'+summary(out,lo,hi)}
-if(usluga){msgTouched=true;$('fMsg').value=`Dzień dobry, interesuje mnie ${usluga}.\n\nCo trzeba zrobić: \nPrzybliżona powierzchnia: \nTermin: `}
-$('toForm').addEventListener('click',()=>{if(usluga){usluga=null;msgTouched=false;update()}});
+if(usluga){msgTouched=true;$('fMsg').value=szablon()}
+// od teraz do zapytania dołącza się wycena; tekstu wpisanego ręcznie nie ruszamy
+function zWycena(){if(!usluga)return;if($('fMsg').value===szablon())msgTouched=false;usluga=null;update()}
+$('toForm').addEventListener('click',zWycena);
 $('fMsg').addEventListener('input',()=>{msgTouched=true});
+// PDF powstaje w przeglądarce klienta; skrypt i czcionki wczytują się dopiero po kliknięciu
+function danePdf(){const {out,lo,hi}=calc(),nd=x=>x.replace(/\s+/g,' ').trim(),d=new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}),on=q=>{const b=document.querySelector(q+' [aria-pressed=true]');return b?nd(b.textContent):''};
+  const mat=[];for(const o of out)if(o.s.on)for(const k of stageVar[o.e.id]){if(k==='brama'&&!S.garaz)continue;const w=STAWKI.warianty[k],v=w.opcje[S.v[k]];if(v)mat.push([w.nazwa,v.nazwa])}
+  return {data:d,stawki:STAWKI.data,dom:[['Typ domu',TYPY[S.ksztalt].nazwa],['Kondygnacje',on('#segTyp')],['Zabudowa',fmt(+S.A)+' m²'],['Kąt dachu',S.kat+'°'],['Garaż',on('#segGar')],['Elewacja',ELEW_N[S.elew]+(S.st.elew.on||S.elew==='surowy'?'':', poza ceną')]],
+    suma:lo?`${zl(lo)} – ${zl(hi)}`:'Nie wybrano etapów',podSuma:[nd($('m2').textContent),opisVat()].filter(Boolean).join(', '),
+    etapy:out.map(o=>({nazwa:o.e.nazwa,jest:!!(o.s.on&&o.b),zakres:!o.s.on?'':o.e.wspolny?'':o.s.mat?'z materiałem':'sama robocizna',kwota:o.s.on&&o.b?`${zl(o.a)} – ${zl(o.b)}`:'poza wyceną'})),
+    materialy:mat,zalozenia:[nd($('zVat').textContent),...[...document.querySelectorAll('#zal li')].map(l=>nd(l.textContent))].filter(Boolean),
+    uwaga:nd(document.querySelector('#stages+.warn').textContent)+' Dokładną ofertę przygotujemy po obejrzeniu projektu i działki.',link:doLinku()}}
+$('cpPdf').onclick=async()=>{const b=$('cpPdf'),t=b.firstElementChild;b.disabled=true;t.textContent='Przygotowuję…';let k='Zapisano PDF';
+  try{const d=danePdf();try{d.zdjecie=window.domFoto&&window.domFoto()}catch(e){}
+    const {zrobPdf}=await import('./pdf-wycena.js'),u=URL.createObjectURL(await zrobPdf(d)),a=document.createElement('a');a.href=u;a.download=`wycena-DOMHART-${new Date().toLocaleDateString('sv-SE')}.pdf`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  catch(e){k='Nie udało się. Spróbuj ponownie';console.warn(e)}
+  t.textContent=k;b.disabled=false;setTimeout(()=>{t.textContent='Pobierz wycenę (PDF)'},4000)};
 let lnkT;$('cpLink').onclick=async()=>{const u=doLinku(),t=$('cpLink').firstElementChild,box=$('lnkBox');let ok=true;
   try{await navigator.clipboard.writeText(u)}catch(e){ok=false}
   box.hidden=ok;if(!ok){$('lnkUrl').value=u;$('lnkUrl').focus();$('lnkUrl').select()}
-  t.textContent=ok?'Skopiowano. Możesz wkleić link w wiadomości':'Skopiuj adres z pola poniżej';
-  clearTimeout(lnkT);lnkT=setTimeout(()=>{t.textContent='Skopiuj link do tej wyceny'},4000)};
+  t.textContent=ok?'Skopiowano':'Skopiuj poniżej';
+  clearTimeout(lnkT);lnkT=setTimeout(()=>{t.textContent='Skopiuj link'},4000)};
 
 function setMode(m){S.mode=m;$('mQuick').setAttribute('aria-pressed',m==='quick');$('mDet').setAttribute('aria-pressed',m==='det');
   $('houseNote').textContent=m==='det'?'Ilości startowe policzyliśmy z powierzchni. Popraw je według projektu. Zmiana powierzchni, typu domu, garażu albo powrót do trybu szybkiego przeliczy je od nowa.':'Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.';
@@ -1324,6 +1455,41 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 if(S.mode==='det'&&!('oknaM'in S.q)&&!('elewM'in S.q))Object.assign(S.q,stolarka(),elewacja());
 setMode(S.mode==='det'?'det':'quick');
 przyklady();
+
+// ---- Kalkulator zwinięty pod przyciskiem. Model 3D wczytuje się dopiero, gdy panel jest widoczny
+const kSek=$('kalkulator'),kP=$('kalkPanel'),kS=$('kalkStart'),spokojnie=matchMedia('(prefers-reduced-motion: reduce)');
+const wKalk=h=>{const e=h&&h.length>1&&document.getElementById(h.slice(1));return !!e&&(e===kSek||kP.contains(e))};
+let liczyl=false,schowal=false;const wPolu=new Set();
+const plyw=()=>{const j=liczyl&&!schowal&&!wPolu.size;$('plyw').classList.toggle('jest',j)};
+if('IntersectionObserver'in window){const o=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?wPolu.add(e.target):wPolu.delete(e.target);plyw()});for(const e of[kSek,$('kontakt'),document.querySelector('header'),document.querySelector('footer')])o.observe(e)}
+$('plyw').querySelector('.px').onclick=()=>{schowal=true;plyw()};$('pForm').addEventListener('click',zWycena);
+function kStan(){const o=!kP.hidden;if(o)liczyl=true;$('mCena').hidden=!liczyl;
+  $('kOst').hidden=!uzyty;$('kSum').textContent=$('sum').textContent;try{sessionStorage.setItem('kalk-otw',o?'1':'')}catch(e){}}
+function kAnim(z,na,t,po){const a=kP.animate([{height:z+'px',opacity:na>z?.2:1},{height:na+'px',opacity:na>z?1:.2}],{duration:t,easing:'cubic-bezier(.2,.7,.2,1)'});
+  kP.style.overflow='clip';a.onfinish=a.oncancel=()=>{kP.style.overflow='';a.onfinish=a.oncancel=null;po&&po()}}
+function otworz(anim){if(!kP.hidden)return;anim=anim&&!spokojnie.matches&&!!kP.animate;
+  const h=kS.offsetHeight;kS.hidden=true;kP.hidden=false;uzyty=true;try{localStorage.setItem('kalk-uzyty','1')}catch(e){}
+  if(usluga==='budowa domu')zWycena();kStan();
+  if(anim)kAnim(h,Math.min(kP.offsetHeight,Math.max(innerHeight,h)+200),650)}
+let zamyka=false;
+function zwin(){if(kP.hidden||zamyka)return;
+  if(wKalk(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+  if(kSek.getBoundingClientRect().top<0)kSek.scrollIntoView({behavior:'instant',block:'start'});
+  const koniec=()=>{zamyka=false;kP.hidden=true;kS.hidden=false;kS.classList.add('in');kStan();$('kOtw').focus({preventScroll:true})};
+  if(spokojnie.matches||!kP.animate)return koniec();
+  zamyka=true;try{sessionStorage.setItem('kalk-otw','')}catch(e){}
+  kAnim(Math.min(kP.offsetHeight,innerHeight+200),innerWidth>860?460:Math.min(620,innerHeight*.8),420,koniec)}
+$('kOtw').onclick=()=>{otworz(true);kP.focus({preventScroll:true});scrollTo({top:scrollY+kP.getBoundingClientRect().top-84,behavior:spokojnie.matches?'instant':'smooth'})};
+kS.querySelector('.kFo').onclick=()=>$('kOtw').click();
+for(const b of document.querySelectorAll('[data-zwin]'))b.onclick=zwin;
+// każdy odnośnik do kalkulatora (menu, przyciski, podstrony, link do wyceny) sam go otwiera
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),h=a&&a.getAttribute('href');if(!a||!kP.hidden||!wKalk(h)||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();otworz(h==='#kalkulator');try{history.pushState(null,'',h)}catch(e){}
+  document.getElementById(h.slice(1)).scrollIntoView({behavior:spokojnie.matches?'instant':'smooth'})});
+addEventListener('hashchange',()=>{if(wKalk(location.hash))otworz(false)});
+{let wraca=false;try{wraca=sessionStorage.getItem('kalk-otw')==='1'&&['reload','back_forward'].includes((performance.getEntriesByType('navigation')[0]||{}).type)}catch(e){}
+ if(zAdresu||wKalk(location.hash)){otworz(false);const c=document.getElementById(location.hash.slice(1))||kSek;c.scrollIntoView({behavior:'instant'});addEventListener('load',()=>{if(scrollY<50)c.scrollIntoView({behavior:'instant'})},{once:true})}
+ else if(wraca)otworz(false);else kStan()}
 }
 </script>
 <script>
@@ -1336,16 +1502,16 @@ if(motion)for(const h of document.querySelectorAll('[data-split]')){
   let i=0;
   const walk=n=>{for(const c of [...n.childNodes]){
     if(c.nodeType===3){const f=document.createDocumentFragment();
-      for(const p of c.textContent.split(/(\s+)/)){if(!p)continue;
-        if(/^\s+$/.test(p)){f.append(' ');continue}
+      for(const p of c.textContent.split(/([ \n\t]+)/)){if(!p)continue;
+        if(/^[ \n\t]+$/.test(p)){f.append(' ');continue}
         const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);w.append(s);f.append(w)}
       c.replaceWith(f)}
     else if(c.nodeType===1)walk(c)}};
   h.setAttribute('aria-label',h.textContent.trim());walk(h);
 }
 // liczniki
-const count=el=>{const to=+el.dataset.count;if(!motion||to<2){el.textContent=to;return}
-  const t0=performance.now(),d=1200;const f=t=>{const x=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
+const count=el=>{const to=+el.dataset.count;const u=el.dataset.count.includes('.')?1:0,pl=x=>x.toLocaleString('pl-PL',{minimumFractionDigits:u,maximumFractionDigits:u});if(!motion||to<2){el.textContent=pl(to);return}
+  const t0=performance.now(),d=1200;const f=t=>{const x=Math.min(1,(t-t0)/d);el.textContent=pl(to*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)};
 // wejścia
 const els=document.querySelectorAll('.rv,[data-split]');
 if(!motion||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('[data-count]').forEach(count)}
@@ -1372,11 +1538,6 @@ addEventListener('resize',onScroll);onScroll();
 })();
 </script>
 
-<script>
-/* Model domu: na komputerze w prawej kolumnie nad ceną, na telefonie nad ustawieniami domu (przyklejony, żeby było widać zmiany) */
-(()=>{const m=document.getElementById('model'),slot=document.getElementById('domSlot'),as=document.querySelector('#kalkulator aside'),q=matchMedia('(max-width:960px)');
-const put=()=>q.matches?slot.prepend(m):as.prepend(m);put();q.addEventListener('change',put)})();
-</script>
 <script>
 /* wideo: na telefonie i przy oszczędzaniu danych tylko plakat; na komputerze ładuje się, gdy jest widoczne */
 (()=>{const vs=[...document.querySelectorAll('video.lzv')];if(!vs.length)return;
@@ -2247,6 +2408,8 @@ let seen=false;const io=new IntersectionObserver(es=>{visible=es[es.length-1].is
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 
 receive(window.domStan);
+// zdjęcie modelu do PDF: tylko gdy model jest wczytany i zbudowany
+window.domFoto=()=>{if(zgub||!box3d.classList.contains("ready"))return null;render();const c=document.createElement("canvas"),k=Math.min(1,1100/cv.width);c.width=cv.width*k;c.height=cv.height*k;c.getContext("2d").drawImage(cv,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.88)};
 }
 </script>
 <script>
@@ -2282,5 +2445,6 @@ t3.onclick=()=>mode(false);tv.onclick=()=>mode(true);
 addEventListener('dom:zmiana',e=>sync(e.detail));sync(window.domStan);
 })();
 </script>
+<script src="efekty.js" defer></script>
 </body>
 </html>
