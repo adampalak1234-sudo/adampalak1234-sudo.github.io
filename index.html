@@ -79,11 +79,11 @@ small,.small{font-size:14px}
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accHi);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
 
 /* nav */
-nav{background:#17181ae6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#efece6;padding:14px max(5vw,18px);position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;transition:padding .4s var(--ease),border-color .4s,background .4s}
-nav.sc{padding-block:8px;border-color:#ffffff14;background:#17181af2}
+nav{background:#17181ae6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#efece6;padding:8px max(5vw,18px);position:sticky;top:0;z-index:20;border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
+nav.sc{border-color:#ffffff14;background:#17181af2}
 nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;font:700 17px Manrope,sans-serif;letter-spacing:-.01em;text-decoration:none}
-.logo img{height:40px;width:auto;display:block}nav.sc .logo img{height:34px}.logo img{transition:height .3s}
+.logo img{height:34px;width:auto;display:block}
 nav .links{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
 nav .links a{text-decoration:none;padding:10px 0;position:relative;color:#cfcdc8;transition:color .3s}
 nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--accHi);transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--ease)}
@@ -228,6 +228,51 @@ td input{max-width:120px}
  #model .stage3d{position:sticky;top:64px;z-index:5;height:clamp(200px,36vh,360px);margin-bottom:10px;box-shadow:0 12px 24px -12px #000a}
  .mtools{margin-bottom:14px}#model .vizNote{margin-bottom:14px}}
 @media(max-width:960px) and (max-height:560px){#model .stage3d{position:relative;top:0;height:80vh}}
+
+/* kalkulator krok po kroku: telefon i tablet */
+.kroki,.kq,.matW,.szcz,.card .zm{display:none}
+@media(max-width:960px){
+ .kBar{margin-bottom:10px;gap:10px}
+ .kroki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:1;max-width:560px}
+ .kroki button{min-height:44px;padding:0;border:0;border-top:3px solid light-dark(#c9c2b5,#44474c);background:none;color:var(--mut);font:600 13px Manrope,sans-serif;text-align:left;cursor:pointer;transition:border-color .3s,color .3s}
+ .kroki .byl{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}.kroki [aria-current]{border-color:var(--acc);color:var(--ink)}
+ .kBar .zwin{width:44px;min-height:44px;padding:0;justify-content:center;flex:none}.kBar .zwin span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .calc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:calc(100svh - 210px)}
+ .calc>div,#domSlot,#kalkulator aside{display:contents}
+ #model .stage3d{order:1;flex:none;top:60px;height:clamp(170px,30vh,320px);height:clamp(170px,30svh,320px)}
+ .mtools{order:2;margin-bottom:12px}.mtools .spin{display:none!important}#model .vizNote{order:2}
+ #houseCard{order:3;border-left:1px solid var(--line);padding:16px}#houseCard>.ch,#houseNote{display:none}
+ .kq{margin:0 0 12px;font:600 20px/1.2 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
+ #houseCard .cfg{gap:14px}#tOut{font-weight:600}
+ .zakr{order:3;gap:8px;padding:16px;margin:0 0 16px;background:var(--dark);color:#efece6;color-scheme:dark;border-color:var(--darkLine)}.zakr>span,.matW>span,#fElew>span{color:#bdbbb6}
+ .zakr .kq{display:block}.zakr .seg,.zakr .seg button,.zakr #zakres{border-radius:14px}.zakr .seg{background:#1f2124;border-color:#3a3d42}.zakr .seg button{color:#dcdad5;border-radius:10px;min-height:46px}.zakr .seg button[aria-pressed=true]{background:var(--acc)}
+ .matW{display:grid;gap:8px;margin-top:6px;font-size:13.5px;font-weight:600}#fElew{margin-top:6px}#fElew>span{display:flex;justify-content:space-between}#fElew>span b{color:#fff}
+ #swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
+ #wynik{order:3;margin-bottom:12px}
+ .szcz{order:4;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;min-height:62px;padding:10px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:600 17px/1.3 Manrope,sans-serif;text-align:left;cursor:pointer}
+ .szcz small{grid-row:2;font-weight:400;font-size:13.5px;color:var(--mut)}.szcz svg{grid-area:1/2/3/3;width:20px;height:20px;transition:transform .35s var(--ease)}.szczO .szcz svg{transform:rotate(180deg)}
+ #tryb{order:5;margin-bottom:12px}#tryb button{flex:1;padding:0 6px;font-size:13.5px}#stages{order:6}#stages+.warn{order:7}.zal{order:8}
+ .card .zm{display:block;min-height:44px;margin-left:auto;padding:0 4px 0 12px;border:0;background:none;color:var(--accInk);font:600 15px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+ #stages .card{padding:10px 16px;margin-bottom:8px}#stages .ch{margin:0;flex-wrap:nowrap}#stages .ch h3{font-size:18px}#stages .ch{flex-wrap:wrap}#stages .ch label{flex:1;min-width:0}#stages .ch .seg{order:3;width:100%}#stages .ch .seg button{flex:1}
+ #stages .card:not(.rozw) :is(.body,.ch .seg){display:none}#stages .rozw .body{margin-top:14px;padding-bottom:8px}
+ /* co widać w którym kroku */
+ .kPanel[data-krok="1"] .k1,.kPanel[data-krok="2"] .k2{display:grid}.kPanel[data-krok="1"] .kq.k1,.kPanel[data-krok="2"] .kq.k2{display:block}
+ .kPanel[data-krok="1"] .f.k2,.kPanel[data-krok="2"] .f.k1,.kPanel:is([data-krok="3"],[data-krok="4"]) #houseCard,.kPanel:not([data-krok="3"]) .zakr{display:none}
+ .kPanel:not([data-krok="4"]) :is(#wynik,.szcz,#tryb,#stages,.warn,.zal,.zbtn,.vtab,.vbtn,.hint,.kDol){display:none}
+ .kPanel[data-krok="4"]:not(.szczO) :is(#tryb,#stages){display:none}
+ #kalkPanel[data-krok="4"] .stage3d{position:relative;top:0}#kalkPanel:not([data-krok="4"]) .mtools,.f.k1:has(>#typy)>span{display:none}
+ .kPanel[data-krok="4"] #stage3d .zbtn{display:none}
+ /* pasek na dole: wstecz, cena, dalej */
+ .mbar .mb[hidden]{display:none}.mbar button{border:0;cursor:pointer}.mbar.kr a.mb{display:none}
+ .mbar.kr .mC~.mD.mb.mb{width:auto;flex:none;padding:0 22px}.mD b{font-weight:700}.mbar .mW.mb{background:transparent;box-shadow:inset 0 0 0 1px #ffffff40;flex:none;width:48px}
+}
+/* demo */
+#demo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}#demo.gra{opacity:1}
+.demoB{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#17181a99;color:#fff;display:grid;place-items:center;cursor:pointer}.demoB[hidden]{display:none}.demoB svg{width:18px;height:18px}.demoB .gr,.demoB[aria-pressed=true] .pa{display:none}.demoB[aria-pressed=true] .gr{display:block}
+@media(max-width:860px){.kStart .kFo{order:0;aspect-ratio:39/56}.kStart .kTx{padding:26px 22px 24px}.kStart .kTx ul{display:none}.kStart .kTx h3{margin-bottom:20px}.kStart .kOst{margin:0 0 16px}}
+@media(max-width:960px) and (max-height:560px){#kalkPanel #model .stage3d{height:62vh;top:0}}
+@media(max-width:350px){.mbar.kr .mC~.mD.mb.mb{padding:0 16px}.mD.mb svg{display:none}}
+@media(min-width:961px){.mbar button{display:none}}
 
 .zal{margin-top:14px;border:1px solid #34373c;border-radius:var(--r);background:var(--dark);color:#d6d3cd;padding:0 22px;color-scheme:dark}
 .zal summary{cursor:pointer;padding:16px 0;font-weight:700;color:#fff}.zal[open]{padding-bottom:14px}
@@ -568,8 +613,8 @@ header.band>.wrap{position:relative;z-index:1}
  <div>
   <span class="where rv fade">Budowa domów · Żywiec i okolice</span>
   <h1 data-split>Sprawdź, ile może kosztować stan surowy <em>Twojego domu</em></h1>
-  <p class="lead rv" style="--i:3">Ustaw wielkość domu i dach, a model 3D zbuduje się na Twoich oczach. Kalkulator od razu pokaże orientacyjne widełki dla fundamentów, murów i dachu, z materiałem albo za samą robociznę.</p>
-  <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Policz koszt budowy<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
+  <p class="lead rv" style="--i:3">Zobacz swój dom w 3D i orientacyjny koszt fundamentów, murów i dachu. Wystarczy kilka kliknięć, bez logowania i bez podawania danych.</p>
+  <div class="heroRow rv" style="--i:4"><a class="cta" href="#kalkulator">Zobacz orientacyjny koszt<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="cta ghost" href="tel:+48504055546">Zadzwoń: 504 055 546</a></div>
   <ul class="stats rv" style="--i:5">
    <li><b><span data-count="8">8</span><sup>%</sup></b><span>VAT na dom do 300 m² powierzchni użytkowej</span></li>
    <li><b><span data-count="3">3</span></b><span>etapy: surowy, zamknięty, deweloperski</span></li>
@@ -587,38 +632,40 @@ header.band>.wrap{position:relative;z-index:1}
  </div>
  <div class="kStart rv" id="kalkStart">
   <div class="kTx">
-   <h3>Ustaw swój dom <em>i zobacz cenę</em></h3>
-   <ul><li>model 3D zmienia się razem z ustawieniami</li><li>osobna cena fundamentów, murów i dachu</li><li>z materiałem albo sama robocizna</li></ul>
+   <h3>Zobacz, ile kosztuje <em>Twój dom</em></h3>
+   <ul><li>wybierasz typ i wielkość domu</li><li>widzisz go od razu w 3D</li><li>poznajesz orientacyjny koszt, etap po etapie</li></ul>
    <p class="kOst" id="kOst" hidden>Twoja ostatnia wycena: <b id="kSum"></b></p>
    <button type="button" class="cta" id="kOtw" aria-expanded="false" aria-controls="kalkPanel">Otwórz kalkulator<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="kFo"><img src="dom-plakat-m.webp" srcset="dom-plakat-m.webp 800w, dom-plakat.webp 1600w" sizes="(max-width:860px) 92vw, 760px" width="1600" height="1070" loading="lazy" decoding="async" alt="Model 3D domu z poddaszem, szarą dachówką i białą elewacją"></div>
+  <div class="kFo"><img src="dom-plakat-m.webp" srcset="dom-plakat-m.webp 800w, dom-plakat.webp 1600w" sizes="(max-width:860px) 92vw, 760px" width="1600" height="1070" loading="lazy" decoding="async" alt="Model 3D domu z poddaszem, szarą dachówką i białą elewacją"><video id="demo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-pc="demo-kalkulator.mp4" data-tel="demo-kalkulator-m.mp4"></video><button type="button" class="demoB" id="demoB" aria-pressed="false" aria-label="Zatrzymaj film" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="gr" d="M8 5v14l11-7z"/></svg></button></div>
  </div>
- <div class="kPanel" id="kalkPanel" tabindex="-1" role="region" aria-label="Kalkulator" hidden>
+ <div class="kPanel" id="kalkPanel" data-krok="1" tabindex="-1" role="region" aria-label="Kalkulator" hidden>
  <div class="kBar">
-  <div class="seg" role="group" aria-label="Tryb kalkulatora">
+  <div class="kroki" id="kroki" role="group" aria-label="Kroki wyceny"><button type="button" data-k="1">Kształt</button><button type="button" data-k="2">Wielkość</button><button type="button" data-k="3">Zakres</button><button type="button" data-k="4">Wynik</button></div>
+  <div class="seg" id="tryb" role="group" aria-label="Tryb kalkulatora">
    <button id="mQuick" aria-pressed="true">Szybka wycena</button>
    <button id="mDet" aria-pressed="false">Szczegółowa wycena</button>
   </div>
-  <button type="button" class="zwin" data-zwin aria-expanded="true" aria-controls="kalkPanel">Zwiń<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" class="zwin" data-zwin aria-expanded="true" aria-controls="kalkPanel"><span>Zwiń</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
  </div>
  <div class="calc">
   <div>
    <div id="domSlot">
    <div class="card house-par dk" id="houseCard">
-    <div class="ch"><h3>Twój dom</h3></div>
+    <div class="ch"><h3>Twój dom</h3></div><p class="kq k1">Jaki dom Ci się podoba?</p><p class="kq k2">Jak duży ma być?</p>
     <div class="cfg">
-     <div class="f wide"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
-     <div class="f"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
-     <div class="f"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
-     <div class="f wide"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
-     <div class="f wide"><span>Garaż</span><div class="seg" id="segGar" role="group" aria-label="Garaż"><button type="button" data-gar="0">Bez garażu</button><button type="button" data-gar="1">1 auto</button><button type="button" data-gar="2">2 auta</button></div></div>
-     <div class="f wide"><span>Elewacja <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
+     <div class="f wide k1"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
+     <div class="f k2"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
+     <div class="f k2 kat"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
+     <div class="f wide k1"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
+     <div class="f wide k2"><span>Garaż</span><div class="seg" id="segGar" role="group" aria-label="Garaż"><button type="button" data-gar="0">Bez garażu</button><button type="button" data-gar="1">1 auto</button><button type="button" data-gar="2">2 auta</button></div></div>
+     <div class="f wide" id="fElew"><span>Elewacja <b id="eOut"></b></span><div class="sw" id="swElew" role="group" aria-label="Elewacja"></div></div>
     </div>
         <p class="note" id="houseNote">Na tej podstawie liczymy ilości. Masz projekt z katalogu? Wybierz najbliższy typ, a nazwę projektu wpisz w formularzu.</p>
    </div>
    </div>
-   <div class="zakr"><span id="zakL">Zakres wyceny</span><div class="seg" id="zakres" role="group" aria-labelledby="zakL"><button type="button" data-z="0">Stan surowy otwarty</button><button type="button" data-z="1">Z oknami i drzwiami</button><button type="button" data-z="2">Z oknami i elewacją</button></div></div>
+   <div class="zakr" id="zakr"><p class="kq">Co mamy policzyć?</p><span id="zakL">Zakres wyceny</span><div class="seg" id="zakres" role="group" aria-labelledby="zakL"><button type="button" data-z="0">Stan surowy otwarty</button><button type="button" data-z="1">Z oknami i drzwiami</button><button type="button" data-z="2">Z oknami i elewacją</button></div><div class="matW"><span id="matL">Materiał</span><div class="seg" id="matAll" role="group" aria-labelledby="matL"><button type="button" data-m="1">Z materiałem</button><button type="button" data-m="0">Tylko robocizna</button></div></div></div>
+   <button type="button" class="szcz" id="szcz" aria-expanded="false" aria-controls="stages">Dopasuj szczegóły<small>materiały, kominy, okna dachowe</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
    <div id="stages"></div>
    <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
    <details class="zal" id="zal"><summary>Co zakłada ta wycena</summary>
@@ -649,7 +696,7 @@ header.band>.wrap{position:relative;z-index:1}
   <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
   </div>
   <div class="mtools" id="mtools"><p class="dims" id="dims">&nbsp;</p><label class="spin" id="spin"><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut">wolno</b></label><label class="spin" id="tempo"><span>Tempo budowy</span><input type="range" id="rTempo" min="0" max="100" step="10"><b id="tempoOut">normalnie</b></label></div>
-  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory ustawisz w modelu 3D.</p>
+  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory zobaczysz w modelu 3D.</p>
   </div>
    <div class="res" id="wynik">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
@@ -824,13 +871,14 @@ header.band>.wrap{position:relative;z-index:1}
  <div class="line"><span>© <span id="yr">2026</span> DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span><span>Ceny w kalkulatorze są orientacyjne i nie stanowią oferty handlowej.</span></div>
 </div></footer>
 
-<div class="mbar" id="mbar" role="region" aria-label="Szybki kontakt"><a class="mC" id="mCena" href="#wynik" hidden><span>Twoja wycena</span><strong id="mSum">…</strong></a><a class="mb" href="tel:+48504055546"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span>Zadzwoń</span></a><a class="mb wa" href="https://wa.me/48504055546?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20domhart.pl." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.2Z"/><path d="M9 8.2c-.9.9-.6 2.700.9 4.300s3.500 2.300 4.500 1.500c.6-.5.6-1 .1-1.300l-1.200-.7c-.4-.2-.7 0-1 .4-.9-.3-1.700-1.100-2-2 .4-.3.6-.6.4-1l-.6-1.200c-.3-.5-.7-.4-1.100 0Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></div>
+<div class="mbar" id="mbar" role="region" aria-label="Szybki kontakt"><button type="button" class="mb mW" id="krW" aria-label="Poprzedni krok" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="mC" id="mCena" href="#wynik" hidden><span>Twoja wycena</span><strong id="mSum">…</strong></a><button type="button" class="mb mD" id="krD" hidden><b>Dalej</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="mb" href="tel:+48504055546"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span>Zadzwoń</span></a><a class="mb wa" href="https://wa.me/48504055546?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20domhart.pl." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.2Z"/><path d="M9 8.2c-.9.9-.6 2.700.9 4.300s3.500 2.300 4.500 1.500c.6-.5.6-1 .1-1.300l-1.200-.7c-.4-.2-.7 0-1 .4-.9-.3-1.700-1.100-2-2 .4-.3.6-.6.4-1l-.6-1.200c-.3-.5-.7-.4-1.100 0Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></div>
 <div class="plyw" id="plyw" role="region" aria-label="Twoja wycena"><a href="#wynik"><span>Twoja wycena</span><strong id="pSum">…</strong></a><a class="cta pz" href="#kontakt" id="pForm">Wyślij zapytanie</a><button type="button" class="px" aria-label="Ukryj podsumowanie">×</button></div>
 
 <script>
 /* Model domu: na komputerze w prawej kolumnie nad ceną, na telefonie nad ustawieniami domu (przyklejony, żeby było widać zmiany) */
 (()=>{const m=document.getElementById('model'),slot=document.getElementById('domSlot'),as=document.querySelector('#kalkulator aside'),q=matchMedia('(max-width:960px)');
-const put=()=>q.matches?slot.prepend(m):as.prepend(m);put();q.addEventListener('change',put)})();
+const $=i=>document.getElementById(i),el=$('fElew'),cfg=el.parentNode,tr=$('tryb'),bar=tr.parentNode;
+const put=()=>{if(q.matches){slot.prepend(m);$('zakr').append(el);$('szcz').after(tr)}else{as.prepend(m);cfg.append(el);bar.prepend(tr)}};put();q.addEventListener('change',put)})();
 </script>
 <script>
 {
@@ -1274,6 +1322,7 @@ function calc(){
 const maxIl=p=>p.jm==='szt.'?30:5000,ILE=Object.fromEntries(STAWKI.etapy.flatMap(e=>e.pozycje.map(p=>[p.id,maxIl(p)]))),QMAX=Object.fromEntries(PYT.filter(f=>f.max).map(f=>[f.k,f.max]));
 const przytnij=(t,m)=>{const n=Math.max(0,+t.value||0);if(n<=m)return n;t.value=m;return m};
 function yn(id,v,l){return `<label class="tg"><input type="checkbox" data-qk="${id}" ${v?'checked':''}>${l}</label>`}
+const rozw=new Set();   // na telefonie: które karty etapów są rozwinięte
 function renderStages(){
   // po przerysowaniu kart kursor klawiatury wraca na to samo pole
   const box=$('stages'),fa=box.contains(document.activeElement)?document.activeElement:null;
@@ -1292,9 +1341,9 @@ function renderStages(){
         <td><div class="unit"><input type="number" min="0" max="${maxIl(p)}" step="any" inputmode="decimal" data-q="${p.id}" value="${q||''}" placeholder="0" aria-label="${p.nazwa}, ilość w ${p.jm}"><em>${p.jm}</em></div></td>
         <td>${rb?fmt(ra)+'–'+fmt(rb)+' zł':'–'}</td><td class="n" data-row="${p.id}">${q?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':'pominięte'}</td></tr>`}).join('')
     }</tbody></table></div><p class="note">Wpisz 0 albo zostaw puste, żeby pominąć pozycję.</p>`:'';
-    return `<section class="card ${s.on?'':e.opcja?'opcja':'offc'}" id="c-${e.id}">
+    return `<section class="card ${s.on?'':e.opcja?'opcja':'offc'} ${rozw.has(e.id)?'rozw':''}" id="c-${e.id}">
       <div class="ch"><label class="on"><input type="checkbox" data-on="${e.id}" ${s.on?'checked':''}><h3>${e.nazwa}</h3></label>
-       ${e.wspolny?'':`<div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div>`}</div>
+       ${e.wspolny?'':`<div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div>`}<button type="button" class="zm" data-rozw="${e.id}" aria-expanded="${rozw.has(e.id)}" aria-label="${e.nazwa}: szczegóły">${rozw.has(e.id)?'Gotowe':'Zmień'}</button></div>
       <div class="body">${vars||quick?`<div class="grid">${vars}${quick}</div>`:''}${e.opcja?`<p class="note" id="nt-${e.id}"></p>`:''}${e.szac?'<p class="note">Ceny w tym etapie są szacunkowe. Dokładne podamy w ofercie.</p>':e.id==='mury'&&S.v.strop==='drewniany'?'<p class="note">Cena stropu drewnianego jest szacunkowa. Dokładną podamy w ofercie.</p>':''}${rows}</div></section>`;
   }).join('');
   if(back){const el=box.querySelector(back);if(el)el.focus({preventScroll:true})}
@@ -1320,6 +1369,7 @@ function update(){
   set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);for(const b of document.querySelectorAll('#segGar button'))b.setAttribute('aria-pressed',+b.dataset.gar===S.garaz);
   const zak=S.st.elew.on?S.st.okna.on?2:-1:S.st.okna.on?1:0;for(const b of document.querySelectorAll('#zakres button'))b.setAttribute('aria-pressed',+b.dataset.z===zak);
   for(const b of document.querySelectorAll('#typy button'))b.setAttribute('aria-pressed',b.dataset.k===S.ksztalt);
+  {const m=STAWKI.etapy.filter(e=>!e.wspolny&&S.st[e.id].on).map(e=>!!S.st[e.id].mat);for(const b of document.querySelectorAll('#matAll button'))b.setAttribute('aria-pressed',m.length>0&&m.every(x=>x===(b.dataset.m==='1')))}
   $('tOut').textContent=T.nazwa;
   $('eOut').textContent=ELEW_N[S.elew]+(S.st.elew.on||S.elew==='surowy'?'':', poza ceną');
   opisy();
@@ -1440,6 +1490,9 @@ $('segGar').addEventListener('click',e=>{const b=e.target.closest('[data-gar]');
 function etapOpcja(k,on){S.st[k].on=on;if(k==='elew'&&on&&S.elew==='surowy')S.elew=DEF.elew}
 $('zakres').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=+b.dataset.z;etapOpcja('okna',z>0);etapOpcja('elew',z>1);
   if(S.mode==='det')Object.assign(S.q,elewacja(),organizacja(houseGeom(S)));renderStages();update()});
+// materiał albo sama robocizna dla wszystkich etapów naraz (kroki na telefonie)
+$('matAll').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;for(const x of STAWKI.etapy)if(!x.wspolny)S.st[x.id].mat=b.dataset.m==='1';
+  if(S.mode==='det')Object.assign(S.q,organizacja(houseGeom(S)));renderStages();update()});
 // Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
 function setHouse(p){Object.assign(S,p);if('A' in p||'typ' in p||'garaz' in p)S.pu=0;if(S.mode==='det'){S.q=estimate();renderStages()}update()}
 $('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
@@ -1455,7 +1508,7 @@ $('swElew').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if
   if(S.mode==='det')Object.assign(S.q,elewacja());renderStages();update()});
 
 const st=$('stages');
-st.addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';if(S.mode==='det')Object.assign(S.q,organizacja(houseGeom(S)));renderStages();update()});
+st.addEventListener('click',e=>{const r=e.target.closest('[data-rozw]');if(r){const k=r.dataset.rozw;rozw.has(k)?rozw.delete(k):rozw.add(k);renderStages();opisy();return}const b=e.target.closest('[data-mat]');if(!b)return;S.st[b.dataset.mat].mat=b.dataset.val==='1';if(S.mode==='det')Object.assign(S.q,organizacja(houseGeom(S)));renderStages();update()});
 st.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.on){const k=t.dataset.on;if(k==='okna'||k==='elew')etapOpcja(k,t.checked);else S.st[k].on=t.checked;if(S.mode==='det')Object.assign(S.q,k==='elew'?elewacja():{},organizacja(houseGeom(S)));renderStages();update();return}
   // wybór okien, drzwi czy dodatku od razu dolicza ten etap
@@ -1526,31 +1579,55 @@ if('IntersectionObserver'in window){const o=new IntersectionObserver(l=>{for(con
 $('plyw').querySelector('.px').onclick=()=>{schowal=true;plyw()};$('pForm').addEventListener('click',zWycena);
 function kStan(){const o=!kP.hidden;if(o)liczyl=true;$('mCena').hidden=!liczyl;
   $('kOst').hidden=!uzyty;$('kSum').textContent=$('sum').textContent;try{sessionStorage.setItem('kalk-otw',o?'1':'')}catch(e){}}
-function kAnim(z,na,t,po){const a=kP.animate([{height:z+'px',opacity:na>z?.2:1},{height:na+'px',opacity:na>z?1:.2}],{duration:t,easing:'cubic-bezier(.2,.7,.2,1)'});
-  kP.style.overflow='clip';a.onfinish=a.oncancel=()=>{kP.style.overflow='';a.onfinish=a.oncancel=null;po&&po()}}
-function otworz(anim){if(!kP.hidden)return;anim=anim&&!spokojnie.matches&&!!kP.animate;
-  const h=kS.offsetHeight;kS.hidden=true;kP.hidden=false;uzyty=true;try{localStorage.setItem('kalk-uzyty','1')}catch(e){}
-  if(!baza){zapamietaj();update()}if(usluga==='budowa domu')zWycena();kStan();
-  if(anim)kAnim(h,Math.min(kP.offsetHeight,Math.max(innerHeight,h)+200),650)}
-let zamyka=false;
-function zwin(){if(kP.hidden||zamyka)return;
+// Zmiana widoku to jedno łagodne przenikanie: wysokość strony i przewinięcie zmieniają się pod spodem, więc nic nie skacze
+let trwa=false;window.kPrzejscie=null; // na koniec przejścia czeka wczytywanie modelu 3D
+function przejscie(fn,co){
+  if(spokojnie.matches)return fn();
+  if(document.startViewTransition){trwa=true;const v=document.startViewTransition(fn);window.kPrzejscie=v.finished.catch(()=>{}).then(()=>{trwa=false});return}
+  fn();const e=co();if(e.animate)e.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'})}
+const maly=matchMedia('(max-width:960px)'),kPas=$('mbar'),natych=y=>scrollTo({top:Math.max(0,y),behavior:'instant'});
+const doPanelu=()=>natych(scrollY+kP.getBoundingClientRect().top-(maly.matches?72:84));
+// ---- kroki na telefonie: jedno pytanie na ekranie, pasek na dole prowadzi dalej
+let krok=1,wKrokach=false;
+function pasekK(){const k=maly.matches&&!kP.hidden&&wKrokach&&krok<4;kPas.classList.toggle('kr',k);$('krD').hidden=!k;$('krW').hidden=!k||krok===1;
+  $('krD').firstElementChild.textContent=krok===3?'Wynik':'Dalej'}
+function setKrok(n,przewin){const zm=n!==krok;krok=n;kP.dataset.krok=n;try{sessionStorage.setItem('kalk-krok',n)}catch(e){}
+  for(const b of $('kroki').children){const k=+b.dataset.k;b.classList.toggle('byl',k<n);k===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')}
+  if(n<4&&$('stage3d').classList.contains('vizOn'))$('tab3d').click();
+  pasekK();if(!przewin||!maly.matches)return;
+  if(kP.getBoundingClientRect().top<56)doPanelu();
+  if(zm&&!spokojnie.matches&&kP.animate)for(const q of['#houseCard','#zakr','#wynik'])kP.querySelector(q).animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.75,.15,1)'})}
+$('kroki').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setKrok(+b.dataset.k,true)});
+$('krD').onclick=()=>setKrok(Math.min(4,krok+1),true);
+$('krW').onclick=()=>setKrok(Math.max(1,krok-1),true);
+$('szcz').onclick=()=>{const o=kP.classList.toggle('szczO');$('szcz').setAttribute('aria-expanded',o)};
+maly.addEventListener('change',pasekK);
+if('IntersectionObserver'in window)new IntersectionObserver(l=>{wKrokach=l[l.length-1].isIntersecting;pasekK()},{rootMargin:'-50% 0px -50% 0px'}).observe(kP);
+{let k=1;try{k=+sessionStorage.getItem('kalk-krok')||1}catch(e){}setKrok(zAdresu||location.hash==='#wynik'?4:Math.min(4,Math.max(1,k)))}
+function otworz(){if(!kP.hidden)return;kS.hidden=true;kP.hidden=false;uzyty=true;try{localStorage.setItem('kalk-uzyty','1')}catch(e){}
+  if(!baza){zapamietaj();update()}if(usluga==='budowa domu')zWycena();kStan();pasekK()}
+function zwin(){if(kP.hidden||trwa)return;
   if(wKalk(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
-  if(kSek.getBoundingClientRect().top<0)kSek.scrollIntoView({behavior:'instant',block:'start'});
-  const koniec=()=>{zamyka=false;kP.hidden=true;kS.hidden=false;kS.classList.add('in');kStan();$('kOtw').focus({preventScroll:true})};
-  if(spokojnie.matches||!kP.animate)return koniec();
-  zamyka=true;try{sessionStorage.setItem('kalk-otw','')}catch(e){}
-  kAnim(Math.min(kP.offsetHeight,innerHeight+200),innerWidth>860?460:Math.min(620,innerHeight*.8),420,koniec)}
-$('kOtw').onclick=()=>{otworz(true);kP.focus({preventScroll:true});scrollTo({top:scrollY+kP.getBoundingClientRect().top-84,behavior:spokojnie.matches?'instant':'smooth'})};
+  przejscie(()=>{kP.hidden=true;kS.hidden=false;for(const e of kSek.querySelectorAll('.rv,[data-split]'))e.classList.add('in');kStan();pasekK();
+    natych(scrollY+kS.getBoundingClientRect().top-Math.max(84,(innerHeight-kS.offsetHeight)/2));$('kOtw').focus({preventScroll:true})},()=>kS)}
+const pokaz=h=>przejscie(()=>{otworz();kP.focus({preventScroll:true});if(h==='#wynik'&&!maly.matches)$('wynik').scrollIntoView({behavior:'instant'});else doPanelu()},()=>kP);
+$('kOtw').onclick=()=>{if(!trwa)pokaz()};
 kS.querySelector('.kFo').onclick=()=>$('kOtw').click();
+// demo gra samo tylko wtedy, gdy je widać; przy ograniczonym ruchu i oszczędzaniu danych zostaje zdjęcie
+{const v=$('demo'),b=$('demoB');let stop=false,wid=false;const graj=()=>{if(!wid||stop||kP.hidden===false)return v.pause();if(!v.src)v.src=matchMedia('(max-width:860px)').matches?v.dataset.tel:v.dataset.pc;const p=v.play();if(p)p.catch(()=>{})};
+  if('IntersectionObserver'in window&&!spokojnie.matches&&!(navigator.connection&&navigator.connection.saveData)){
+    v.addEventListener('playing',()=>{v.classList.add('gra');b.hidden=false});
+    new IntersectionObserver(l=>{wid=l[l.length-1].isIntersecting;graj()},{threshold:.25}).observe(v);
+    b.onclick=e=>{e.stopPropagation();stop=!stop;b.setAttribute('aria-pressed',stop);b.setAttribute('aria-label',stop?'Odtwórz film':'Zatrzymaj film');graj()}}}
 for(const b of document.querySelectorAll('[data-zwin]'))b.onclick=zwin;
 // każdy odnośnik do kalkulatora (menu, przyciski, podstrony, link do wyceny) sam go otwiera
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),h=a&&a.getAttribute('href');if(!a||!kP.hidden||!wKalk(h)||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  e.preventDefault();otworz(h==='#kalkulator');try{history.pushState(null,'',h)}catch(e){}
-  document.getElementById(h.slice(1)).scrollIntoView({behavior:spokojnie.matches?'instant':'smooth'})});
-addEventListener('hashchange',()=>{if(wKalk(location.hash))otworz(false)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),h=a&&a.getAttribute('href');if(!a||!wKalk(h)||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(h==='#wynik')setKrok(4);if(!kP.hidden)return;
+  e.preventDefault();try{history.pushState(null,'',h)}catch(x){}if(!trwa)pokaz(h)});
+addEventListener('hashchange',()=>{if(wKalk(location.hash))otworz()});
 {let wraca=false;try{wraca=sessionStorage.getItem('kalk-otw')==='1'&&['reload','back_forward'].includes((performance.getEntriesByType('navigation')[0]||{}).type)}catch(e){}
- if(zAdresu||wKalk(location.hash)){otworz(false);const c=document.getElementById(location.hash.slice(1))||kSek;c.scrollIntoView({behavior:'instant'});addEventListener('load',()=>{if(scrollY<50)c.scrollIntoView({behavior:'instant'})},{once:true})}
- else if(wraca)otworz(false);else kStan()}
+ if(zAdresu||wKalk(location.hash)){otworz();const c=document.getElementById(location.hash.slice(1))||kSek;c.scrollIntoView({behavior:'instant'});addEventListener('load',()=>{if(scrollY<50)c.scrollIntoView({behavior:'instant'})},{once:true})}
+ else if(wraca)otworz();else kStan()}
 }
 </script>
 <script>
@@ -1621,6 +1698,7 @@ let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive
 await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
 await new Promise(r=>{const e=document.getElementById('stage3d');if(!('IntersectionObserver'in window))return r();const o=new IntersectionObserver(x=>{if(x.some(i=>i.isIntersecting)){o.disconnect();r()}},{rootMargin:innerWidth>960?'1200px 0px':'700px 0px'});o.observe(e)});
 await new Promise(r=>'requestIdleCallback'in window?requestIdleCallback(r,{timeout:1200}):setTimeout(r,200));
+if(window.kPrzejscie)await window.kPrzejscie; // wczytywanie nie przerywa otwierania kalkulatora
 const coarse=matchMedia('(pointer:coarse)').matches;
 const mob=coarse||innerWidth<700||(navigator.hardwareConcurrency||8)<=4;
 // Bez biblioteki albo bez WebGL pokazujemy same wizualizacje
