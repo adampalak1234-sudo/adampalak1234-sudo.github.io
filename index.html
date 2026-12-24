@@ -767,10 +767,10 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">391–545 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">416–585 tys. zł</b>, a z oknami i elewacją <b data-prz="2">459–649 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">418–580 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">448–619 tys. zł</b>, a z oknami i elewacją <b data-prz="2">491–683 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
-  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">22 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
+  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">24 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
   <details class="rv"><summary>Czego nie ma w cenie z kalkulatora?</summary><p>Kalkulator nie obejmuje instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu. Zakłada równą działkę z nośnym gruntem i dom bez piwnicy. Pełną listę znajdziesz pod wyceną, w części „Co zakłada ta wycena”.</p></details>
   <details class="rv"><summary>Kto robi hydraulikę i elektrykę?</summary><p>Fachowcy od instalacji, z którymi współpracujemy. Umawiamy ich my, więc nie musisz szukać nikogo osobno.</p></details>
   <details class="rv"><summary>Czy mogę kupić materiał sam?</summary><p>Tak. Możesz zlecić samą robociznę, całość z materiałem albo pomieszać to między etapami. W kalkulatorze przełączysz to osobno dla fundamentów, murów i dachu.</p></details>
@@ -844,7 +844,7 @@ const WEB3FORMS_KEY = '373b5c8e-c559-4c4f-bb93-50609937d2fc';
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const STAWKI = {
-  data: '22 grudnia 2026', // dzień ostatniej aktualizacji stawek, widoczny dla klienta. Zmień po każdej zmianie cen
+  data: '24 grudnia 2026', // dzień ostatniej aktualizacji stawek, widoczny dla klienta. Zmień po każdej zmianie cen
   vat: 0.08,            // budownictwo mieszkaniowe: dom do 300 m² powierzchni użytkowej
   vatPelny: 0.23,       // część domu ponad limit (proporcjonalnie do powierzchni)
   vatLimit: 300,
@@ -857,7 +857,8 @@ const STAWKI = {
       { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,120],  mat:[140,170] },
       { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,210], mat:[380,480] },
       { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,90],   mat:[50,80] },
-      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę',        jm:'m²',  rob:[30,40],   mat:[55,65] },
+      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,40],   mat:[72,85] },
+      { id:'kruszywo',  nazwa:'Podsypka z kruszywa pod posadzkę', jm:'m²', rob:[8,14],    mat:[40,65] }, // warstwa ok. 40 cm
       { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[85,120],   mat:[85,110] },
       { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[120,180],  mat:[65,90] },
     ]},
@@ -866,7 +867,7 @@ const STAWKI = {
       { id:'murWew',    nazwa:'Ściany nośne wewnętrzne',         jm:'m²',  wariant:'sciany', wew:true }, // zawsze zwykły bloczek 24–25 cm
       { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,80],   mat:[65,85] },
       { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2500,4000],mat:[5300,7200] },
-      { id:'slupy',     nazwa:'Słupy żelbetowe',                 jm:'mb',  rob:[120,180], mat:[85,110] },
+      { id:'slupy',     nazwa:'Słupy i trzpienie żelbetowe',     jm:'mb',  rob:[120,180], mat:[85,110] },
       { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[180,260], mat:[150,220] },
       { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[90,130],  mat:[80,120] },
       { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
@@ -875,14 +876,14 @@ const STAWKI = {
       { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[150,220], mat:[150,220] },
     ]},
     { id:'dach', nazwa:'Dach', pozycje:[
-      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[70,110],  mat:[105,140] },
+      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[70,110],  mat:[125,152] },
       { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[35,50],   mat:[45,60] },
       { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[25,40],   mat:[30,40] },
       { id:'pokr',      nazwa:'Pokrycie',                        jm:'m²',  wariant:'pokrycie' },
       { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[80,120],  mat:[80,110] },
       { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[45,70],   mat:[80,110] },
       { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[700,950], mat:[2000,2800] },
-      { id:'obrKom',    nazwa:'Obróbka komina',                  jm:'szt.',rob:[600,1000],mat:[400,800] },
+      { id:'obrKom',    nazwa:'Ocieplenie i obróbka komina',     jm:'szt.',rob:[900,1300],mat:[1100,1500] },
       { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[40,60],   mat:[50,65] },
       { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[35,55],   mat:[45,80] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[60,90],   mat:[70,110] },
@@ -935,17 +936,17 @@ const STAWKI = {
       rabek:        { nazwa:'Blacha na rąbek',                 rob:[80,120], mat:[80,105], kolor:'#4a5560' },
     }},
     okna:     { nazwa:'Okna', domyslnie:'pcvkolor', opcje:{      // za m² okna, 3 szyby
-      pcv:          { nazwa:'PCV białe',                       rob:[180,280], mat:[600,850] },
-      pcvkolor:     { nazwa:'PCV w kolorze antracyt',          rob:[180,280], mat:[680,1000] },
-      drewno:       { nazwa:'Drewniane',                       rob:[200,300], mat:[900,1400] },
-      alu:          { nazwa:'Aluminiowe',                      rob:[220,340], mat:[1200,2000] },
+      pcv:          { nazwa:'PCV białe',                       rob:[320,355], mat:[670,740] },
+      pcvkolor:     { nazwa:'PCV w kolorze antracyt',          rob:[320,355], mat:[760,840] },
+      drewno:       { nazwa:'Drewniane',                       rob:[320,355], mat:[900,1400] },
+      alu:          { nazwa:'Aluminiowe',                      rob:[320,355], mat:[1200,2000] },
     }},
     taras:    { nazwa:'Wyjście na taras', domyslnie:'balkon', opcje:{ // za m²
       balkon:       { nazwa:'Drzwi balkonowe',                 rob:[200,300], mat:[700,1100] },
       hs:           { nazwa:'Przesuwne HS',                    rob:[350,550], mat:[1500,2400] },
     }},
     drzwi:    { nazwa:'Drzwi wejściowe', domyslnie:'stal', opcje:{    // za sztukę
-      stal:         { nazwa:'Stalowe ocieplane',               rob:[600,1200], mat:[2000,3500] },
+      stal:         { nazwa:'Stalowe ocieplane',               rob:[1000,1300], mat:[2650,4050] },
       drewno:       { nazwa:'Drewniane',                       rob:[700,1400], mat:[3500,6500] },
       alu:          { nazwa:'Aluminiowe z przeszkleniem',      rob:[900,1700], mat:[6000,11000] },
     }},
@@ -1056,6 +1057,8 @@ for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=S
 if(S.wer!==3&&S.wer!==4){if(S.wer!==2&&S.typ==='parter')S.v.strop='brak';S.wer=3;S.mode='quick';S.qk.drenaz=false;if(+S.qk.kominy===2)S.qk.kominy=1;if(S.typ!=='poddasze')S.qk.okna=0}
 // okna dachowe są dodatkowo płatne: dawne domyślne 4 sztuki wracają do zera
 if(S.wer!==4){if(!zAdresu&&+S.qk.okna===4)S.qk.okna=0;S.wer=4}
+// zapis sprzed 24.12.2026 w trybie szczegółowym nie zna podsypki
+if(!zAdresu&&S.mode==='det'&&S.q&&S.q.kruszywo===undefined)S.q.kruszywo=S.q.chudyPos||0;
 const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
 
 // ===== Typy domów: bryła i dach. Własne, ogólne typy (nie kopie projektów katalogowych) =====
@@ -1213,8 +1216,9 @@ function estimate(){
   const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
     chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, plyta:trad?0:r(A),
-    kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
-    murZew:r(g.walls*0.85), murWew:r(g.w*2.8*kond*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(3*kond+2+(g.Ag?2:0)),
+    kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, kruszywo:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
+    murZew:r(g.walls*0.85), murWew:r(g.w*2.8*kond*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(A*0.3*(t==='poddasze'?1.5:kond)), // 0,3 mb na m² zabudowy i kondygnację, trzpienie w ściance kolankowej liczone w poddaszu
+   
     podciag:r(Math.sqrt(g.Ah)*0.8), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
     strop:S.v.strop==='brak'?0:r(g.Ah*0.95*stropow()), stropG:r(g.flatA*0.95),
     schody:t!=='parter'&&S.v.strop!=='brak'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
