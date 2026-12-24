@@ -42,16 +42,12 @@ if(!mysz||!ruch)return;
 // ---- komputer: przycisk lekko podąża za myszą, a światło idzie za kursorem
 const MAG='.cta,.zwin,.navTel,.row .go,.fb,.motyw,.wstecz,.plyw .pz';let akt=null;
 const pusc=()=>{if(akt){akt.style.translate='';akt=null}};
-// ---- mała obwódka za kursorem oraz zdjęcie przy wierszach usług
+// ---- mała obwódka za kursorem
 const kur=D.createElement('div');kur.className='kur';kur.setAttribute('aria-hidden','true');D.body.append(kur);
-const wiersze=[...D.querySelectorAll('[data-foto]')];let pod=null,wier=null;
-if(wiersze.length&&innerWidth>=1240){pod=D.createElement('div');pod.className='podgl';pod.setAttribute('aria-hidden','true');D.body.append(pod)}
-const cel=()=>{const r=wier&&wier.getBoundingClientRect();return r?r.right-250+(x-r.left-r.width/2)*.04:px};
-let x=0,y=0,kx=0,ky=0,px=0,py=0,raf=0,start=true;
+let x=0,y=0,kx=0,ky=0,raf=0,start=true;
 const krok=()=>{kx+=(x-kx)*.22;ky+=(y-ky)*.22;kur.style.transform=`translate3d(${kx}px,${ky}px,0)`;
-  const cx=pod?cel():0;if(pod){px+=(cx-px)*.12;py+=(y-py)*.12;pod.style.transform=`translate3d(${px}px,${py}px,0) rotate(${Math.max(-5,Math.min(5,(cx-px)*.06))}deg)`}
-  raf=Math.abs(x-kx)+Math.abs(y-ky)+(wier?Math.abs(cx-px)+Math.abs(y-py):0)>.3?requestAnimationFrame(krok):0};
-D.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;if(start){start=false;kx=x;ky=py=y}
+  raf=Math.abs(x-kx)+Math.abs(y-ky)>.3?requestAnimationFrame(krok):0};
+D.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;if(start){start=false;kx=x;ky=y}
   const t=e.target.closest?e.target:D.body,b=t.closest(MAG);
   if(b!==akt)pusc();
   if(b){akt=b;const r=b.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;b.style.translate=`${(dx*.12).toFixed(1)}px ${(dy*.22).toFixed(1)}px`;
@@ -59,8 +55,6 @@ D.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clien
   const k=t.closest('.pitch>div,.kTx');if(k){const r=k.getBoundingClientRect();k.style.setProperty('--mx',(x-r.left).toFixed(0)+'px');k.style.setProperty('--my',(y-r.top).toFixed(0)+'px')}
   const nad=!!t.closest('a,button,summary,label,.kFo'),bez=!!t.closest('input,select,textarea,.v3d,iframe');
   kur.classList.toggle('nad',nad);kur.classList.toggle('jest',!bez);
-  if(pod){const w=t.closest('[data-foto]');if(w!==wier){wier=w;if(w){let i=w._f;if(!i){i=w._f=new Image();i.alt='';i.decoding='async';i.src=w.dataset.foto;pod.append(i)}for(const c of pod.children)c.classList.toggle('on',c===i);if(!pod.classList.contains('on')){px=cel();py=y}}pod.classList.toggle('on',!!w)}}
   if(!raf)raf=requestAnimationFrame(krok)},{passive:true});
-D.documentElement.addEventListener('pointerleave',()=>{pusc();kur.classList.remove('jest');if(pod){pod.classList.remove('on');wier=null}});
-addEventListener('scroll',()=>{if(pod&&wier){pod.classList.remove('on');wier=null}},{passive:true});
+D.documentElement.addEventListener('pointerleave',()=>{pusc();kur.classList.remove('jest')});
 })();
