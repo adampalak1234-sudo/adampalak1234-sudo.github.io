@@ -767,7 +767,7 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">418–580 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">448–619 tys. zł</b>, a z oknami i elewacją <b data-prz="2">491–683 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">434–601 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">464–640 tys. zł</b>, a z oknami i elewacją <b data-prz="2">507–704 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Ustaw swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
   <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">24 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
@@ -855,6 +855,7 @@ const STAWKI = {
       { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,35],   mat:[45,55] },
       { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,150], mat:[180,230] },
       { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,120],  mat:[140,170] },
+      { id:'wieniecF',  nazwa:'Wieniec na ścianach fundamentowych', jm:'mb', rob:[105,130], mat:[90,120] },
       { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,210], mat:[380,480] },
       { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,90],   mat:[50,80] },
       { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,40],   mat:[72,85] },
@@ -1057,8 +1058,9 @@ for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=S
 if(S.wer!==3&&S.wer!==4){if(S.wer!==2&&S.typ==='parter')S.v.strop='brak';S.wer=3;S.mode='quick';S.qk.drenaz=false;if(+S.qk.kominy===2)S.qk.kominy=1;if(S.typ!=='poddasze')S.qk.okna=0}
 // okna dachowe są dodatkowo płatne: dawne domyślne 4 sztuki wracają do zera
 if(S.wer!==4){if(!zAdresu&&+S.qk.okna===4)S.qk.okna=0;S.wer=4}
-// zapis sprzed 24.12.2026 w trybie szczegółowym nie zna podsypki
+// zapis sprzed 24.12.2026 w trybie szczegółowym nie zna podsypki i wieńca na fundamencie
 if(!zAdresu&&S.mode==='det'&&S.q&&S.q.kruszywo===undefined)S.q.kruszywo=S.q.chudyPos||0;
+if(!zAdresu&&S.mode==='det'&&S.q&&S.q.wieniecF===undefined)S.q.wieniecF=S.q.lawy||0;
 const save=()=>{try{localStorage.setItem('kalk-v1',JSON.stringify(S))}catch(e){}};
 
 // ===== Typy domów: bryła i dach. Własne, ogólne typy (nie kopie projektów katalogowych) =====
@@ -1215,7 +1217,7 @@ function estimate(){
   const P=g.P*(g.K==='L'?1.03:1.08);                 // obwód z drobnymi uskokami
   const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
-    chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, plyta:trad?0:r(A),
+    chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, wieniecF:trad?r(lawy):0, plyta:trad?0:r(A),
     kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, kruszywo:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
     murZew:r(g.walls*0.85), murWew:r(g.w*2.8*kond*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(A*0.3*(t==='poddasze'?1.5:kond)), // 0,3 mb na m² zabudowy i kondygnację, trzpienie w ściance kolankowej liczone w poddaszu
    
