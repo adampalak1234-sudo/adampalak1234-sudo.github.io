@@ -29,6 +29,15 @@ if(mb&&nv){mb.hidden=false;nv.classList.add('mob');
   mb.addEventListener('click',()=>ust(!nv.classList.contains('otw')));
   D.addEventListener('click',e=>{if(e.target.closest('#menuL a')||!e.target.closest('#nav'))ust(false)});
   D.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('otw')){ust(false);mb.focus()}})}
+// ---- przed i po: przeciąganie po zdjęciu albo strzałki na klawiaturze
+for(const s of D.querySelectorAll('.ppo')){const r=s.querySelector('input'),ust=v=>{r.value=v=Math.max(0,Math.min(100,v));s.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext','Widać '+Math.round(v)+'% zdjęcia sprzed prac')};let on=false;
+  const m=e=>{const b=s.getBoundingClientRect();ust((e.clientX-b.left)/b.width*100)};
+  r.addEventListener('input',()=>ust(+r.value));ust(50);
+  s.addEventListener('pointerdown',e=>{if(e.button)return;on=true;s.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')m(e)});
+  s.addEventListener('pointermove',e=>{if(on)m(e)});s.addEventListener('click',m);
+  for(const k of['pointerup','pointercancel'])s.addEventListener(k,()=>{on=false})}
+// ---- film na podstronie: rusza po kliknięciu, w miejscu zdjęcia
+for(const b of D.querySelectorAll('[data-graj]'))b.addEventListener('click',()=>{const v=D.createElement('video');v.src=b.dataset.graj;v.controls=v.loop=v.muted=v.playsInline=true;v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Odtwórz film: ',''));b.replaceWith(v);v.focus();v.play().catch(()=>{})});
 if(!mysz||!ruch)return;
 // ---- komputer: przycisk lekko podąża za myszą, a światło idzie za kursorem
 const MAG='.cta,.zwin,.navTel,.row .go,.fb,.motyw,.wstecz,.plyw .pz';let akt=null;
