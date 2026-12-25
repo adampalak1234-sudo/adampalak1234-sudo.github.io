@@ -813,7 +813,7 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">375–486 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">405–525 tys. zł</b>, a z oknami i elewacją <b data-prz="2">448–589 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">338–441 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">368–480 tys. zł</b>, a z oknami i elewacją <b data-prz="2">411–544 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
   <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">25 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
@@ -901,45 +901,45 @@ const STAWKI = {
   // Koparki, kierownika budowy, prądu i wody nie ma w cenie: klient płaci za nie osobno. Rusztowania są w robociźnie
   etapy: [
     { id:'fund', nazwa:'Fundamenty', robCena:true, pozycje:[
-      { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,30],   mat:[45,55] },
-      { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,130], mat:[180,230] },
+      { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,30],   mat:[36,44] },
+      { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,130], mat:[130,165] },
       { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,105],  mat:[140,170] },
-      { id:'wieniecF',  nazwa:'Wieniec na ścianach fundamentowych', jm:'mb', rob:[105,120], mat:[90,120] },
+      { id:'wieniecF',  nazwa:'Wieniec na ścianach fundamentowych', jm:'mb', rob:[105,120], mat:[65,90] },
       { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,185], mat:[380,480] },
-      { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,75],   mat:[50,80] },
-      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,35],   mat:[72,85] },
-      { id:'kruszywo',  nazwa:'Podsypka z kruszywa pod posadzkę', jm:'m²', rob:[8,12],    mat:[40,65] }, // warstwa ok. 40 cm
+      { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,75],   mat:[50,68] },
+      { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,35],   mat:[60,74] },
+      { id:'kruszywo',  nazwa:'Podsypka z kruszywa pod posadzkę', jm:'m²', rob:[8,12],    mat:[38,54] }, // warstwa ok. 40 cm
       { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[80,100],   mat:[85,110] },
       { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[110,140],  mat:[65,90] },
-      { id:'pompaF',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1200,1800] },
+      { id:'pompaF',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1000,1400] },
       { id:'transpF',   nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[0,0], mat:[400,650] },
     ]},
     { id:'mury', nazwa:'Mury i stropy', robCena:true, pozycje:[
       { id:'murZew',    nazwa:'Mury zewnętrzne',                 jm:'m²',  wariant:'sciany' },
       { id:'murWew',    nazwa:'Ściany nośne wewnętrzne',         jm:'m²',  wariant:'sciany', wew:true }, // zawsze zwykły bloczek 24–25 cm
       { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,75],   mat:[65,85] },
-      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2800,3400],mat:[5300,7200] },
-      { id:'slupy',     nazwa:'Słupy i trzpienie żelbetowe',     jm:'mb',  rob:[115,140], mat:[85,110] },
-      { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[190,240], mat:[150,220] },
-      { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[95,115],  mat:[80,120] },
+      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2800,3400],mat:[4900,7000] },
+      { id:'slupy',     nazwa:'Słupy i trzpienie żelbetowe',     jm:'mb',  rob:[115,140], mat:[60,82] },
+      { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[190,240], mat:[115,160] },
+      { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[95,115],  mat:[65,90] },
       { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
       { id:'stropG',    nazwa:'Strop nad garażem (płaski dach)', jm:'m²',  rob:[155,185], mat:[250,320] },
       { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4500,6000],mat:[4500,6100] },
-      { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[130,170], mat:[150,220] },
-      { id:'pompaM',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1200,1800] },
+      { id:'kolank',    nazwa:'Ściany kolankowe',                jm:'mb',  rob:[130,170], mat:[115,155] },
+      { id:'pompaM',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1000,1400] },
       { id:'transpM',   nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[0,0], mat:[400,650] },
     ]},
     { id:'dach', nazwa:'Dach', robCena:true, pozycje:[
-      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[47,60],  mat:[125,152] },
-      { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[26,32],   mat:[45,60] },
-      { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[15,22],   mat:[30,40] },
+      { id:'wiezba',    nazwa:'Konstrukcja dachu (więźba)',      jm:'m²',  rob:[50,75],  mat:[95,122] },
+      { id:'desk',      nazwa:'Deskowanie',                      jm:'m²',  rob:[26,32],   mat:[32,45] },
+      { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[17,28],   mat:[25,34] },
       { id:'pokr',      nazwa:'Pokrycie',                        jm:'m²',  wariant:'pokrycie' },
       { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[56,72],  mat:[80,110] },
-      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[29,38],   mat:[80,110] },
-      { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[450,600], mat:[2000,2800] },
+      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[29,38],   mat:[62,95] },
+      { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[450,600], mat:[1700,2300] },
       { id:'obrKom',    nazwa:'Ocieplenie i obróbka komina',     jm:'szt.',rob:[630,800],mat:[1100,1500] },
-      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[26,34],   mat:[50,65] },
-      { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[23,32],   mat:[45,80] },
+      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[26,34],   mat:[35,50] },
+      { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[23,32],   mat:[42,68] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[42,55],   mat:[70,110] },
       { id:'pokrG',     nazwa:'Hydroizolacja płaskiego dachu garażu', jm:'m²', rob:[52,75], mat:[55,75] },
       { id:'ocDach',    nazwa:'Ocieplenie płaskiego dachu garażu', jm:'m²', rob:[52,75], mat:[110,155] },
@@ -963,23 +963,23 @@ const STAWKI = {
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
   warianty: {
     sciany:   { nazwa:'Materiał ścian', domyslnie:'thermalica', opcje:{
-      thermalica:   { nazwa:'Beton komórkowy 24 cm (np. Thermalica)', rob:[85,105], mat:[105,125], kolor:'#ebe6dc', gr:24 },
-      ceramika:     { nazwa:'Pustak ceramiczny 25 cm (np. Porotherm)', rob:[110,135], mat:[115,150], kolor:'#c56a42', gr:25 },
+      thermalica:   { nazwa:'Beton komórkowy 24 cm (np. Thermalica)', rob:[85,105], mat:[96,115], kolor:'#ebe6dc', gr:24 },
+      ceramika:     { nazwa:'Pustak ceramiczny 25 cm (np. Porotherm)', rob:[95,120], mat:[115,150], kolor:'#c56a42', gr:25 },
       silikat:      { nazwa:'Silikat 24 cm',                   rob:[120,145], mat:[125,155], kolor:'#f3f1ec', gr:24 },
       // ściany jednowarstwowe: grubszy bloczek, bez styropianu (ceny szacunkowe)
       thermalica36: { nazwa:'Beton komórkowy 36,5 cm, bez ocieplania', rob:[100,120], mat:[160,195], kolor:'#ebe6dc', gr:36.5, jedno:true },
       ceramika38:   { nazwa:'Pustak ceramiczny 38 cm, bez ocieplania', rob:[135,160], mat:[175,230], kolor:'#c56a42', gr:38, jedno:true },
     }},
     strop:    { nazwa:'Rodzaj stropu', domyslnie:'monolit', opcje:{
-      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[155,185], mat:[250,320] },
+      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[160,205], mat:[195,240] },
       teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[115,135], mat:[170,215] },
       drewniany:    { nazwa:'Drewniany (belkowy)',             rob:[80,105],  mat:[130,170] },  // belki i deskowanie, bez ocieplenia i sufitu
       brak:         { nazwa:'Brak stropu',                     rob:[0,0],     mat:[0,0] },
     }},
     pokrycie: { nazwa:'Pokrycie dachu', domyslnie:'ceramiczna', opcje:{
-      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[63,78], mat:[90,120], kolor:'#b84a2c' },
+      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[63,78], mat:[85,108], kolor:'#b84a2c' },
       betonowa:     { nazwa:'Dachówka betonowa',               rob:[58,72],  mat:[60,85],  kolor:'#6b6f74' },
-      blachodach:   { nazwa:'Blachodachówka',                  rob:[46,60],  mat:[60,85],   kolor:'#8a2d2d' },
+      blachodach:   { nazwa:'Blachodachówka',                  rob:[46,60],  mat:[48,66],   kolor:'#8a2d2d' },
       rabek:        { nazwa:'Blacha na rąbek',                 rob:[54,70], mat:[80,105], kolor:'#4a5560' },
     }},
     okna:     { nazwa:'Okna', domyslnie:'pcvkolor', opcje:{      // za m² okna, 3 szyby
