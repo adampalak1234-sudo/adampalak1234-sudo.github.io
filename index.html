@@ -1417,7 +1417,7 @@ function zalozenia(){
   $('stan').textContent=`Z podatkiem: ${opisVat()}. Stawki z ${STAWKI.data}. Osobno: koparka, kierownik budowy, prąd i woda.`;
   if(document.activeElement!==$('pu'))$('pu').value=pu;
   $('puPole').hidden=!S.pu&&pu<STAWKI.vatLimit*.8&&document.activeElement!==$('pu');
-  $('puSkad').textContent=S.pu?'wpisana ręcznie, potrzebna tylko do VAT':`potrzebna tylko do VAT, nasz szacunek z ${S.A} m² zabudowy. Masz projekt? Wpisz powierzchnię użytkową`;
+  $('puSkad').textContent=S.pu?'wpisana ręcznie, potrzebna tylko do VAT':`potrzebna tylko do VAT, nasz szacunek z podanych metrów. Masz projekt? Wpisz sumę wszystkich pięter z garażem`;
   $('zVat').textContent=duzy?`Dom ma ponad ${STAWKI.vatLimit} m² powierzchni użytkowej, więc 8% VAT obejmuje ${proc(STAWKI.vatLimit/pu)} ceny, a reszta ma 23%. Średnio wychodzi ${proc(stawkaVat())}.`
     :`Podatek: Twój dom ma 8% VAT, bo mieści się w limicie ${STAWKI.vatLimit} m² powierzchni użytkowej. Dopiero w większym domu część ceny ma 23%.`;
 }
