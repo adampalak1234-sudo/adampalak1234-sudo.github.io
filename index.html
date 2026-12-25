@@ -132,7 +132,8 @@ header.band{min-height:min(86vh,860px);display:flex;align-items:center}header.ba
 .stage3d:not(.on3d) .zbtn,.stage3d.vizOn .zbtn{display:none}
 .stage3d:not(.on3d) .vbtn,.stage3d:not(.on3d) .dims,.stage3d:not(.on3d) .hint{display:none}
 .hint{position:absolute;left:12px;bottom:12px;margin:0;max-width:50%;font-size:13px;line-height:1.3;color:#e6e8ea;background:#17181ab3;padding:6px 12px;border-radius:999px;pointer-events:none}
-@media(max-width:600px){.hint{display:none}.dims{font-size:12.5px}}
+@media(max-width:600px){.dims{font-size:12.5px}}
+@media(pointer:coarse){.hint{left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100% - 24px);width:max-content;text-align:center;font-weight:600}}
 .cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px}
 .cfg .f>span{color:#bdbbb6;display:flex;justify-content:space-between;gap:8px}
 .cfg .f>span b{color:#fff}
@@ -258,10 +259,10 @@ td input{max-width:120px}
  /* co widać w którym kroku */
  .kPanel[data-krok="1"] .k1,.kPanel[data-krok="2"] .k2{display:grid}.kPanel[data-krok="1"] .kq.k1,.kPanel[data-krok="2"] .kq.k2{display:block}
  .kPanel[data-krok="1"] .f.k2,.kPanel[data-krok="2"] .f.k1,.kPanel:is([data-krok="3"],[data-krok="4"]) #houseCard,.kPanel:not([data-krok="3"]) .zakr{display:none}
- .kPanel:not([data-krok="4"]) :is(#wynik,.szcz,#tryb,#stages,.warn,.zal,.zbtn,.vtab,.vbtn,.hint,.kDol){display:none}
+ .kPanel:not([data-krok="4"]) :is(#wynik,.szcz,#tryb,#stages,.warn,.zal,.zbtn,.vtab,.vbtn,.kDol){display:none}
  .kPanel[data-krok="4"]:not(.szczO) :is(#tryb,#stages){display:none}
  #kalkPanel[data-krok="4"] .stage3d{position:relative;top:0}#kalkPanel:not([data-krok="4"]) .mtools,.f.k1:has(>#typy)>span{display:none}
- .kPanel[data-krok="4"] #stage3d .zbtn{display:none}
+ .kPanel[data-krok="4"] #stage3d .zbtn{display:none}.kPanel[data-krok="4"] .hint{left:12px;bottom:12px;transform:none;max-width:46%;text-align:left;border-radius:14px}
  /* pasek na dole: wstecz, cena, dalej */
  .mbar .mb[hidden]{display:none}.mbar button{border:0;cursor:pointer}.mbar.kr a.mb{display:none}
  .mbar.kr .mC~.mD.mb.mb{width:auto;flex:none;padding:0 22px}.mD b{font-weight:700}.mbar .mW.mb{background:transparent;box-shadow:inset 0 0 0 1px #ffffff40;flex:none;width:48px}
@@ -597,6 +598,9 @@ header.band>.wrap{position:relative;z-index:1}
 .vizNav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
 .vizNav button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #ffffff40;background:#17181ad9;color:#fff;font:600 13px Manrope;cursor:pointer;transition:border-color .3s,background .3s}
 .vizNav button[aria-pressed=true]{border-color:var(--accHi);background:#17181a;box-shadow:inset 0 0 0 1px var(--accHi)}
+.viz img{-webkit-user-drag:none;touch-action:pan-y}
+.viz3d{position:absolute;left:12px;bottom:60px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 14.5px Manrope;cursor:pointer}.viz3d{white-space:nowrap}.viz3d svg{flex:none;width:18px!important;height:18px!important}.stage3d:not(.on3d) .viz3d{display:none}.viz3d.pokaz{animation:viz3d .5s var(--ease) 2}@keyframes viz3d{50%{transform:scale(1.1)}}@media(prefers-reduced-motion:reduce){.viz3d.pokaz{animation:none;outline:3px solid #fff}}
+#puPole[hidden]{display:none}
 .vizNote{margin:0;font-size:13.5px;line-height:1.4;color:var(--mut)}
 .stage3d.vizOn .v3d,.stage3d.vizOn .dims,.stage3d.vizOn .hint,.stage3d.vizOn .vbtn{display:none!important}
 @media(max-width:600px){.vtab button{padding:0 10px;font-size:12.5px}.vizNav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.vizNav button{flex:none}}
@@ -676,7 +680,7 @@ header.band>.wrap{position:relative;z-index:1}
    <div id="stages"></div>
    <div class="warn">To wycena orientacyjna, a nie oferta. Ostateczna cena zależy od projektu, gruntu, dojazdu i aktualnych cen materiałów.</div>
    <details class="zal" id="zal"><summary>Co zakłada ta wycena</summary>
-    <label class="f"><span>Powierzchnia użytkowa do VAT <small id="puSkad"></small></span><div class="unit"><input type="number" id="pu" min="30" max="2000" inputmode="numeric"><em>m²</em></div></label>
+    <label class="f" id="puPole"><span>Powierzchnia wszystkich pięter razem z garażem <small id="puSkad"></small></span><div class="unit"><input type="number" id="pu" min="30" max="2000" inputmode="numeric"><em>m²</em></div></label>
     <p id="zVat"></p>
     <ul>
      <li>Stawki opierają się na cenach materiałów i robocizny w województwie śląskim. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</li>
@@ -698,14 +702,14 @@ header.band>.wrap{position:relative;z-index:1}
   <div class="stage3d" id="stage3d">
   <img class="poster" id="poster" src="plac.webp" loading="lazy" width="960" height="720" alt="Pusta działka przygotowana pod budowę domu" decoding="async">
   <div class="v3d" id="v3d" hidden role="img" aria-label="Model 3D domu na działce. Zmienia się razem z ustawieniami kalkulatora."></div>
-  <div class="vtab" role="group" aria-label="Widok domu"><button type="button" id="tab3d" aria-pressed="true">Model 3D</button><button type="button" id="tabViz" aria-pressed="false">Wizualizacja</button></div>
-  <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
+  <div class="vtab" role="group" aria-label="Widok domu"><button type="button" id="tab3d" aria-pressed="true">Model 3D</button><button type="button" id="tabViz" aria-pressed="false">Obraz</button></div>
+  <figure class="viz" id="viz" hidden><img id="vizImg" alt="" width="1280" height="960" decoding="async"><figcaption id="vizCap"></figcaption><button type="button" class="viz3d" id="viz3d"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg>Obróć dom w 3D</button><div class="vizNav" id="vizNav" role="group" aria-label="Kadry wizualizacji"></div></figure>
   <p class="hint" id="hint"></p>
   <div class="zbtn" id="zbtn" role="group" aria-label="Przybliżanie modelu"><button type="button" id="zIn" aria-label="Przybliż">+</button><button type="button" id="zOut" aria-label="Oddal">−</button></div>
-  <div class="vbtn"><button type="button" id="touchRot" aria-pressed="false" hidden>Obracaj palcem</button><button type="button" id="rebuild">Zbuduj od nowa</button></div>
+  <div class="vbtn"><button type="button" id="rebuild">Zbuduj od nowa</button></div>
   </div>
   <div class="mtools" id="mtools"><p class="dims" id="dims">&nbsp;</p><label class="spin" id="spin"><span>Obrót modelu</span><input type="range" id="rSpin" min="0" max="100" step="5"><b id="spinOut">wolno</b></label><label class="spin" id="tempo"><span>Tempo budowy</span><input type="range" id="rTempo" min="0" max="100" step="10"><b id="tempoOut">normalnie</b></label></div>
-  <p class="vizNote" id="vizNote" hidden>Wizualizacja poglądowa typu domu. Wielkość, kąt dachu i kolory zobaczysz w modelu 3D.</p>
+  <p class="vizNote" id="vizNote" hidden>To nieruchomy obraz przykładowego domu. Swój dom, z wybraną wielkością, dachem i kolorami, obejrzysz z każdej strony w modelu 3D.</p>
   </div>
    <div class="res" id="wynik">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
@@ -1404,9 +1408,10 @@ function zalozenia(){
   const pu=powUzytkowa(),duzy=pu>STAWKI.vatLimit;
   $('stan').textContent=`Z podatkiem: ${opisVat()}. Stawki z ${STAWKI.data}. Osobno: koparka, kierownik budowy, prąd i woda.`;
   if(document.activeElement!==$('pu'))$('pu').value=pu;
-  $('puSkad').textContent=S.pu?'wpisana ręcznie':'szacunek z powierzchni zabudowy, z garażem';
+  $('puPole').hidden=!S.pu&&pu<STAWKI.vatLimit*.8&&document.activeElement!==$('pu');
+  $('puSkad').textContent=S.pu?'wpisana ręcznie, potrzebna tylko do VAT':`potrzebna tylko do VAT, nasz szacunek z ${S.A} m² zabudowy. Masz projekt? Wpisz powierzchnię użytkową`;
   $('zVat').textContent=duzy?`Dom ma ponad ${STAWKI.vatLimit} m² powierzchni użytkowej, więc 8% VAT obejmuje ${proc(STAWKI.vatLimit/pu)} ceny, a reszta ma 23%. Średnio wychodzi ${proc(stawkaVat())}.`
-    :`Dom do ${STAWKI.vatLimit} m² powierzchni użytkowej ma 8% VAT. W większym domu nadwyżka ma 23%, liczone proporcjonalnie do powierzchni.`;
+    :`Podatek: Twój dom ma 8% VAT, bo mieści się w limicie ${STAWKI.vatLimit} m² powierzchni użytkowej. Dopiero w większym domu część ceny ma 23%.`;
 }
 function summary(out,lo,hi){
   const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ],T=TYPY[S.ksztalt];
@@ -1728,15 +1733,16 @@ function setSpin(v){spin=v;rSpin.value=v;ctl.autoRotateSpeed=v/80;ctl.autoRotate
   const t=v?v<=30?'wolno':v<=65?'średnio':'szybko':'zatrzymany';document.getElementById('spinOut').textContent=t;rSpin.setAttribute('aria-valuetext',t)}
 setSpin(spin);document.getElementById('spin').hidden=false;
 rSpin.addEventListener('input',()=>{clearTimeout(resumeT);setSpin(+rSpin.value);spinEnd=now()+25;try{localStorage.setItem('obrot3d',spin)}catch(e){}wake()});
-ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(resumeT);hint.hidden=true});
-ctl.addEventListener('end',()=>{if(D?.wl)return;if(spin)resumeT=setTimeout(()=>{ctl.autoRotate=spin>0;spinEnd=now()+25;wake()},7000)});
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(resumeT);azS=ctl.getAzimuthalAngle();if(!coarse)hint.hidden=true});
+ctl.addEventListener('end',()=>{const obr=Math.abs(ctl.getAzimuthalAngle()-azS)>.03;if(coarse&&obr)hint.hidden=true;if(D?.wl)return;if(spin)resumeT=setTimeout(()=>{ctl.autoRotate=spin>0;spinEnd=now()+25;wake()},coarse&&!obr?400:7000)});
 
-// Na telefonie przeciąganie palcem przewija stronę, dopóki ktoś nie włączy obracania
-const hint=document.getElementById('hint'),tBtn=document.getElementById('touchRot');
+// Na telefonie ruch palcem w bok obraca dom, a ruch w górę lub w dół przewija stronę
+const hint=document.getElementById('hint');let azS=0;
 if(coarse){
-  ctl.enabled=false;R.domElement.style.touchAction='pan-y';tBtn.hidden=false;hint.textContent='Włącz obracanie, żeby obejrzeć dom z każdej strony';
-  tBtn.onclick=()=>{ctl.enabled=!ctl.enabled;R.domElement.style.touchAction=ctl.enabled?'none':'pan-y';
-    tBtn.textContent=ctl.enabled?'Gotowe':'Obracaj palcem';tBtn.setAttribute('aria-pressed',ctl.enabled)};
+  R.domElement.style.touchAction='pan-y';hint.textContent='Przesuń palcem w bok, żeby obrócić';ctl.rotateSpeed=.6;
+  // dopóki nie wiadomo, że palec idzie w bok, model stoi: przewijanie strony go nie pochyla
+  let px=0,py=0,wBok=false;host.addEventListener('pointerdown',e=>{if(e.isPrimary){px=e.clientX;py=e.clientY;wBok=false}},true);
+  host.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||wBok)return;const x=Math.abs(e.clientX-px),y=Math.abs(e.clientY-py);if(x>6&&x>y)wBok=true;else e.stopPropagation()},true);
 }else hint.textContent='Przeciągnij, żeby obrócić';
 
 // Przybliżanie: przyciski, dwa palce, a na komputerze Ctrl + kółko (samo kółko dalej przewija stronę)
@@ -2827,6 +2833,10 @@ function sync(st){if(!st)return;const t=st.ksztalt in K?st.ksztalt:'klasyczny';
   elew=st.elew}
 function mode(v){on=v;box.classList.toggle('vizOn',v);fig.hidden=!v;$('mtools').hidden=v;$('vizNote').hidden=!v;t3.setAttribute('aria-pressed',!v);tv.setAttribute('aria-pressed',v);if(v)show(cur)}
 t3.onclick=()=>mode(false);tv.onclick=()=>mode(true);
+// ktoś próbuje obrócić obraz: wskazujemy przycisk, który przełącza na model
+const v3=$('viz3d');v3.onclick=()=>mode(false);v3.addEventListener('animationend',()=>v3.classList.remove('pokaz'));let vx=null;
+img.addEventListener('pointerdown',e=>vx=e.clientX);img.addEventListener('dragstart',e=>e.preventDefault());
+img.addEventListener('pointermove',e=>{if(vx!==null&&Math.abs(e.clientX-vx)>24){vx=null;v3.classList.add('pokaz')}});for(const t of['pointerup','pointercancel','pointerleave'])img.addEventListener(t,()=>vx=null);
 addEventListener('dom:zmiana',e=>sync(e.detail));sync(window.domStan);
 })();
 </script>
