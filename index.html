@@ -487,8 +487,6 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:860px){.osR{grid-template-columns:minmax(0,1fr);gap:14px}.osR .osT{grid-column:auto}}
 
 /* różnica względem ustawienia wyjściowego */
-.roz{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:10px;padding:4px 6px 4px 14px;border-radius:12px;background:#ffffff0d;font-size:14.5px;color:#d6d3cd;animation:zmiana .5s var(--ease)}.roz[hidden]{display:none}.roz b{color:#fff;font-weight:700;white-space:nowrap}
-.roz button{min-height:40px;padding:0 10px;border:0;background:none;color:var(--accHi);font:600 14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.roz button:hover{color:#fff}
 /* wizja lokalna w formularzu */
 .wizW{display:flex;gap:12px;align-items:center;min-height:52px;padding:6px 14px;border:1px solid #3a3d42;border-radius:var(--r);background:#17181a;color:#efece6;font-weight:600;cursor:pointer;transition:border-color .3s}.wizW:hover,.wizW:has(:checked){border-color:var(--accHi)}.wizW input{min-height:0}
 .wiz{border:0;margin:0;padding:0;display:grid;gap:10px}.wiz[hidden]{display:none}.wiz small{font-size:13.5px;line-height:1.5;color:#a9abae}.wiz input,.wiz select{color-scheme:dark;background:#17181a;border-color:#3a3d42;color:#efece6}
@@ -714,7 +712,6 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="big" id="sum" role="status">…</div>
     <div class="m2" id="m2"></div><div class="m2" id="podz"></div>
     <div class="m2" id="stan"></div>
-    <div class="roz" id="roz" hidden><span id="rozT" role="status"></span><button type="button" id="rozC">Cofnij zmiany</button></div>
     <div class="bars" id="bars"></div>
     <a class="cta" href="#kontakt" id="toForm">Wyślij zapytanie z tą wyceną<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="dwa"><button type="button" class="copy lnk" id="cpPdf"><span role="status">Pobierz wycenę (PDF)</span></button>
@@ -1388,24 +1385,10 @@ function update(){
   if(S.mode==='det')for(const e of STAWKI.etapy){const s=S.st[e.id];for(const p of e.pozycje){const c=document.querySelector(`[data-row="${p.id}"]`);if(!c)continue;
     const R=rates(p),q=+S.q[p.id]||0,ra=R.rob[0]+(s.mat?R.mat[0]:0),rb=R.rob[1]+(s.mat?R.mat[1]:0);
     c.textContent=q&&rb?fmt(Math.round(q*ra))+'–'+fmt(Math.round(q*rb))+' zł':q?'poza ceną':'pominięte'}}
-  roznica(lo,hi);
   fillMsg(out,lo,hi);
   zalozenia();
   save();
 }
-
-// Różnica względem ustawienia, z którym otwarto kalkulator (albo wczytano link)
-let baza=null;
-const ustaw=()=>{const {mode,...x}=S;return JSON.stringify([x.A,x.typ,x.kat,x.ksztalt,x.garaz,x.st,x.v,x.qk,x.pu,x.elew,mode==='det'&&JSON.stringify(x.q)!==JSON.stringify(estimate())?x.q:0])};
-function zapamietaj(){const {lo,hi}=calc();baza={s:structuredClone(S),k:ustaw(),lo,hi}}
-function roznica(lo,hi){const b=$('roz');if(!baza)return;const a=lo-baza.lo,c=hi-baza.hi,t=x=>fmt(Math.round(Math.abs(x)/1000)),inne=ustaw()!==baza.k;
-  b.hidden=!inne||!lo||!baza.lo;$('mCena').firstElementChild.textContent='Twoja wycena';if(b.hidden)return;
-  const od=t(Math.min(Math.abs(a),Math.abs(c))),do_=t(Math.max(Math.abs(a),Math.abs(c))),zak=od===do_?od:od+'–'+do_;
-  const bez=!a&&!c,znak=a>=0&&c>=0?'drożej':a<=0&&c<=0?'taniej':'';
-  $('rozT').innerHTML=bez?'Cena bez zmian':znak?`O <b>${zak} tys. zł</b> ${znak} niż na początku`:`Od <b>${a<0?'−':'+'}${t(a)}</b> do <b>${c<0?'−':'+'}${t(c)} tys. zł</b> wobec początku`;
-  if(!bez&&znak)$('mCena').firstElementChild.textContent=`${zak} tys. zł ${znak}`}
-$('rozC').onclick=()=>{if(!baza)return;S=structuredClone(baza.s);setMode(S.mode);$('sum').parentNode.querySelector('.cta').focus({preventScroll:true})};
-
 
 // Pod wyborem stolarki i elewacji: co i ile policzyliśmy
 function opisy(){const a=$('nt-okna'),b=$('nt-elew');if(!a)return;const w=wyk(),l=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:1}),poza=k=>S.st[k].on?'':' Zaznacz etap, żeby doliczyć go do ceny.';
@@ -1615,7 +1598,7 @@ maly.addEventListener('change',pasekK);
 if('IntersectionObserver'in window)new IntersectionObserver(l=>{wKrokach=l[l.length-1].isIntersecting;pasekK()},{rootMargin:'-50% 0px -50% 0px'}).observe(kP);
 {let k=1;try{k=+sessionStorage.getItem('kalk-krok')||1}catch(e){}setKrok(zAdresu||location.hash==='#wynik'?4:Math.min(4,Math.max(1,k)))}
 function otworz(){if(!kP.hidden)return;kS.hidden=true;kP.hidden=false;uzyty=true;try{localStorage.setItem('kalk-uzyty','1')}catch(e){}
-  if(!baza){zapamietaj();update()}if(usluga==='budowa domu')zWycena();kStan();pasekK()}
+  if(usluga==='budowa domu')zWycena();kStan();pasekK()}
 function zwin(){if(kP.hidden||trwa)return;
   if(wKalk(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
   przejscie(()=>{kP.hidden=true;kS.hidden=false;for(const e of kSek.querySelectorAll('.rv,[data-split]'))e.classList.add('in');kStan();pasekK();
