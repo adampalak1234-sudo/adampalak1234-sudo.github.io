@@ -248,7 +248,7 @@ td input{max-width:120px}
  .zakr{order:3;gap:8px;padding:16px;margin:0 0 16px;background:var(--dark);color:#efece6;color-scheme:dark;border-color:var(--darkLine)}.zakr>span,.matW>span,#fElew>span{color:#bdbbb6}
  .zakr .kq{display:block}.zakr .seg,.zakr .seg button,.zakr #zakres{border-radius:14px}.zakr .seg{background:#1f2124;border-color:#3a3d42}.zakr .seg button{color:#dcdad5;border-radius:10px;min-height:46px}.zakr .seg button[aria-pressed=true]{background:var(--acc)}
  .matW{display:grid;gap:8px;margin-top:6px;font-size:13.5px;font-weight:600}#fElew{margin-top:6px}#fElew>span{display:flex;justify-content:space-between}#fElew>span b{color:#fff}
- .uz{display:block;margin-top:6px;font-size:.84rem;line-height:1.4;opacity:.75}#swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
+ #swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
  #wynik{order:3;margin-bottom:12px}.szcz.szczD{order:4;border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}.det #szcz,.kPanel:not(.det) #tryb{display:none}
  .szcz{order:4;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;min-height:62px;padding:10px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:600 17px/1.3 Manrope,sans-serif;text-align:left;cursor:pointer}
  .szcz small{grid-row:2;font-weight:400;font-size:13.5px;color:var(--mut)}.szcz svg{grid-area:1/2/3/3;width:20px;height:20px;transition:transform .35s var(--ease)}.szczO .szcz svg{transform:rotate(180deg)}
@@ -498,6 +498,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(min-width:961px){.plyw{position:fixed;right:24px;bottom:24px;z-index:25;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 24px;border-radius:999px;background:#17181af2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffff24;color:#efece6;box-shadow:0 24px 50px -24px #000c;transform:translateY(120px);opacity:0;visibility:hidden;transition:transform .6s var(--ease),opacity .4s,visibility 0s .6s}
 .plyw.jest{transform:none;opacity:1;visibility:visible;transition-delay:0s}.plyw a:first-child{text-decoration:none;line-height:1.2}.plyw span{display:block;font-size:12.5px;color:#a9abae}.plyw strong{font:600 20px/1.2 Manrope;letter-spacing:-.03em;white-space:nowrap}.plyw .cta{--h:46px;padding:0 22px;font-size:15px;width:auto}
 .plyw .px{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#a9abae;font:400 22px/1 Manrope;cursor:pointer}.plyw .px:hover{color:#fff;background:#ffffff14}}
+.uzB{justify-self:start;align-self:start;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 14px Manrope,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.uz{display:block;margin-top:6px;font-size:.84rem;line-height:1.4;opacity:.75}.f.k2:has(.uz),.f.k2.kat{align-content:start}
 .zmiana{animation:zmiana .7s var(--ease)}@keyframes zmiana{0%{opacity:.35;transform:translateY(6px)}100%{opacity:1;transform:none}}
 
 /* animacje wejścia przy przewijaniu (tylko gdy działa JS i użytkownik nie wyłączył ruchu) */
@@ -665,7 +666,7 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="ch"><h3>Twój dom</h3></div><p class="kq k1">Jaki dom Ci się podoba?</p><p class="kq k2">Jak duży ma być?</p>
     <div class="cfg">
      <div class="f wide k1"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
-     <div class="f k2"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"><small class="uz" id="uzOut"></small></div>
+     <div class="f k2"><span><span id="hAl">Powierzchnia użytkowa</span> <span class="unit"><input id="hA" type="number" inputmode="decimal" min="42" max="840" step="1" aria-label="Powierzchnia użytkowa w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="350" step="5" aria-label="Powierzchnia użytkowa, suwak"><small class="uz" id="uzOut"></small><button type="button" class="uzB" id="uzB">Znam powierzchnię zabudowy</button></div>
      <div class="f k2 kat"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
      <div class="f wide k1"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
      <div class="f wide k2"><span>Garaż</span><div class="seg" id="segGar" role="group" aria-label="Garaż"><button type="button" data-gar="0">Bez garażu</button><button type="button" data-gar="1">1 auto</button><button type="button" data-gar="2">2 auta</button></div></div>
@@ -814,7 +815,7 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 90 m² zabudowy (ok. 126 m² użytkowych) i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">279–363 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">308–401 tys. zł</b>, a z oknami i elewacją <b data-prz="2">343–453 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 126 m² użytkowych (90 m² zabudowy) i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">279–363 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">308–401 tys. zł</b>, a z oknami i elewacją <b data-prz="2">343–453 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
   <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">25 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
@@ -1058,7 +1059,7 @@ const QUICK={
   org:[], // dawny etap „Organizacja budowy”: miejsce zostaje, żeby stare linki do wyceny się wczytywały
 };
 
-const DEF={mode:'quick',A:90,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:0,
+const DEF={mode:'quick',A:90,wpis:'uz',typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:0,
   st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true},org:{on:false,mat:false},okna:{on:false,mat:true},elew:{on:false,mat:true}},
   v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna',okna:'pcvkolor',taras:'balkon',drzwi:'stal',brama:'antracyt',elewacja:'tynk',dodatek:'brak'},
   qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:false,kominy:1,schody:true,dzialowe:false,stropy:'2',desk:true,okna:0,podb:true,rynny:true,obr:true,okR:'std'},
@@ -1067,7 +1068,7 @@ const DEF={mode:'quick',A:90,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasycz
 const ETAPY=['fund','mury','dach','org','okna','elew'],PYT=ETAPY.flatMap(e=>QUICK[e]),KSZTALTY={klasyczny:1,kopertowy:1,stodola:1,L:1,jednospadowy:1};
 const WL=k=>k==='okna'?'rodzajOkien':k;   // "okna" w adresie to liczba okien dachowych
 function doLinku(){const p=new URLSearchParams({w:1,dom:S.ksztalt,kond:S.typ,m2:S.A,kat:S.kat,elew:S.elew,gar:S.garaz});
-  if(+S.pu)p.set('pu',S.pu);
+  if(+S.pu)p.set('pu',S.pu);if(S.wpis==='zab')p.set('pole','zab');
   p.set('etapy',ETAPY.map(e=>(S.st[e].on?1:0)+(S.st[e].mat?2:0)).join('')); // 1 = wybrany, 2 = z materiałem
   for(const k in STAWKI.warianty)p.set(WL(k),S.v[k]);
   for(const f of PYT)p.set(f.k,f.t==='sel'?S.qk[f.k]:+S.qk[f.k]||0);
@@ -1079,7 +1080,7 @@ const DAWNE=['koparka','pompa','transp','ruszt','zaplecze']; // pozycje dawnej �
 function zLinku(){const p=new URLSearchParams(location.search);if(p.get('w')!=='1')return null;
   const s=structuredClone(DEF),lb=(k,a,b,d)=>{const n=p.has(k)?+p.get(k):NaN;return Number.isFinite(n)?Math.max(a,Math.min(b,n)):d},z=(k,o,d)=>Object.hasOwn(o,p.get(k)||'')?p.get(k):d;
   s.wer=3;s.ksztalt=z('dom',KSZTALTY,s.ksztalt);s.typ=z('kond',{parter:1,poddasze:1,pietro:1},s.typ);s.elew=z('elew',ELEW_N,s.elew);
-  s.A=Math.round(lb('m2',30,600,s.A));s.kat=Math.round(lb('kat',10,60,s.kat));s.garaz=p.get('garaz')==='1'?2:Math.round(lb('gar',0,2,0)); // garaz=1: linki z pierwszej wersji
+  s.A=Math.round(lb('m2',30,600,s.A)*100)/100;if(p.get('pole')==='zab')s.wpis='zab';s.kat=Math.round(lb('kat',10,60,s.kat));s.garaz=p.get('garaz')==='1'?2:Math.round(lb('gar',0,2,0)); // garaz=1: linki z pierwszej wersji
   if(s.typ==='parter')s.v.strop='brak'; // jak po kliknięciu „Parterowy”, chyba że link podaje strop
   s.pu=Math.round(lb('pu',0,2000,0));
   const e=p.get('etapy')||'';if(/^[0-3]{4,6}$/.test(e))ETAPY.slice(0,e.length).forEach((k,i)=>{s.st[k]={on:!!(e[i]&1),mat:!!(e[i]&2)}});
@@ -1096,7 +1097,7 @@ try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
 const zAdresu=zLinku();S=zAdresu||S;
 if(!S||!S.st)S=structuredClone(DEF);
 for(const k of ['st','v','qk'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]);
-if(!(+S.kat))S.kat=DEF.kat;if(!(S.elew in ELEW_N))S.elew=DEF.elew;if(!(S.ksztalt in KSZTALTY))S.ksztalt='klasyczny';S.garaz=S.garaz===true?2:[1,2].includes(+S.garaz)?+S.garaz:0;
+if(S.wpis!=='zab')S.wpis='uz';if(!(+S.kat))S.kat=DEF.kat;if(!(S.elew in ELEW_N))S.elew=DEF.elew;if(!(S.ksztalt in KSZTALTY))S.ksztalt='klasyczny';S.garaz=S.garaz===true?2:[1,2].includes(+S.garaz)?+S.garaz:0;
 // zapis z wcześniejszej wizyty: opcje, których już nie ma, wracają do domyślnych; parterowy zaczyna bez stropu
 for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=STAWKI.warianty[k].domyslnie;
 if(S.wer!==3&&S.wer!==4){if(S.wer!==2&&S.typ==='parter')S.v.strop='brak';S.wer=3;S.mode='quick';S.qk.drenaz=false;if(+S.qk.kominy===2)S.qk.kominy=1;if(S.typ!=='poddasze')S.qk.okna=0}
@@ -1287,6 +1288,14 @@ function dostawy(g){
 }
 // Powierzchnia użytkowa do limitu VAT: szacunek z zabudowy (z garażem), chyba że ktoś wpisze ją z projektu
 const UZYTK={parter:.8,poddasze:1.4,pietro:1.6}; // m² użytkowe z 1 m² zabudowy
+// Klient wpisuje m² użytkowe domu bez garażu (wpis:'uz') albo zabudowę z projektu (wpis:'zab'). Wycena zawsze liczy z zabudowy S.A
+const naUz=()=>UZYTK[S.typ]||1,uzDomu=()=>S.A*naUz(),zUz=u=>Math.round(u/naUz()*100)/100;
+function poleM2(set){const uz=S.wpis==='uz',f=naUz(),l=uz?'Powierzchnia użytkowa':'Powierzchnia zabudowy',h=$('hA'),r=$('rA');
+  $('hAl').textContent=l;h.setAttribute('aria-label',l+' w metrach kwadratowych');r.setAttribute('aria-label',l+', suwak');
+  h.min=uz?Math.ceil(30*f):30;h.max=uz?Math.floor(600*f):600;r.max=uz?350:300;
+  const v=Math.round(uz?uzDomu():S.A);set(h,v);set(r,v);
+  $('uzOut').textContent=uz?`Bez garażu. Obrys domu na działce wyjdzie ok. ${fmt(Math.round(S.A))} m².`:`Obrys domu na działce, bez garażu. W środku to ok. ${fmt(Math.round(uzDomu()))} m² użytkowych.`;
+  $('uzB').textContent=uz?'Znam powierzchnię zabudowy':'Wpiszę powierzchnię użytkową'}
 function powUzytkowa(){const g=houseGeom(S);return S.pu||Math.round(g.Ah*UZYTK[g.typ]+g.Ag*.9)}
 function stawkaVat(){const u=Math.min(1,STAWKI.vatLimit/powUzytkowa());return STAWKI.vat*u+STAWKI.vatPelny*(1-u)}
 
@@ -1358,8 +1367,7 @@ function update(){
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
   $('sum').textContent=txt;if($('sum').dataset.b!==txt){$('sum').dataset.b=txt;for(const i of['sum','mSum','pSum']){const e=$(i);e.classList.remove('zmiana');void e.offsetWidth;e.classList.add('zmiana')}}
   $('pSum').textContent=$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
-  const Az=powUzytkowa(),gd=houseGeom(S),uz=Math.round(gd.Ah*UZYTK[gd.typ]);
-  $('uzOut').textContent=`Obrys domu na działce. W środku to ok. ${fmt(uz)} m² użytkowych.`;
+  const Az=powUzytkowa();
   $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² użytkowy (${fmt(Az)} m²${S.garaz?' z garażem':''})`:'';
   $('podz').textContent=podzial(lo,hi);
   const mx=Math.max(1,...out.map(o=>o.b));
@@ -1370,7 +1378,7 @@ function update(){
   const set=(el,v)=>{if(document.activeElement!==el)el.value=v};
   const T=TYPY[S.ksztalt],fixed=T.kat[0]===T.kat[1];
   for(const el of[$('rK'),$('hK')]){el.min=T.kat[0];el.max=T.kat[1];el.disabled=fixed}
-  set($('rA'),S.A);set($('hA'),S.A);set($('rK'),S.kat);set($('hK'),S.kat);for(const b of document.querySelectorAll('#segGar button'))b.setAttribute('aria-pressed',+b.dataset.gar===S.garaz);
+  poleM2(set);set($('rK'),S.kat);set($('hK'),S.kat);for(const b of document.querySelectorAll('#segGar button'))b.setAttribute('aria-pressed',+b.dataset.gar===S.garaz);
   const zak=S.st.elew.on?S.st.okna.on?2:-1:S.st.okna.on?1:0;for(const b of document.querySelectorAll('#zakres button'))b.setAttribute('aria-pressed',+b.dataset.z===zak);
   for(const b of document.querySelectorAll('#typy button'))b.setAttribute('aria-pressed',b.dataset.k===S.ksztalt);
   {const m=STAWKI.etapy.filter(e=>S.st[e.id].on).map(e=>!!S.st[e.id].mat);for(const b of document.querySelectorAll('#matAll button'))b.setAttribute('aria-pressed',m.length>0&&m.every(x=>x===(b.dataset.m==='1')))}
@@ -1415,7 +1423,7 @@ function zalozenia(){
 }
 function summary(out,lo,hi){
   const typ={parter:'parterowy',poddasze:'z poddaszem użytkowym',pietro:'piętrowy'}[S.typ],T=TYPY[S.ksztalt];
-  const L=[`Typ: ${T.nazwa}${S.garaz?', z garażem '+(S.garaz===1?'jednostanowiskowym':'dwustanowiskowym'):''}.`,`Dom ${typ}, ok. ${S.A} m² zabudowy${T.dach==='flat'?'':', kąt dachu '+S.kat+'°'}.`];
+  const L=[`Typ: ${T.nazwa}${S.garaz?', z garażem '+(S.garaz===1?'jednostanowiskowym':'dwustanowiskowym'):''}.`,`Dom ${typ}, ok. ${Math.round(uzDomu())} m² użytkowych bez garażu (ok. ${Math.round(S.A)} m² zabudowy)${T.dach==='flat'?'':', kąt dachu '+S.kat+'°'}.`];
   for(const o of out)if(o.s.on)if(o.b)L.push(`${o.e.nazwa}${o.s.mat?' (z materiałem)':' (tylko robocizna)'}: ${zl(o.a)} – ${zl(o.b)}`);
   L.push(`Ściany: ${STAWKI.warianty.sciany.opcje[S.v.sciany].nazwa}; strop: ${STAWKI.warianty.strop.opcje[S.v.strop].nazwa}${S.mode!=='det'&&stropow()===2?', 2 stropy':''}; okna dachowe: ${+S.q.oknaD||0} szt.; pokrycie: ${STAWKI.warianty.pokrycie.opcje[S.v.pokrycie].nazwa}.`);
   const N=k=>STAWKI.warianty[k].opcje[S.v[k]].nazwa;
@@ -1442,7 +1450,7 @@ $('fMsg').addEventListener('input',()=>{msgTouched=true});
 // PDF powstaje w przeglądarce klienta; skrypt i czcionki wczytują się dopiero po kliknięciu
 function danePdf(){const {out,lo,hi}=calc(),nd=x=>x.replace(/\s+/g,' ').trim(),d=new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}),on=q=>{const b=document.querySelector(q+' [aria-pressed=true]');return b?nd(b.textContent):''};
   const mat=[];for(const o of out)if(o.s.on)for(const k of stageVar[o.e.id]){if(k==='brama'&&!S.garaz)continue;const w=STAWKI.warianty[k],v=w.opcje[S.v[k]];if(v)mat.push([w.nazwa,v.nazwa+(k==='strop'&&S.mode!=='det'&&stropow()===2?', 2 stropy':'')])}
-  return {data:d,stawki:STAWKI.data,dom:[['Typ domu',TYPY[S.ksztalt].nazwa],['Kondygnacje',on('#segTyp')],['Zabudowa',fmt(+S.A)+' m²'],['Kąt dachu',S.kat+'°'],['Garaż',on('#segGar')],['Elewacja',ELEW_N[S.elew]+(S.st.elew.on||S.elew==='surowy'?'':', poza ceną')]],
+  return {data:d,stawki:STAWKI.data,dom:[['Typ domu',TYPY[S.ksztalt].nazwa],['Kondygnacje',on('#segTyp')],['Użytkowa',fmt(Math.round(uzDomu()))+' m²'],['Zabudowa',fmt(Math.round(S.A))+' m²'],['Kąt dachu',S.kat+'°'],['Garaż',on('#segGar')],['Elewacja',ELEW_N[S.elew]+(S.st.elew.on||S.elew==='surowy'?'':', poza ceną')]],
     suma:lo?`${zl(lo)} – ${zl(hi)}`:'Nie wybrano etapów',podSuma:[nd($('m2').textContent),opisVat()].filter(Boolean).join(', '),
     etapy:out.map(o=>({nazwa:o.e.nazwa,jest:!!(o.s.on&&o.b),zakres:!o.s.on?'':o.s.mat?'z materiałem':'sama robocizna',kwota:o.s.on&&o.b?`${zl(o.a)} – ${zl(o.b)}`:'poza wyceną'})),
     materialy:mat,zalozenia:[nd($('zVat').textContent),...[...document.querySelectorAll('#zal li')].map(l=>nd(l.textContent))].filter(Boolean),
@@ -1473,7 +1481,7 @@ function fitType(){const T=TYPY[S.ksztalt]||TYPY.klasyczny;
   if(!T.kond.includes(S.typ)){kondygnacje(S.typ,'pietro');S.typ='pietro'}
   S.kat=Math.max(T.kat[0],Math.min(T.kat[1],+S.kat||T.kat[2]));
   if(!T.pokr.includes(S.v.pokrycie))S.v.pokrycie=T.pokr[0];}
-function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k];S.ksztalt=k;S.kat=T.kat[2];S.pu=0;fitType();
+function setTyp(k){if(!(k in TYPY)||k===S.ksztalt)return;const T=TYPY[k],u=uzDomu();S.ksztalt=k;S.kat=T.kat[2];S.pu=0;fitType();if(S.wpis==='uz')S.A=wZakresie(zUz(u));
   if(!T.pokr.includes(S.v.pokrycie)||k==='stodola'||k==='jednospadowy')S.v.pokrycie=T.pokr[0];
   if(S.mode==='det')S.q=estimate();renderStages();update()}
 $('typy').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setTyp(b.dataset.k)});
@@ -1486,10 +1494,14 @@ $('zakres').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if
 $('matAll').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;for(const x of STAWKI.etapy)S.st[x.id].mat=b.dataset.m==='1';
   renderStages();update()});
 // Ustawienia domu: z karty kalkulatora i z panelu przy modelu 3D
-function setHouse(p){Object.assign(S,p);if('A' in p||'typ' in p||'garaz' in p)S.pu=0;if(S.mode==='det'){S.q=estimate();renderStages()}update()}
-$('hA').addEventListener('input',e=>setHouse({A:Math.max(0,+e.target.value||0)}));
-$('hA').addEventListener('change',e=>{const A=Math.max(30,Math.min(600,Math.round(+e.target.value)||DEF.A));e.target.value=A;setHouse({A})});
-$('rA').addEventListener('input',e=>setHouse({A:+e.target.value}));
+// przy zmianie kondygnacji dom zachowuje m² użytkowe, a zmienia się jego obrys
+const wZakresie=A=>Math.max(30,Math.min(600,A));
+function setHouse(p){const u=uzDomu();Object.assign(S,p);if('typ' in p&&S.wpis==='uz')S.A=wZakresie(zUz(u));if('A' in p||'typ' in p||'garaz' in p)S.pu=0;if(S.mode==='det'){S.q=estimate();renderStages()}update()}
+const zPola=x=>S.wpis==='uz'?zUz(x):x;
+$('hA').addEventListener('input',e=>setHouse({A:Math.max(0,zPola(+e.target.value||0))}));
+$('hA').addEventListener('change',e=>{const x=Math.round(+e.target.value);setHouse({A:x?wZakresie(zPola(x)):DEF.A});e.target.value=Math.round(S.wpis==='uz'?uzDomu():S.A)});
+$('rA').addEventListener('input',e=>setHouse({A:zPola(+e.target.value)}));
+$('uzB').addEventListener('click',()=>{S.wpis=S.wpis==='uz'?'zab':'uz';update()});
 $('pu').addEventListener('input',e=>{S.pu=Math.max(0,Math.min(2000,Math.round(+e.target.value)||0));update()});
 $('hK').addEventListener('change',e=>setHouse({kat:Math.round(+e.target.value)||TYPY[S.ksztalt].kat[2]}));
 $('rK').addEventListener('input',e=>setHouse({kat:+e.target.value}));
