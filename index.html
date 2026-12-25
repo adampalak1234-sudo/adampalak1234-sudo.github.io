@@ -247,7 +247,7 @@ td input{max-width:120px}
  .zakr{order:3;gap:8px;padding:16px;margin:0 0 16px;background:var(--dark);color:#efece6;color-scheme:dark;border-color:var(--darkLine)}.zakr>span,.matW>span,#fElew>span{color:#bdbbb6}
  .zakr .kq{display:block}.zakr .seg,.zakr .seg button,.zakr #zakres{border-radius:14px}.zakr .seg{background:#1f2124;border-color:#3a3d42}.zakr .seg button{color:#dcdad5;border-radius:10px;min-height:46px}.zakr .seg button[aria-pressed=true]{background:var(--acc)}
  .matW{display:grid;gap:8px;margin-top:6px;font-size:13.5px;font-weight:600}#fElew{margin-top:6px}#fElew>span{display:flex;justify-content:space-between}#fElew>span b{color:#fff}
- #swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
+ .uz{display:block;margin-top:6px;font-size:.84rem;line-height:1.4;opacity:.75}#swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
  #wynik{order:3;margin-bottom:12px}.szcz.szczD{order:4;border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}.det #szcz,.kPanel:not(.det) #tryb{display:none}
  .szcz{order:4;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;min-height:62px;padding:10px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:600 17px/1.3 Manrope,sans-serif;text-align:left;cursor:pointer}
  .szcz small{grid-row:2;font-weight:400;font-size:13.5px;color:var(--mut)}.szcz svg{grid-area:1/2/3/3;width:20px;height:20px;transition:transform .35s var(--ease)}.szczO .szcz svg{transform:rotate(180deg)}
@@ -663,7 +663,7 @@ header.band>.wrap{position:relative;z-index:1}
     <div class="ch"><h3>Twój dom</h3></div><p class="kq k1">Jaki dom Ci się podoba?</p><p class="kq k2">Jak duży ma być?</p>
     <div class="cfg">
      <div class="f wide k1"><span>Typ domu <b id="tOut"></b></span><div class="typy" id="typy" role="group" aria-label="Typ domu"><button type="button" data-k="klasyczny" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 18 32 4 58 18Z"/><path d="M6 18 32 4 58 18M11 16V36H53V16M27 36V27H33V36"/></svg>Dwuspadowy</button><button type="button" data-k="kopertowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 18 9H46L60 20Z"/><path d="M4 20 18 9H46L60 20ZM9 20V36H55V20M28 36V27H34V36"/></svg>Kopertowy</button><button type="button" data-k="stodola" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M14 16 32 3 50 16Z"/><path d="M14 16 32 3 50 16V36H14ZM24 36V22H40V36"/></svg>Stodoła</button><button type="button" data-k="L" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M4 20 16 11H36L44 20ZM38 15 49 5 60 15Z"/><path d="M4 20 16 11H38M8 20V36H40M38 15 49 5 60 15M40 15V36H56V15"/></svg>Kształt L</button><button type="button" data-k="jednospadowy" aria-pressed="false"><svg viewBox="0 0 64 40" aria-hidden="true"><path class="r" d="M6 12 58 20V23L6 15Z"/><path d="M6 12 58 20M9 14V36H55V22M30 36V26H46V36"/></svg>Jednospadowy</button></div></div>
-     <div class="f k2"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"></div>
+     <div class="f k2"><span>Powierzchnia zabudowy <span class="unit"><input id="hA" type="number" inputmode="decimal" min="30" max="600" step="1" aria-label="Powierzchnia zabudowy w metrach kwadratowych"><em>m²</em></span></span><input type="range" id="rA" min="50" max="300" step="5" aria-label="Powierzchnia zabudowy, suwak"><small class="uz" id="uzOut"></small></div>
      <div class="f k2 kat"><span>Kąt dachu <span class="unit"><input id="hK" type="number" inputmode="numeric" min="10" max="60" step="1" aria-label="Kąt dachu w stopniach"><em>°</em></span></span><input type="range" id="rK" min="15" max="50" step="1" aria-label="Kąt dachu, suwak"></div>
      <div class="f wide k1"><span>Kondygnacje</span><div class="seg" id="segTyp" role="group" aria-label="Kondygnacje"><button type="button" data-typ="parter">Parterowy</button><button type="button" data-typ="poddasze">Z poddaszem</button><button type="button" data-typ="pietro">Piętrowy</button></div></div>
      <div class="f wide k2"><span>Garaż</span><div class="seg" id="segGar" role="group" aria-label="Garaż"><button type="button" data-gar="0">Bez garażu</button><button type="button" data-gar="1">1 auto</button><button type="button" data-gar="2">2 auta</button></div></div>
@@ -712,7 +712,7 @@ header.band>.wrap{position:relative;z-index:1}
    <div class="res" id="wynik">
     <div class="mut small">Orientacyjny koszt wybranych etapów</div>
     <div class="big" id="sum" role="status">…</div>
-    <div class="m2" id="m2"></div>
+    <div class="m2" id="m2"></div><div class="m2" id="podz"></div>
     <div class="m2" id="stan"></div>
     <div class="roz" id="roz" hidden><span id="rozT" role="status"></span><button type="button" id="rozC">Cofnij zmiany</button></div>
     <div class="bars" id="bars"></div>
@@ -813,7 +813,7 @@ header.band>.wrap{position:relative;z-index:1}
   <p class="mut rv" style="--i:2">Nie ma tu Twojego pytania? Zadzwoń pod <a href="tel:+48504055546" style="color:var(--ink);white-space:nowrap">504 055 546</a>, odpowiemy bez zobowiązań.</p>
  </div>
  <div class="faq">
-  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 120 m² zabudowy i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">338–441 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">368–480 tys. zł</b>, a z oknami i elewacją <b data-prz="2">411–544 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
+  <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 90 m² zabudowy (ok. 126 m² użytkowych) i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">279–363 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">308–401 tys. zł</b>, a z oknami i elewacją <b data-prz="2">343–453 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
   <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">25 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
@@ -903,13 +903,13 @@ const STAWKI = {
     { id:'fund', nazwa:'Fundamenty', robCena:true, pozycje:[
       { id:'chudyLawy', nazwa:'Chudy beton pod ławy',            jm:'m²',  rob:[25,30],   mat:[36,44] },
       { id:'lawy',      nazwa:'Ławy fundamentowe',               jm:'mb',  rob:[110,130], mat:[130,165] },
-      { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,105],  mat:[140,170] },
+      { id:'scFund',    nazwa:'Ściany fundamentowe',             jm:'m²',  rob:[90,105],  mat:[145,172] },
       { id:'wieniecF',  nazwa:'Wieniec na ścianach fundamentowych', jm:'mb', rob:[105,120], mat:[65,90] },
       { id:'plyta',     nazwa:'Płyta fundamentowa z ociepleniem',jm:'m²',  rob:[160,185], mat:[380,480] },
       { id:'kanal',     nazwa:'Kanalizacja podposadzkowa',       jm:'mb',  rob:[60,75],   mat:[50,68] },
       { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,35],   mat:[60,74] },
       { id:'kruszywo',  nazwa:'Podsypka z kruszywa pod posadzkę', jm:'m²', rob:[8,12],    mat:[38,54] }, // warstwa ok. 40 cm
-      { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[80,100],   mat:[85,110] },
+      { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[80,100],   mat:[90,112] },
       { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[110,140],  mat:[65,90] },
       { id:'pompaF',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1000,1400] },
       { id:'transpF',   nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[0,0], mat:[400,650] },
@@ -918,10 +918,10 @@ const STAWKI = {
       { id:'murZew',    nazwa:'Mury zewnętrzne',                 jm:'m²',  wariant:'sciany' },
       { id:'murWew',    nazwa:'Ściany nośne wewnętrzne',         jm:'m²',  wariant:'sciany', wew:true }, // zawsze zwykły bloczek 24–25 cm
       { id:'murDz',     nazwa:'Ściany działowe murowane',        jm:'m²',  rob:[60,75],   mat:[65,85] },
-      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2800,3400],mat:[4900,7000] },
+      { id:'komin',     nazwa:'Kominy systemowe',                jm:'szt.',rob:[2800,3400],mat:[5200,7000] },
       { id:'slupy',     nazwa:'Słupy i trzpienie żelbetowe',     jm:'mb',  rob:[115,140], mat:[60,82] },
       { id:'podciag',   nazwa:'Podciągi',                        jm:'mb',  rob:[190,240], mat:[115,160] },
-      { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[95,115],  mat:[65,90] },
+      { id:'wieniec',   nazwa:'Wieńce i nadproża',               jm:'mb',  rob:[95,115],  mat:[68,92] },
       { id:'strop',     nazwa:'Strop',                           jm:'m²',  wariant:'strop' },
       { id:'stropG',    nazwa:'Strop nad garażem (płaski dach)', jm:'m²',  rob:[155,185], mat:[250,320] },
       { id:'schody',    nazwa:'Schody żelbetowe',                jm:'szt.',rob:[4500,6000],mat:[4500,6100] },
@@ -935,7 +935,7 @@ const STAWKI = {
       { id:'membr',     nazwa:'Membrana, kontrłaty i łaty',      jm:'m²',  rob:[17,28],   mat:[25,34] },
       { id:'pokr',      nazwa:'Pokrycie',                        jm:'m²',  wariant:'pokrycie' },
       { id:'podb',      nazwa:'Podbitka',                        jm:'m²',  rob:[56,72],  mat:[80,110] },
-      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[29,38],   mat:[62,95] },
+      { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[29,38],   mat:[66,95] },
       { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[450,600], mat:[1700,2300] },
       { id:'obrKom',    nazwa:'Ocieplenie i obróbka komina',     jm:'szt.',rob:[630,800],mat:[1100,1500] },
       { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[26,34],   mat:[35,50] },
@@ -971,14 +971,14 @@ const STAWKI = {
       ceramika38:   { nazwa:'Pustak ceramiczny 38 cm, bez ocieplania', rob:[135,160], mat:[175,230], kolor:'#c56a42', gr:38, jedno:true },
     }},
     strop:    { nazwa:'Rodzaj stropu', domyslnie:'monolit', opcje:{
-      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[160,205], mat:[195,240] },
+      monolit:      { nazwa:'Żelbetowy monolityczny',          rob:[205,250], mat:[156,201] },
       teriva:       { nazwa:'Gęstożebrowy (Teriva)',           rob:[115,135], mat:[170,215] },
       drewniany:    { nazwa:'Drewniany (belkowy)',             rob:[80,105],  mat:[130,170] },  // belki i deskowanie, bez ocieplenia i sufitu
       brak:         { nazwa:'Brak stropu',                     rob:[0,0],     mat:[0,0] },
     }},
     pokrycie: { nazwa:'Pokrycie dachu', domyslnie:'ceramiczna', opcje:{
-      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[63,78], mat:[85,108], kolor:'#b84a2c' },
-      betonowa:     { nazwa:'Dachówka betonowa',               rob:[58,72],  mat:[60,85],  kolor:'#6b6f74' },
+      ceramiczna:   { nazwa:'Dachówka ceramiczna',             rob:[66,81], mat:[85,108], kolor:'#b84a2c' },
+      betonowa:     { nazwa:'Dachówka betonowa',               rob:[61,75],  mat:[60,85],  kolor:'#6b6f74' },
       blachodach:   { nazwa:'Blachodachówka',                  rob:[46,60],  mat:[48,66],   kolor:'#8a2d2d' },
       rabek:        { nazwa:'Blacha na rąbek',                 rob:[54,70], mat:[80,105], kolor:'#4a5560' },
     }},
@@ -1057,7 +1057,7 @@ const QUICK={
   org:[], // dawny etap „Organizacja budowy”: miejsce zostaje, żeby stare linki do wyceny się wczytywały
 };
 
-const DEF={mode:'quick',A:120,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:0,
+const DEF={mode:'quick',A:90,typ:'poddasze',kat:40,elew:'bialy',ksztalt:'klasyczny',garaz:0,
   st:{fund:{on:true,mat:true},mury:{on:true,mat:true},dach:{on:true,mat:true},org:{on:false,mat:false},okna:{on:false,mat:true},elew:{on:false,mat:true}},
   v:{sciany:'thermalica',strop:'monolit',pokrycie:'ceramiczna',okna:'pcvkolor',taras:'balkon',drzwi:'stal',brama:'antracyt',elewacja:'tynk',dodatek:'brak'},
   qk:{fundTyp:'trad',kanal:true,ocFund:true,drenaz:false,kominy:1,schody:true,dzialowe:false,stropy:'2',desk:true,okna:0,podb:true,rynny:true,obr:true,okR:'std'},
@@ -1285,7 +1285,8 @@ function dostawy(g){
   return {pompaF:S.qk.fundTyp==='trad'?2:1,transpF:up(A/30),pompaM:pelne,transpM:up(A/(g.typ==='parter'?20:12)),transpD:up(A/30)};
 }
 // Powierzchnia użytkowa do limitu VAT: szacunek z zabudowy (z garażem), chyba że ktoś wpisze ją z projektu
-function powUzytkowa(){const g=houseGeom(S);return S.pu||Math.round(g.Ah*{parter:.8,poddasze:1.4,pietro:1.6}[g.typ]+g.Ag*.9)}
+const UZYTK={parter:.8,poddasze:1.4,pietro:1.6}; // m² użytkowe z 1 m² zabudowy
+function powUzytkowa(){const g=houseGeom(S);return S.pu||Math.round(g.Ah*UZYTK[g.typ]+g.Ag*.9)}
 function stawkaVat(){const u=Math.min(1,STAWKI.vatLimit/powUzytkowa());return STAWKI.vat*u+STAWKI.vatPelny*(1-u)}
 
 // stara wycena szczegółowa: pompa i dowóz przechodzą do etapów, reszta znika
@@ -1310,6 +1311,13 @@ function calc(){
   }
   return {out,lo,hi};
 }
+
+// Ile z ceny to robocizna, a ile materiał (w tysiącach, z VAT). Puste, gdy wszystko jest samą robocizną
+function podzial(lo,hi){
+  const k=1+stawkaVat();let a=0,b=0,mat=false;
+  for(const e of STAWKI.etapy){const s=S.st[e.id];if(!s.on)continue;if(s.mat)mat=true;for(const p of e.pozycje){const q=+S.q[p.id]||0,R=rates(p);a+=q*R.rob[0]*k;b+=q*R.rob[1]*k}}
+  if(!mat||!lo)return '';
+  const t=x=>Math.round(x/1000),A=t(a),B=t(b);return `W tym robocizna ${A}–${B}, materiał ${t(lo)-A}–${t(hi)-B} tys. zł`}
 
 // górna granica ilości, żeby pomyłka przy wpisywaniu nie dawała milionów
 const maxIl=p=>p.jm==='szt.'?30:5000,ILE=Object.fromEntries(STAWKI.etapy.flatMap(e=>e.pozycje.map(p=>[p.id,maxIl(p)]))),QMAX=Object.fromEntries(PYT.filter(f=>f.max).map(f=>[f.k,f.max]));
@@ -1349,8 +1357,10 @@ function update(){
   const txt=lo?`${zl(lo)} – ${zl(hi)}`:'Wybierz etap';
   $('sum').textContent=txt;if($('sum').dataset.b!==txt){$('sum').dataset.b=txt;for(const i of['sum','mSum','pSum']){const e=$(i);e.classList.remove('zmiana');void e.offsetWidth;e.classList.add('zmiana')}}
   $('pSum').textContent=$('mSum').textContent=lo?`${fmt(Math.round(lo/1000))}–${fmt(Math.round(hi/1000))} tys. zł`:'–';
-  const Az=houseGeom(S).A; // razem z garażem, bo garaż jest w cenie
-  $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² zabudowy`:'';
+  const Az=powUzytkowa(),gd=houseGeom(S),uz=Math.round(gd.Ah*UZYTK[gd.typ]);
+  $('uzOut').textContent=`Obrys domu na działce. W środku to ok. ${fmt(uz)} m² użytkowych.`;
+  $('m2').textContent=lo&&S.A?`ok. ${fmt(Math.round(lo/Az))}–${fmt(Math.round(hi/Az))} zł za m² użytkowy (${fmt(Az)} m²${S.garaz?' z garażem':''})`:'';
+  $('podz').textContent=podzial(lo,hi);
   const mx=Math.max(1,...out.map(o=>o.b));
   const wid=out.filter(o=>o.s.on||!o.e.opcja);$('bars').classList.toggle('duzo',wid.length>4);
   $('bars').innerHTML=wid.map(o=>`<div class="bar"><div class="t"><span>${o.e.nazwa} <span class="tag">${!o.s.on?'pominięte':o.s.mat?'z materiałem':'robocizna'}</span></span><b>${o.s.on&&o.b?fmt(Math.round(o.a/1000))+'–'+fmt(Math.round(o.b/1000))+' tys.':'–'}</b></div><div class="tr"><i style="width:${o.s.on?o.b/mx*100:0}%"></i></div></div>`).join('');
