@@ -926,7 +926,7 @@ const STAWKI = {
       { id:'chudyPos',  nazwa:'Chudy beton pod posadzkę, 15 cm', jm:'m²',  rob:[30,35],   mat:[60,74] },
       { id:'kruszywo',  nazwa:'Podsypka z kruszywa pod posadzkę', jm:'m²', rob:[8,12],    mat:[38,54] }, // warstwa ok. 40 cm
       { id:'ocFund',    nazwa:'Izolacja i ocieplenie fundamentów',jm:'m²', rob:[80,100],   mat:[90,112] },
-      { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[110,140],  mat:[65,90] },
+      { id:'drenaz',    nazwa:'Drenaż opaskowy',                 jm:'mb',  rob:[55,90],  mat:[65,90] },
       { id:'pompaF',    nazwa:'Pompa do betonu',                 jm:'razy', rob:[0,0], mat:[1000,1400] },
       { id:'transpF',   nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[0,0], mat:[400,650] },
     ]},
@@ -954,7 +954,7 @@ const STAWKI = {
       { id:'rynny',     nazwa:'Orynnowanie',                     jm:'mb',  rob:[29,38],   mat:[66,95] },
       { id:'oknaD',     nazwa:'Okna dachowe z kołnierzem',       jm:'szt.',rob:[450,600], mat:[1700,2300] },
       { id:'obrKom',    nazwa:'Ocieplenie i obróbka komina',     jm:'szt.',rob:[630,800],mat:[1100,1500] },
-      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[26,34],   mat:[35,50] },
+      { id:'obrOkap',   nazwa:'Obróbki okapów, wiatrownic i attyki',jm:'mb', rob:[40,55],   mat:[35,50] },
       { id:'kalen',     nazwa:'Kalenice i narożniki (gąsiory)',  jm:'mb',  rob:[23,32],   mat:[46,70] },
       { id:'kosze',     nazwa:'Kosze dachowe',                   jm:'mb',  rob:[42,55],   mat:[70,110] },
       // śniegołapy, ława i wyłaz: ceny szacunkowe
@@ -1400,7 +1400,7 @@ function estimate(){
   const luk=lukarnyGdzie(g,+Q.lukarny),suma=k=>luk.reduce((s,l)=>s+l[k],0);
   const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
-    chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, wieniecF:trad?r(lawy):0, plyta:trad?0:r(A),
+    chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, wieniecF:0, /* ściany z betonu lub bloczków zalewanych nie mają osobnego wieńca; pozycja zostaje w szczegółowej wycenie */  plyta:trad?0:r(A),
     kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, kruszywo:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
     murZew:r(g.walls*0.85), murWew:r(g.w*2.8*kond*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(A*0.3*(t==='poddasze'?1.5:kond)), // 0,3 mb na m² zabudowy i kondygnację, trzpienie w ściance kolankowej liczone w poddaszu
    
