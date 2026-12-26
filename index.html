@@ -826,7 +826,7 @@ header.band>.wrap{position:relative;z-index:1}
   <details class="rv"><summary>Ile kosztuje budowa domu?</summary><p>To zależy od wielkości, dachu i zakresu. Przykład z naszego kalkulatora: dom z poddaszem, 126 m² użytkowych (90 m² zabudowy) i dachem dwuspadowym to w stanie surowym otwartym <b data-prz="0">279–363 tys. zł</b> z materiałem i VAT. Z oknami i drzwiami wychodzi <b data-prz="1">308–401 tys. zł</b>, a z oknami i elewacją <b data-prz="2">343–453 tys. zł</b>.</p><p>To kwoty orientacyjne, nie oferta. <a href="#kalkulator">Sprawdź swój dom w kalkulatorze</a> i zobacz, jak zmienia się cena.</p></details>
   <details class="rv"><summary>Co to jest SSO, SSZ i stan deweloperski?</summary><p><b>SSO, stan surowy otwarty</b>: dom ma fundamenty, ściany, stropy i gotowy dach, ale nie ma okien ani drzwi. <b>SSZ, stan surowy zamknięty</b>: dochodzą okna, drzwi zewnętrzne i brama. <b>Stan deweloperski</b>: są też instalacje, tynki, wylewki, ocieplenie i elewacja, więc zostaje wykończenie wnętrz.</p><p>Nazwy bywają różnie rozumiane, dlatego dokładny zakres zawsze wpisujemy do umowy. <a href="budowa-domow-zywiec.html">Zobacz, co obejmuje każdy etap</a>.</p></details>
   <details class="rv"><summary>Jak długo trwa budowa?</summary><p>Stan surowy otwarty typowego domu zajmuje zwykle od dwóch do czterech miesięcy, a zamknięty od trzech do sześciu, bo na okna trzeba poczekać. Dużo zależy od projektu, pogody i dostaw, a beton potrzebuje czasu, żeby dojrzeć. Termin dla Twojego domu ustalamy w umowie.</p></details>
-  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">25 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
+  <details class="rv"><summary>Jak działa kalkulator?</summary><p>Podajesz typ domu, powierzchnię, kąt dachu i materiały. Kalkulator liczy z tego ilości, na przykład metry ścian i dachu, i mnoży je przez stawki dla województwa śląskiego z dnia <span data-prz="data">26 grudnia 2026</span>. Dolna kwota to prosty dom i dobry dojazd, górna to trudniejszy projekt i droższe materiały.</p></details>
   <details class="rv"><summary>Czego nie ma w cenie z kalkulatora?</summary><p>Osobno płacisz za koparkę, kierownika budowy oraz prąd i wodę na budowie. Kalkulator nie obejmuje też instalacji, tynków wewnętrznych, wylewek, przyłączy ani projektu. Zakłada równą działkę z nośnym gruntem i dom bez piwnicy. Pełną listę znajdziesz pod wyceną, w części „Co zakłada ta wycena”.</p></details>
   <details class="rv"><summary>Kto robi hydraulikę i elektrykę?</summary><p>Fachowcy od instalacji, z którymi współpracujemy. Umawiamy ich my, więc nie musisz szukać nikogo osobno.</p></details>
   <details class="rv"><summary>Czy mogę kupić materiał sam?</summary><p>Tak. Możesz zlecić samą robociznę, całość z materiałem albo pomieszać to między etapami. W kalkulatorze przełączysz to osobno dla fundamentów, murów i dachu.</p></details>
@@ -901,7 +901,7 @@ const WEB3FORMS_KEY = '373b5c8e-c559-4c4f-bb93-50609937d2fc';
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 const STAWKI = {
-  data: '25 grudnia 2026', // dzień ostatniej aktualizacji stawek, widoczny dla klienta. Zmień po każdej zmianie cen
+  data: '26 grudnia 2026', // dzień ostatniej aktualizacji stawek, widoczny dla klienta. Zmień po każdej zmianie cen
   vat: 0.08,            // budownictwo mieszkaniowe: dom do 300 m² powierzchni użytkowej
   vatPelny: 0.23,       // część domu ponad limit (proporcjonalnie do powierzchni)
   vatLimit: 300,
@@ -970,6 +970,12 @@ const STAWKI = {
       { id:'dodM',      nazwa:'Dodatek na elewacji',             jm:'m²',  wariant:'dodatek' },
     ]},
   ],
+  // Trudność kształtu: mnożniki [robocizna, materiał] względem prostego dachu dwuspadowego (naroża, kosze, docinanie, odpad, ukryte rynny)
+  ksztalt: {
+    kopertowy: { wiezba:[1.25,1.2], desk:[1.15,1.05], membr:[1.15,1.05], pokr:[1.2,1.05] },
+    L:         { wiezba:[1.15,1.1], desk:[1.1,1.05],  membr:[1.1,1.05],  pokr:[1.15,1.05] },
+    stodola:   { rynny:[2,1.7], obrOkap:[1.6,1.4] },
+  },
   // Pozycje z "wariant" biorą stawki z wybranej opcji poniżej
   warianty: {
     sciany:   { nazwa:'Materiał ścian', domyslnie:'thermalica', opcje:{
@@ -1267,7 +1273,7 @@ window.BRYLA={TR,ATT,FLOOR,inPoly,edgesOf,AB,XZ,rng,roofY,wallTop,openingsFor,sh
 // Ilości z trybu szybkiego: liczone z geometrii wybranego typu domu (dach, szczyty, attyka, garaż)
 function estimate(){
   const g=houseGeom(S),t=g.typ,Q=S.qk,r=x=>Math.round(x),kond=g.fl,trad=Q.fundTyp==='trad',A=g.A;
-  const P=g.P*(g.K==='L'?1.03:1.08);                 // obwód z drobnymi uskokami
+  const P=g.P*1.08;                 // obwód z drobnymi uskokami
   const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
     chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, wieniecF:trad?r(lawy):0, plyta:trad?0:r(A),
@@ -1303,6 +1309,7 @@ function poleM2(set){const uz=S.wpis==='uz',f=naUz(),l=uz?'Powierzchnia użytkow
   h.min=uz?Math.ceil(30*f):30;h.max=uz?Math.floor(600*f):600;r.max=uz?350:300;
   const v=Math.round(uz?uzDomu():S.A);set(h,v);set(r,v);
   $('uzOut').textContent=uz?`Bez garażu. Obrys domu na działce wyjdzie ok. ${fmt(Math.round(S.A))} m².`:`Obrys domu na działce, bez garażu. W środku to ok. ${fmt(Math.round(uzDomu()))} m² użytkowych.`;
+  if(S.ksztalt==='jednospadowy'&&S.typ==='pietro')$('uzOut').textContent+=' Pod takim dachem nie ma poddasza, więc liczymy dom piętrowy.';
   $('uzB').textContent=uz?'Znam powierzchnię zabudowy':'Wpiszę powierzchnię użytkową'}
 function powUzytkowa(){const g=houseGeom(S);return S.pu||Math.round(g.Ah*UZYTK[g.typ]+g.Ag*.9)}
 function stawkaVat(){const u=Math.min(1,STAWKI.vatLimit/powUzytkowa());return STAWKI.vat*u+STAWKI.vatPelny*(1-u)}
@@ -1312,8 +1319,8 @@ function dawneIlosci(){if(!DAWNE.some(k=>k in S.q))return;for(const k of DAWNE)d
 
 const ROB_CENA=new Set(STAWKI.etapy.filter(e=>e.robCena).flatMap(e=>e.pozycje));
 function rates(p){
-  const o=p.wariant?STAWKI.warianty[p.wariant].opcje[p.wew?S.v[p.wariant].replace(/3\d$/,''):S.v[p.wariant]]:p,m=x=>Math.round(x*STAWKI.mnoznik*(p.skala||1));
-  return {rob:ROB_CENA.has(p)?o.rob:o.rob.map(m),mat:o.mat.map(m)};
+  const o=p.wariant?STAWKI.warianty[p.wariant].opcje[p.wew?S.v[p.wariant].replace(/3\d$/,''):S.v[p.wariant]]:p,[tr,tm]=STAWKI.ksztalt[S.ksztalt]?.[p.id]||[1,1],m=x=>Math.round(x*STAWKI.mnoznik*(p.skala||1));
+  return {rob:o.rob.map(x=>ROB_CENA.has(p)?Math.round(x*tr):m(x*tr)),mat:o.mat.map(x=>m(x*tm))};
 }
 
 function calc(){
