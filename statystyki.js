@@ -2,7 +2,7 @@
    Do Umami trafia adres podstrony, źródło wejścia i nazwy kliknięć. Treść formularza, kwoty i link do wyceny nie są wysyłane.
    Własne urządzenie wyłącza się z liczenia adresem https://domhart.pl/?licznik=nie, a włącza ?licznik=tak */
 (()=>{
-const ID='',SKRYPT='https://cloud.umami.is/script.js'; // identyfikator strony z panelu Umami; pusty = nic nie jest liczone
+const ID='64595991-e442-4896-af70-3e6aa2e87c3c',SKRYPT='https://cloud.umami.is/script.js'; // identyfikator strony z panelu Umami; pusty = nic nie jest liczone
 const D=document,$=i=>D.getElementById(i);
 // adres z chwili wejścia, bo kalkulator po wczytaniu wyceny z linku czyści parametry
 let wejscie=location.href;try{wejscie=performance.getEntriesByType('navigation')[0].name||wejscie}catch(e){}
