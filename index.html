@@ -1590,7 +1590,7 @@ const plyw=()=>{const j=liczyl&&!schowal&&!wPolu.size;$('plyw').classList.toggle
 if('IntersectionObserver'in window){const o=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?wPolu.add(e.target):wPolu.delete(e.target);plyw()});for(const e of[kSek,$('kontakt'),document.querySelector('header'),document.querySelector('footer')])o.observe(e)}
 $('plyw').querySelector('.px').onclick=()=>{schowal=true;plyw()};$('pForm').addEventListener('click',zWycena);
 function kStan(){const o=!kP.hidden;if(o)liczyl=true;$('mCena').hidden=!liczyl;
-  $('kOst').hidden=!uzyty;$('kSum').textContent=$('sum').textContent;try{sessionStorage.setItem('kalk-otw',o?'1':'')}catch(e){}}
+  $('kOst').hidden=!uzyty;$('kSum').textContent=$('sum').textContent;}
 // Zmiana widoku to jedno łagodne przenikanie: wysokość strony i przewinięcie zmieniają się pod spodem, więc nic nie skacze
 let trwa=false;window.kPrzejscie=null; // na koniec przejścia czeka wczytywanie modelu 3D
 function przejscie(fn,co){
@@ -1638,14 +1638,16 @@ kS.querySelector('.kFo').onclick=()=>$('kOtw').click();
     new IntersectionObserver(l=>{wid=l[l.length-1].isIntersecting;graj()},{threshold:.25}).observe(v);
     b.onclick=e=>{e.stopPropagation();stop=!stop;b.setAttribute('aria-pressed',stop);b.setAttribute('aria-label',stop?'Odtwórz film':'Zatrzymaj film');graj()}}}
 for(const b of document.querySelectorAll('[data-zwin]'))b.onclick=zwin;
-// każdy odnośnik do kalkulatora (menu, przyciski, podstrony, link do wyceny) sam go otwiera
+// kliknięcie odnośnika do kalkulatora (menu, przyciski) otwiera go
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),h=a&&a.getAttribute('href');if(!a||!wKalk(h)||e.ctrlKey||e.metaKey||e.shiftKey)return;
   if(h==='#wynik')setKrok(4);if(!kP.hidden)return;
   e.preventDefault();try{history.pushState(null,'',h)}catch(x){}if(!trwa)pokaz(h)});
 addEventListener('hashchange',()=>{if(wKalk(location.hash))otworz()});
-{let wraca=false;try{wraca=sessionStorage.getItem('kalk-otw')==='1'&&['reload','back_forward'].includes((performance.getEntriesByType('navigation')[0]||{}).type)}catch(e){}
- if(zAdresu||wKalk(location.hash)){otworz();const c=document.getElementById(location.hash.slice(1))||kSek;c.scrollIntoView({behavior:'instant'});addEventListener('load',()=>{if(scrollY<50)c.scrollIntoView({behavior:'instant'})},{once:true})}
- else if(wraca)otworz();else kStan()}
+// Po wejściu na stronę i po odświeżeniu kalkulator jest zwinięty. Otwarty od razu tylko po kliknięciu na naszej podstronie i z linku do gotowej wyceny
+{let klik=false;try{klik=performance.getEntriesByType('navigation')[0]?.type==='navigate'&&new URL(document.referrer).origin===location.origin}catch(e){}
+ const h=wKalk(location.hash),otw=zAdresu||h&&klik;
+ if(otw)otworz();else{kStan();if(h)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}
+ if(otw||h){const c=otw&&document.getElementById(location.hash.slice(1))||kSek;c.scrollIntoView({behavior:'instant'});addEventListener('load',()=>{if(scrollY<50)c.scrollIntoView({behavior:'instant'})},{once:true})}}
 }
 </script>
 <script>
