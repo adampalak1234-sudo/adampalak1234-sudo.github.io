@@ -43,8 +43,8 @@ export async function zrobPdf(d){
   if(d.materialy.length){miejsce(58+Math.ceil(d.materialy.length/2)*40);naglowek('Co jest policzone');const kw=(W-2*M-24)/2;for(let i=0;i<d.materialy.length;i+=2){const p=d.materialy.slice(i,i+2).map(([a,b])=>[a,lam('B',10,b,kw)]),h=15+Math.max(...p.map(q=>q[1].length))*14+9;miejsce(h);p.forEach(([a,l],n)=>{const x=M+n*(kw+24);tekst('N',9.5,'#5e5f60',x,y,a);l.forEach((q,m)=>tekst('B',10,'#151618',x,y+15+m*14,q))});y+=h}}
   naglowek('Co zakłada ta wycena');
   for(const t of d.zalozenia){const l=lam('N',9.5,t,W-2*M-16);miejsce(l.length*14+4);pole('#8a5517',M,y-3.500,8,.8);for(const q of l){tekst('N',9.5,'#3d3e40',M+16,y,q);y+=14}y+=3}
-  const uw=lam('N',9.5,d.uwaga,W-2*M-36),uh=uw.length*14+36;miejsce(uh+14);y+=8;pole('#f2efe9',M,y,W-2*M,uh);pole('#a0651f',M,y,2.5,uh);let yy=y+20;tekst('B',10.5,'#151618',M+18,yy,'To nie jest oferta');yy+=16;for(const q of uw){tekst('N',9.5,'#3d3e40',M+18,yy,q);yy+=14}
-  y+=uh+24;miejsce(20);const tl='Otwórz tę wycenę w kalkulatorze';tekst('B',10.5,'#8a5517',M,y,tl);const wl=szer('B',10.5,tl);pole('#8a5517',M,y+3,wl,.7);link(M,y-11,wl,17,d.link);
+  const uw=lam('N',9.5,d.uwaga,W-2*M-36),uh=uw.length*14+36;miejsce(uh+24);y+=8;pole('#f2efe9',M,y,W-2*M,uh);pole('#a0651f',M,y,2.5,uh);let yy=y+20;tekst('B',10.5,'#151618',M+18,yy,'To nie jest oferta');yy+=16;for(const q of uw){tekst('N',9.5,'#3d3e40',M+18,yy,q);yy+=14}
+  y+=uh+16;const tl='Otwórz tę wycenę w kalkulatorze';tekst('B',10.5,'#8a5517',M,y,tl);const wl=szer('B',10.5,tl);pole('#8a5517',M,y+3,wl,.7);link(M,y-11,wl,17,d.link);
 
   // ---- zapis pliku
   const cz=[],poz=[];let dl=0;const dod=u=>{u=typeof u==='string'?bajty(u):u;cz.push(u);dl+=u.length},ob=(n,t,st)=>{poz[n]=dl;dod(`${n} 0 obj\n`);if(st){dod(`<<${t}/Length ${st.length}>>\nstream\n`);dod(st);dod('\nendstream')}else dod(t);dod('\nendobj\n')};

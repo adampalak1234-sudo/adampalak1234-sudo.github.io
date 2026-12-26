@@ -246,7 +246,7 @@ td input{max-width:120px}
  .kq{margin:0 0 12px;font:600 20px/1.2 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
  #houseCard .cfg{gap:14px}#tOut{font-weight:600}
  .zakr{order:3;gap:8px;padding:16px;margin:0 0 16px;background:var(--dark);color:#efece6;color-scheme:dark;border-color:var(--darkLine)}.zakr>span,.matW>span,#fElew>span{color:#bdbbb6}
- .zakr .kq{display:block}.zakr .seg,.zakr .seg button,.zakr #zakres{border-radius:14px}.zakr .seg{background:#1f2124;border-color:#3a3d42}.zakr .seg button{color:#dcdad5;border-radius:10px;min-height:46px}.zakr .seg button[aria-pressed=true]{background:var(--acc)}
+ .zakr .kq{display:block}.zakr .seg,.zakr .seg button,.zakr #zakres{border-radius:14px}.zakr .seg{background:#1f2124;border-color:#3a3d42}.zakr .seg button{color:#dcdad5;border-radius:10px;min-height:46px}.zakr .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
  .matW{display:grid;gap:8px;margin-top:6px;font-size:13.5px;font-weight:600}#fElew{margin-top:6px}#fElew>span{display:flex;justify-content:space-between}#fElew>span b{color:#fff}
  #swElew{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;max-width:380px}#swElew button{width:auto;height:auto;aspect-ratio:1}.f.k2{grid-column:1/-1}.f.kat{order:3}.f:has(>#segGar){order:2}
  #wynik{order:3;margin-bottom:12px}.szcz.szczD{order:4;border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}.det #szcz,.kPanel:not(.det) #tryb{display:none}
@@ -300,7 +300,7 @@ aside{position:sticky;top:84px}
 .zakr{display:grid;gap:8px;margin:0 0 16px;padding:18px clamp(16px,2.4vw,30px);background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 .zakr>span{font-size:13.5px;font-weight:600;color:var(--mut)}.zakr .seg{display:flex}.zakr .seg button{flex:1 1 0;padding:6px 8px;line-height:1.25}
 @media(max-width:600px){.zakr .seg{border-radius:26px}.zakr .seg button{font-size:13px;border-radius:22px}}
-.card.opcja .ch{opacity:.75}
+.card.opcja .ch{opacity:.9}
 
 /* usługi: lista etapów z dużymi numerami */
 .rows{border-top:1px solid var(--line)}
@@ -955,7 +955,7 @@ const STAWKI = {
       { id:'ocDach',    nazwa:'Ocieplenie płaskiego dachu garażu', jm:'m²', rob:[52,75], mat:[110,155] },
       { id:'transpD',   nazwa:'Transport i rozładunek materiału (HDS)', jm:'kurs', rob:[0,0], mat:[400,650] },
     ]},
-    // Stan surowy zamknięty. Ceny stolarki to szacunek z cenników z 2025 i 2026 r., do podmiany na ceny z Twojej hurtowni.
+    // Stan surowy zamknięty. Ceny stolarki to szacunek z cenników z 2025 i 2026 r.
     // "mat" = okno lub drzwi z dostawą, "rob" = montaż z taśmami i parapetem zewnętrznym
     { id:'okna', nazwa:'Okna, drzwi i brama', opcja:true, szac:true, pozycje:[
       { id:'oknaM',     nazwa:'Okna',                            jm:'m²',  wariant:'okna' },
@@ -1110,7 +1110,10 @@ let S;
 try{S=JSON.parse(localStorage.getItem('kalk-v1'))}catch(e){}
 const zAdresu=zLinku();S=zAdresu||S;
 if(!S||!S.st)S=structuredClone(DEF);
+// uszkodzony albo niepełny zapis w przeglądarce nie może zatrzymać kalkulatora
 for(const k of ['st','v','qk'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]);
+for(const k in DEF.st)if(!S.st[k]||typeof S.st[k]!=='object')S.st[k]=structuredClone(DEF.st[k]);
+if(!S.q||typeof S.q!=='object'){S.q={};S.mode='quick'}if(!(+S.A>0))S.A=DEF.A;if(!(S.typ in {parter:1,poddasze:1,pietro:1}))S.typ=DEF.typ;
 if(S.wpis!=='zab')S.wpis='uz';if(!(+S.kat))S.kat=DEF.kat;if(!(S.elew in ELEW_N))S.elew=DEF.elew;if(!(S.ksztalt in KSZTALTY))S.ksztalt='klasyczny';S.garaz=S.garaz===true?2:[1,2].includes(+S.garaz)?+S.garaz:0;
 // zapis z wcześniejszej wizyty: opcje, których już nie ma, wracają do domyślnych; parterowy zaczyna bez stropu
 for(const k in STAWKI.warianty)if(!(S.v[k] in STAWKI.warianty[k].opcje))S.v[k]=STAWKI.warianty[k].domyslnie;
@@ -1369,7 +1372,7 @@ function renderStages(){
     }</tbody></table></div><p class="note">Wpisz 0 albo zostaw puste, żeby pominąć pozycję.</p>`:'';
     return `<section class="card ${s.on?'':e.opcja?'opcja':'offc'} ${rozw.has(e.id)?'rozw':''}" id="c-${e.id}">
       <div class="ch"><label class="on"><input type="checkbox" data-on="${e.id}" ${s.on?'checked':''}><h3>${e.nazwa}</h3></label>
-       <div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div><button type="button" class="zm" data-rozw="${e.id}" aria-expanded="${rozw.has(e.id)}" aria-label="${e.nazwa}: szczegóły">${rozw.has(e.id)?'Gotowe':'Zmień'}</button></div>
+       <div class="seg" role="group" aria-label="${e.nazwa}: zakres"><button data-mat="${e.id}" data-val="1" aria-pressed="${s.mat}">Z materiałem</button><button data-mat="${e.id}" data-val="0" aria-pressed="${!s.mat}">Tylko robocizna</button></div><button type="button" class="zm" data-rozw="${e.id}" aria-expanded="${rozw.has(e.id)}" aria-label="${rozw.has(e.id)?'Gotowe':'Zmień'}: ${e.nazwa}">${rozw.has(e.id)?'Gotowe':'Zmień'}</button></div>
       <div class="body">${vars||quick?`<div class="grid">${vars}${quick}</div>`:''}${e.opcja?`<p class="note" id="nt-${e.id}"></p>`:''}${e.szac?'<p class="note">Ceny w tym etapie są szacunkowe. Dokładne podamy w ofercie.</p>':e.id==='mury'&&S.v.strop==='drewniany'?'<p class="note">Cena stropu drewnianego jest szacunkowa. Dokładną podamy w ofercie.</p>':''}${rows}</div></section>`;
   }).join('');
   if(back){const el=box.querySelector(back);if(el)el.focus({preventScroll:true})}
@@ -1513,7 +1516,8 @@ $('matAll').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if
 const wZakresie=A=>Math.max(30,Math.min(600,A));
 function setHouse(p){const u=uzDomu();Object.assign(S,p);if('typ' in p&&S.wpis==='uz')S.A=wZakresie(zUz(u));if('A' in p||'typ' in p||'garaz' in p)S.pu=0;if(S.mode==='det'){S.q=estimate();renderStages()}update()}
 const zPola=x=>S.wpis==='uz'?zUz(x):x;
-$('hA').addEventListener('input',e=>setHouse({A:Math.max(0,zPola(+e.target.value||0))}));
+// puste pole w trakcie wpisywania: cena zostaje bez zmian, dopóki nie ma liczby
+$('hA').addEventListener('input',e=>{const x=+e.target.value;if(x>0)setHouse({A:zPola(x)})});
 $('hA').addEventListener('change',e=>{const x=Math.round(+e.target.value);setHouse({A:x?wZakresie(zPola(x)):DEF.A});e.target.value=Math.round(S.wpis==='uz'?uzDomu():S.A)});
 $('rA').addEventListener('input',e=>setHouse({A:zPola(+e.target.value)}));
 $('uzB').addEventListener('click',()=>{S.wpis=S.wpis==='uz'?'zab':'uz';update()});
@@ -1574,7 +1578,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
     const cp=document.createElement('button');cp.type='button';cp.className='copy';cp.textContent='Skopiuj treść wiadomości';
     cp.onclick=()=>navigator.clipboard.writeText(full).then(()=>{cp.textContent='Skopiowano'},()=>{cp.textContent='Nie udało się skopiować'});ok.append(cp);return}
   btn.disabled=true;btn.textContent='Wysyłanie…';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  fetch('https://api.web3forms.com/submit',{method:'POST',signal:AbortSignal.timeout?.(20000),headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:(wiz?'Wizja lokalna: ':'Zapytanie ze strony: ')+n+(city?' ('+city+')':''),from_name:'Strona DOMHART',
       name:n,...(m?{email:m,replyto:m}:{}),telefon:tel,miejscowosc:city,...(proj?{projekt:proj}:{}),...(wiz?{wizja_lokalna:wizT}:{}),message:msg,...(usluga?{}:{wycena_w_kalkulatorze:lnk}),botcheck:$('form').botcheck.checked})})
   .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
