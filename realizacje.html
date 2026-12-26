@@ -106,7 +106,7 @@
 </div></section>
 </main>
 <dialog class="lb" id="lb" aria-label="Zdjęcie lub film z realizacji"><div><img alt=""><video controls playsinline loop muted preload="none" hidden></video></div><button type="button" class="cl" aria-label="Zamknij">×</button><button type="button" class="pv" aria-label="Poprzednie">‹</button><button type="button" class="nx" aria-label="Następne">›</button></dialog>
-<footer class="band"><div class="wrap"><div class="line"><span>© DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span></div></div></footer>
+<footer class="band"><div class="wrap"><div class="line"><span>© DOMHART · usługi budowlane od A do Z · Jeleśnia, Żywiec i okolice</span><span><a class="ul" href="tel:+48504055546">504 055 546</a> · <a class="ul" href="mailto:kontakt@domhart.pl">kontakt@domhart.pl</a></span><span>Odwiedziny liczymy bez plików cookie.</span></div></div></footer>
 <div class="mbar" id="mbar" role="region" aria-label="Szybki kontakt"><a class="mb" href="tel:+48504055546"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span>Zadzwoń</span></a><a class="mb wa" href="https://wa.me/48504055546?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20domhart.pl." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.2Z"/><path d="M9 8.2c-.9.9-.6 2.700.9 4.300s3.500 2.300 4.500 1.500c.6-.5.6-1 .1-1.300l-1.200-.7c-.4-.2-.7 0-1 .4-.9-.3-1.700-1.100-2-2 .4-.3.6-.6.4-1l-.6-1.200c-.3-.5-.7-.4-1.100 0Z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></div>
 <script>
 (()=>{const g=document.getElementById('gal'),lb=document.getElementById('lb'),im=lb.querySelector('img'),v=lb.querySelector('video'),pv=lb.querySelector('.pv'),nx=lb.querySelector('.nx'),wsz=[...g.children];let i=0,bs=wsz;
@@ -128,5 +128,6 @@ document.getElementById('wstecz').addEventListener('click',e=>{if(e.ctrlKey||e.m
 if(!document.documentElement.classList.contains('js'))return;const o=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}},{rootMargin:'0px 0px -6% 0px'});e.forEach(x=>o.observe(x))})();
 </script>
 <script src="efekty.js" defer></script>
+<script src="statystyki.js" defer></script>
 </body>
 </html>
