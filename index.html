@@ -1396,15 +1396,15 @@ window.BRYLA={TR,ATT,FLOOR,inPoly,edgesOf,AB,XZ,rng,roofY,wallTop,openingsFor,sh
 function estimate(){
   const g=houseGeom(S),t=g.typ,Q=S.qk,r=x=>Math.round(x),kond=g.fl,trad=Q.fundTyp==='trad',A=g.A;
   const P=g.P*1.08;                 // obwód z drobnymi uskokami
-  const gb=g.units[0].gb; // garaż w bryle od reszty domu dzieli ściana nośna
+  // garaż w bryle to zwykła część domu: żadnej dopłaty, liczy się tylko większy obrys
   const luk=lukarnyGdzie(g,+Q.lukarny),suma=k=>luk.reduce((s,l)=>s+l[k],0);
   const lawy=P*1.35,flat=g.dach==='flat',pitched=!flat;
   return {
     chudyLawy:trad?r(lawy*0.7):0, lawy:trad?r(lawy):0, scFund:trad?r(lawy*1.0):0, wieniecF:trad?r(lawy):0, plyta:trad?0:r(A),
     kanal:Q.kanal?r(25+g.Ah*0.05):0, chudyPos:trad?r(A*0.9):0, kruszywo:trad?r(A*0.9):0, ocFund:Q.ocFund?r(P*(trad?1.0:0.5)):0, drenaz:Q.drenaz?r(P+8):0,
-    murZew:r(g.walls*0.85), murWew:r((g.w*2.8*kond+(gb?(gb.gl+gb.x1-gb.x0)*2.8:0))*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(A*0.3*(t==='poddasze'?1.5:kond)), // 0,3 mb na m² zabudowy i kondygnację, trzpienie w ściance kolankowej liczone w poddaszu
+    murZew:r(g.walls*0.85), murWew:r(g.w*2.8*kond*0.85), murDz:Q.dzialowe?r(g.Ah*0.5*kond):0, komin:+Q.kominy||0, slupy:r(A*0.3*(t==='poddasze'?1.5:kond)), // 0,3 mb na m² zabudowy i kondygnację, trzpienie w ściance kolankowej liczone w poddaszu
    
-    podciag:r(Math.sqrt(g.Ah)*0.8+(gb&&t!=='parter'?gb.x1-gb.x0:0)), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
+    podciag:r(Math.sqrt(g.Ah)*0.8), wieniec:r(g.Ph*(t==='parter'?1:2)+(flat?g.Ph:0)+g.Pg*1.5),
     strop:S.v.strop==='brak'?0:r(g.Ah*0.95*stropow()), stropG:r(g.flatA*0.95),
     schody:t!=='parter'&&S.v.strop!=='brak'&&Q.schody?1:0, kolank:t==='poddasze'?r(g.dach==='hip'?g.Ph*0.9:g.Ph*0.55):0,
     wiezba:r(g.roofA), desk:Q.desk?r(g.roofA):0, membr:r(g.roofA), pokr:r(g.roofA), pokrG:r(g.flatA),
